@@ -155,6 +155,11 @@ export class MemStorage implements IStorage {
       id,
       createdAt: new Date(),
       isEmailVerified: insertUser.isEmailVerified || false,
+      emailVerifiedAt: insertUser.emailVerifiedAt || null,
+      otpCode: insertUser.otpCode || null,
+      otpExpiresAt: insertUser.otpExpiresAt || null,
+      referredBy: insertUser.referredBy || null,
+      walletAddress: insertUser.walletAddress || null,
     };
     this.users.set(id, user);
     return user;
@@ -216,6 +221,7 @@ export class MemStorage implements IStorage {
       id,
       createdAt: new Date(),
       isCompleted: insertUserTask.isCompleted || false,
+      completedAt: insertUserTask.completedAt || null,
     };
     this.userTasks.set(id, userTask);
     return userTask;
@@ -243,6 +249,7 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
       isClaimed: insertAirdrop.isClaimed || false,
       tokenSymbol: insertAirdrop.tokenSymbol || "MEME",
+      claimedAt: insertAirdrop.claimedAt || null,
     };
     this.airdrops.set(id, airdrop);
     return airdrop;
@@ -282,6 +289,7 @@ export class MemStorage implements IStorage {
       id,
       createdAt: new Date(),
       rewardsClaimed: insertUserStake.rewardsClaimed || "0",
+      lastRewardClaimedAt: insertUserStake.lastRewardClaimedAt || null,
     };
     this.userStakes.set(id, userStake);
     return userStake;
