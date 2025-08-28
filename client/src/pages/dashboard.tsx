@@ -336,29 +336,6 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Security & Audit */}
-          <div className="mb-8">
-            <h3 className="text-xl font-semibold mb-4 text-purple-400">Security & Audits</h3>
-            <div className="glass-effect rounded-xl p-6 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5">
-              <div className="grid md:grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl mb-2">🛡️</div>
-                  <h4 className="font-semibold mb-2 text-cyan-400">Smart Contract Audited</h4>
-                  <p className="text-gray-400 text-sm">Multiple security audits completed</p>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl mb-2">🔐</div>
-                  <h4 className="font-semibold mb-2 text-emerald-400">Multi-Sig Wallet</h4>
-                  <p className="text-gray-400 text-sm">Enhanced security protocols</p>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl mb-2">📊</div>
-                  <h4 className="font-semibold mb-2 text-purple-400">Transparent</h4>
-                  <p className="text-gray-400 text-sm">All transactions on-chain</p>
-                </div>
-              </div>
-            </div>
-          </div>
 
           {/* FAQ Section */}
           <div className="mb-8">
