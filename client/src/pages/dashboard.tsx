@@ -336,13 +336,13 @@ export default function Dashboard() {
                               </div>
                             </div>
                             
-                            {/* Visit Link Button */}
+                            {/* Task Link */}
                             {emailVerified && !task.completed && (
                               <a
                                 href={task.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-2 py-1 rounded-md text-xs font-medium bg-blue-400/20 text-blue-400 hover:bg-blue-400/30 transition-colors"
+                                className="text-xs text-blue-400 hover:text-blue-300 underline transition-colors"
                                 data-testid={`link-task-${task.id}`}
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -352,7 +352,7 @@ export default function Dashboard() {
                                   }, 1000);
                                 }}
                               >
-                                Visit & Complete
+                                Click on link and fulfill task
                               </a>
                             )}
                             
