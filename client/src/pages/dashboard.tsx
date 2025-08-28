@@ -299,6 +299,23 @@ export default function Dashboard() {
                       <span className="whitespace-nowrap">{isLoadingOtp ? "⏳ Sending..." : otpSent ? "✅ Sent" : "📧 Send OTP"}</span>
                     </button>
                   </div>
+
+                  {/* Bypass for testing */}
+                  {!emailVerified && (
+                    <div className="flex justify-center">
+                      <button
+                        onClick={() => {
+                          setEmailVerified(true);
+                          setEmail(email || "test@example.com");
+                        }}
+                        className="px-4 py-2 rounded-lg text-xs text-yellow-400 border border-yellow-400/30 bg-yellow-400/10 hover:bg-yellow-400/20 transition-all duration-200"
+                        data-testid="button-skip-verification"
+                      >
+                        🚀 Skip for Testing
+                      </button>
+                    </div>
+                  )}
+
                   {otpError && (
                     <p className="text-red-400 text-sm flex items-center gap-2">
                       ❌ {otpError}
