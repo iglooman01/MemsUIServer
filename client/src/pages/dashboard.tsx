@@ -535,7 +535,7 @@ export default function Dashboard() {
                       <span className="text-cyan-400 font-semibold text-lg">1,150</span>
                     </div>
                     <p className="text-gray-500 text-xs mt-2">
-                      Referral tokens will be claimed slot by slot at fixed times
+                      Referral tokens will be claimed slot by slot after coin launching
                     </p>
                   </div>
                   
