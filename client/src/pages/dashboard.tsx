@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { SiTelegram, SiX, SiYoutube, SiDiscord } from "react-icons/si";
+import communityBg from '@/assets/community-bg.png';
 
 export default function Dashboard() {
   const [email, setEmail] = useState("");
@@ -319,16 +320,30 @@ export default function Dashboard() {
 
 
         {/* 7. COMMUNITY */}
-        <section className="glass-effect rounded-2xl p-8 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5">
-          <h2 className="text-2xl font-bold text-center mb-8 text-purple-400">Community</h2>
+        <section className="relative glass-effect rounded-2xl p-8 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5 overflow-hidden">
+          {/* Background Image */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center opacity-10 rounded-2xl"
+            style={{
+              backgroundImage: `url(${communityBg})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
+            }}
+          ></div>
           
-          {/* Total Airdrop Distribution Counter */}
-          <div className="text-center mb-8">
-            <div className="text-6xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text animate-pulse">
-              {airdropTotal.toLocaleString()}
+          {/* Content Overlay */}
+          <div className="relative z-10">
+            <h2 className="text-2xl font-bold text-center mb-8 text-purple-400">Community</h2>
+            
+            {/* Total Airdrop Distribution Counter */}
+            <div className="text-center mb-8">
+              <div className="text-6xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text animate-pulse">
+                {airdropTotal.toLocaleString()}
+              </div>
+              <div className="text-gray-400 mt-2">Total Airdrop Distribution</div>
+              <div className="text-xs text-gray-500 mt-1">✨ Updates every 5 seconds</div>
             </div>
-            <div className="text-gray-400 mt-2">Total Airdrop Distribution</div>
-            <div className="text-xs text-gray-500 mt-1">✨ Updates every 5 seconds</div>
           </div>
 
         </section>
