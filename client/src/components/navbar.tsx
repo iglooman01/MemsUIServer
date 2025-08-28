@@ -54,7 +54,7 @@ export default function Navbar() {
                 0x1234...abcd
               </div>
               <Link 
-                href="/"
+                href="/landing"
                 className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-medium rounded-lg transition-all duration-200 text-center"
                 data-testid="button-disconnect"
               >
@@ -109,7 +109,7 @@ export default function Navbar() {
                 0x1234...abcd
               </div>
               <Link 
-                href="/"
+                href="/landing"
                 className="mt-2 px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white font-medium rounded-lg w-full transition-all duration-200 text-center block"
                 data-testid="button-mobile-disconnect"
                 onClick={() => setMobileMenuOpen(false)}
