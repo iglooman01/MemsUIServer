@@ -180,7 +180,7 @@ export default function Dashboard() {
         <section className="glass-effect rounded-2xl p-4 border border-orange-400/20 bg-gradient-to-r from-orange-400/5 to-red-400/5">
           <div className="overflow-hidden whitespace-nowrap">
             <div className="animate-marquee inline-block text-orange-300">
-              🚀 MemeStake airdrop is live! • Join now to get exclusive tokens • Limited time offer • Don't miss out!
+              🚀 MemeStake airdrop is live! Complete tasks to claim your tokens, invite friends for extra rewards, and join our Telegram for updates.
             </div>
           </div>
         </section>
