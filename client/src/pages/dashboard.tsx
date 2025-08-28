@@ -444,10 +444,10 @@ export default function Dashboard() {
                         ? 'bg-gradient-to-r from-emerald-400/20 to-green-400/20 border-emerald-400/30' 
                         : 'bg-gradient-to-r from-orange-400/20 to-yellow-400/20 border-orange-400/30'
                     }`}>
-                      <div className={`text-lg font-bold ${isEligible ? 'text-emerald-400' : 'text-orange-400'}`}>
+                      <div className={`text-sm font-medium ${isEligible ? 'text-emerald-400' : 'text-orange-400'}`}>
                         {isEligible 
                           ? '🎉 Congratulations, you are eligible for airdrop! Claim now'
-                          : '⏳ Complete email verification and all tasks to become eligible'
+                          : 'Complete your social media tasks to claim your airdrop tokens'
                         }
                       </div>
                     </div>
