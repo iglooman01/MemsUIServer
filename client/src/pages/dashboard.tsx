@@ -289,7 +289,10 @@ export default function Dashboard() {
                 {/* Important Note */}
                 <div className="mb-4 p-3 rounded-xl bg-gradient-to-r from-yellow-400/10 to-orange-400/10 border border-yellow-400/30">
                   <p className="text-yellow-400 text-sm font-medium text-center flex items-center justify-center gap-2">
-                    ⚠️ Complete all tasks to get airdrop tokens
+                    {!emailVerified 
+                      ? "🔒 Verify your email first to unlock tasks"
+                      : "⚠️ Complete all tasks to get airdrop tokens"
+                    }
                   </p>
                 </div>
                 
@@ -297,47 +300,73 @@ export default function Dashboard() {
                 <div className="space-y-2">
                   {tasks.map((task) => {
                     const IconComponent = task.icon;
+                    const canComplete = emailVerified && !task.completed;
+                    
                     return (
                       <div key={task.id} className="relative group">
-                        <div className={`glass-effect rounded-lg p-2 border transition-all duration-300 hover:scale-[1.01] ${
-                          task.completed 
-                            ? 'border-emerald-400/40 bg-gradient-to-r from-emerald-400/10 to-green-400/10' 
-                            : 'border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5 hover:border-purple-400/40'
-                        }`}>
+                        <div 
+                          className={`glass-effect rounded-lg p-2 border transition-all duration-300 ${
+                            task.completed 
+                              ? 'border-emerald-400/40 bg-gradient-to-r from-emerald-400/10 to-green-400/10' 
+                              : emailVerified
+                              ? 'border-purple-400/30 bg-gradient-to-r from-purple-400/5 to-pink-400/5 hover:border-purple-400/50 hover:scale-[1.01] cursor-pointer'
+                              : 'border-gray-400/20 bg-gradient-to-r from-gray-400/3 to-slate-400/3 opacity-60'
+                          }`}
+                          onClick={() => canComplete && handleTaskComplete(task.id)}
+                        >
                           
                           <div className="flex items-center gap-3">
                             {/* Icon */}
                             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                               task.completed 
                                 ? 'bg-emerald-400/20 border border-emerald-400/30' 
-                                : 'bg-purple-400/10 border border-gray-400/20'
+                                : emailVerified
+                                ? 'bg-purple-400/15 border border-purple-400/30'
+                                : 'bg-gray-400/10 border border-gray-400/20'
                             }`}>
                               <IconComponent className={`w-4 h-4 ${
-                                task.completed ? 'text-emerald-400' : 'text-purple-400'
+                                task.completed ? 'text-emerald-400' : emailVerified ? 'text-purple-400' : 'text-gray-400'
                               }`} />
                             </div>
                             
                             {/* Task Name */}
                             <div className="flex-1">
-                              <div className="text-white text-sm font-medium">
+                              <div className={`text-sm font-medium ${
+                                task.completed ? 'text-white' : emailVerified ? 'text-white' : 'text-gray-500'
+                              }`}>
                                 {task.name}
                               </div>
                             </div>
                             
-                            {/* Status */}
-                            <div className={`px-2 py-1 rounded-full text-xs font-medium ${
-                              task.completed 
-                                ? 'bg-emerald-400/20 text-emerald-400' 
-                                : 'bg-gray-400/20 text-gray-400'
-                            }`}>
-                              {task.completed ? 'Done' : 'Pending'}
-                            </div>
+                            {/* Action Button or Status */}
+                            {!emailVerified ? (
+                              <div className="px-2 py-1 rounded-full text-xs font-medium bg-gray-400/20 text-gray-500">
+                                Locked
+                              </div>
+                            ) : task.completed ? (
+                              <div className="px-2 py-1 rounded-full text-xs font-medium bg-emerald-400/20 text-emerald-400">
+                                Done
+                              </div>
+                            ) : (
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleTaskComplete(task.id);
+                                }}
+                                className="px-3 py-1 rounded-full text-xs font-medium bg-purple-400/20 text-purple-400 hover:bg-purple-400/30 transition-colors"
+                                data-testid={`button-complete-task-${task.id}`}
+                              >
+                                Complete
+                              </button>
+                            )}
                             
                             {/* Checkmark */}
                             <div className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
                               task.completed 
                                 ? 'bg-emerald-400 text-black' 
-                                : 'bg-gray-400/30 text-gray-400'
+                                : emailVerified
+                                ? 'bg-purple-400/30 text-purple-400'
+                                : 'bg-gray-400/20 text-gray-500'
                             }`}>
                               {task.completed ? '✓' : '○'}
                             </div>
@@ -347,7 +376,9 @@ export default function Dashboard() {
                           <div className={`absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${
                             task.completed 
                               ? 'bg-gradient-to-r from-emerald-400/5 to-green-400/5' 
-                              : 'bg-gradient-to-r from-purple-400/5 to-pink-400/5'
+                              : emailVerified
+                              ? 'bg-gradient-to-r from-purple-400/5 to-pink-400/5'
+                              : ''
                           }`}></div>
                         </div>
                       </div>
