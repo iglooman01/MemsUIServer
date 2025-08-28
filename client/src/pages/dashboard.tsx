@@ -13,6 +13,8 @@ export default function Dashboard() {
   const [isLoadingVerification, setIsLoadingVerification] = useState(false);
   const [otpError, setOtpError] = useState("");
   const [verificationError, setVerificationError] = useState("");
+  const [canResend, setCanResend] = useState(false);
+  const [resendTimer, setResendTimer] = useState(30);
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
   const [airdropTotal, setAirdropTotal] = useState(47832);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -68,6 +70,7 @@ export default function Dashboard() {
       if (response.ok) {
         setOtpSent(true);
         setOtpError("");
+        startResendTimer();
       } else {
         const error = await response.json();
         setOtpError(error.error || "Failed to send OTP");
@@ -77,6 +80,26 @@ export default function Dashboard() {
     } finally {
       setIsLoadingOtp(false);
     }
+  };
+
+  const startResendTimer = () => {
+    setCanResend(false);
+    setResendTimer(30);
+    
+    const timer = setInterval(() => {
+      setResendTimer(prev => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          setCanResend(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  };
+
+  const handleResendOtp = async () => {
+    await handleGetOtp();
   };
 
   const handleSubmitOtp = async () => {
@@ -189,6 +212,30 @@ export default function Dashboard() {
                     <p className="text-red-400 text-sm flex items-center gap-2">
                       ❌ {otpError}
                     </p>
+                  )}
+                  
+                  {otpSent && (
+                    <div className="space-y-2">
+                      <p className="text-gray-400 text-xs">
+                        📧 OTP sent to your email. Check your spam folder if you don't see it.
+                      </p>
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-400 text-xs">Didn't receive the code?</span>
+                        {canResend ? (
+                          <button
+                            onClick={handleResendOtp}
+                            className="text-cyan-400 text-xs hover:text-cyan-300 underline transition-colors"
+                            data-testid="button-resend-otp"
+                          >
+                            Resend OTP
+                          </button>
+                        ) : (
+                          <span className="text-gray-500 text-xs">
+                            Resend in {resendTimer}s
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   )}
                   
                   {otpSent && (
