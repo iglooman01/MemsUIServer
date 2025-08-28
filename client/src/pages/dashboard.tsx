@@ -339,16 +339,22 @@ export default function Dashboard() {
                             </div>
                             
                             {/* Visit Link Button */}
-                            {emailVerified && (
+                            {emailVerified && !task.completed && (
                               <a
                                 href={task.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="px-2 py-1 rounded-md text-xs font-medium bg-blue-400/20 text-blue-400 hover:bg-blue-400/30 transition-colors"
                                 data-testid={`link-task-${task.id}`}
-                                onClick={(e) => e.stopPropagation()}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  // Mark task as complete when visiting the link
+                                  setTimeout(() => {
+                                    handleTaskComplete(task.id);
+                                  }, 1000);
+                                }}
                               >
-                                Visit
+                                Visit & Complete
                               </a>
                             )}
                             
