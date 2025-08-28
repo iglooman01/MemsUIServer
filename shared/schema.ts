@@ -38,7 +38,7 @@ export const airdrops = pgTable("airdrops", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: text("user_id").notNull().references(() => users.id),
   amount: text("amount").notNull(), // Using text for large numbers
-  tokenSymbol: text("token_symbol").default("MEME"),
+  tokenSymbol: text("token_symbol").default("MEMES"),
   isClaimed: boolean("is_claimed").default(false),
   claimedAt: timestamp("claimed_at"),
   createdAt: timestamp("created_at").defaultNow(),

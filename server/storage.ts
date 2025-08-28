@@ -248,7 +248,7 @@ export class MemStorage implements IStorage {
       id,
       createdAt: new Date(),
       isClaimed: insertAirdrop.isClaimed || false,
-      tokenSymbol: insertAirdrop.tokenSymbol || "MEME",
+      tokenSymbol: insertAirdrop.tokenSymbol || "MEMES",
       claimedAt: insertAirdrop.claimedAt || null,
     };
     this.airdrops.set(id, airdrop);

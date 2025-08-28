@@ -496,7 +496,7 @@ export default function Dashboard() {
                     {/* Token Amount */}
                     <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                       <p className="text-emerald-400 font-medium text-center">
-                        🎉 Congratulations! Your Airdrop Tokens: 500 MEME
+                        🎉 Congratulations! Your Airdrop Tokens: 500 MEMES
                       </p>
                     </div>
                     
@@ -711,7 +711,7 @@ Don't miss out on this amazing opportunity! 🎯💎`;
                 {/* Token Header */}
                 <div className="text-center border-b border-gray-700/50 pb-4">
                   <h4 className="text-2xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text mb-2">
-                    MEME Token
+                    MEMES Token
                   </h4>
                   <p className="text-gray-400 text-sm">
                     The ultimate meme token for airdrops, staking, and community rewards

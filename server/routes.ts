@@ -102,8 +102,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!existingAirdrop) {
         await storage.createAirdrop({
           userId: user.id,
-          amount: "1000", // 1000 MEME tokens
-          tokenSymbol: "MEME",
+          amount: "1000", // 1000 MEMES tokens
+          tokenSymbol: "MEMES",
           isClaimed: false,
         });
       }
@@ -221,7 +221,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const referralCount = await storage.getReferralCount(user.referralCode);
-      const referralEarnings = referralCount * 50; // 50 MEME per referral
+      const referralEarnings = referralCount * 50; // 50 MEMES per referral
 
       res.json({
         referralCode: user.referralCode,
