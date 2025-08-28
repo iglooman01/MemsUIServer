@@ -17,6 +17,7 @@ export default function Dashboard() {
   const [resendTimer, setResendTimer] = useState(30);
   const [isClaimingAirdrop, setIsClaimingAirdrop] = useState(false);
   const [referralCopied, setReferralCopied] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
   const [totalHolders, setTotalHolders] = useState(47832);
   const [holdersIncreased, setHoldersIncreased] = useState(false);
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
@@ -671,8 +672,27 @@ export default function Dashboard() {
               >
                 Join Community
               </a>
-              <button className="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-2xl text-white font-semibold hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30">
-                Share & Earn
+              <button
+                onClick={() => {
+                  const shareMessage = `🚀 Join MemeStake - the ultimate meme token airdrop platform! 
+
+Complete simple social media tasks, earn exclusive tokens, and connect with fellow meme lovers.
+
+Join our Telegram community: https://t.me/memestake_official
+
+Don't miss out on this amazing opportunity! 🎯💎`;
+                  
+                  navigator.clipboard.writeText(shareMessage);
+                  setShareCopied(true);
+                  setTimeout(() => setShareCopied(false), 2000);
+                  
+                  // Open Telegram
+                  window.open('https://t.me/share/url?url=https://memestake.com&text=Join%20MemeStake%20-%20Ultimate%20meme%20token%20airdrop%20platform!', '_blank');
+                }}
+                className="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-2xl text-white font-semibold hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30"
+                data-testid="button-share-earn"
+              >
+                {shareCopied ? 'Message Copied!' : 'Share & Earn'}
               </button>
             </div>
           </div>
