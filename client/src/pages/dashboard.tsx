@@ -647,12 +647,12 @@ export default function Dashboard() {
             {/* Stats Row */}
             <div className="grid grid-cols-3 gap-6 text-center">
               <div className="glass-effect rounded-2xl p-4 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5 hover:scale-105 transition-all duration-300">
-                <div className="text-2xl font-bold text-cyan-400 animate-pulse">25K+</div>
-                <div className="text-gray-300 text-sm">Active Users</div>
+                <div className={`text-2xl font-bold text-cyan-400 animate-pulse transition-all duration-300 ${holdersIncreased ? 'scale-110 text-cyan-300' : ''}`}>{Math.floor(totalHolders / 1000)}K+</div>
+                <div className="text-gray-300 text-sm">Total Live Holders</div>
               </div>
               <div className="glass-effect rounded-2xl p-4 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5 hover:scale-105 transition-all duration-300">
-                <div className="text-2xl font-bold text-purple-400 animate-pulse">500M</div>
-                <div className="text-gray-300 text-sm">Total Rewards</div>
+                <div className="text-2xl font-bold text-purple-400 animate-pulse">{airdropTotal.toLocaleString()}</div>
+                <div className="text-gray-300 text-sm">Total Airdrop Distribution</div>
               </div>
               <div className="glass-effect rounded-2xl p-4 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5 hover:scale-105 transition-all duration-300">
                 <div className="text-2xl font-bold text-emerald-400 animate-pulse">24/7</div>
