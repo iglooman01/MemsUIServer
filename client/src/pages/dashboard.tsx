@@ -595,105 +595,202 @@ export default function Dashboard() {
 
 
         {/* 7. COMMUNITY */}
-        <section className="relative glass-effect rounded-2xl p-12 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5 overflow-hidden">
-          {/* Animated Background Elements */}
-          <div className="absolute inset-0">
-            {/* Moving Circles */}
-            <div className="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full animate-bounce"></div>
-            <div className="absolute top-20 right-20 w-16 h-16 bg-white/20 rounded-full animate-pulse"></div>
-            <div className="absolute bottom-20 left-20 w-12 h-12 bg-white/15 rounded-full animate-spin"></div>
-            <div className={`absolute bottom-10 right-10 w-24 h-24 bg-white/25 rounded-full animate-ping ${holdersIncreased ? 'animate-bounce scale-110' : ''}`} style={{ transition: 'all 0.3s ease' }}></div>
-            
-            {/* Floating Emojis */}
-            <div className="absolute top-16 left-1/4 text-2xl animate-bounce" style={{ animationDelay: '0.5s' }}>🚀</div>
-            <div className="absolute top-32 right-1/4 text-2xl animate-bounce" style={{ animationDelay: '1s' }}>💎</div>
-            <div className="absolute bottom-32 left-1/3 text-2xl animate-bounce" style={{ animationDelay: '1.5s' }}>🎯</div>
-            <div className="absolute bottom-16 right-1/3 text-2xl animate-bounce" style={{ animationDelay: '2s' }}>🔥</div>
+        <section className="relative overflow-hidden bg-gradient-to-br from-slate-900/95 via-purple-900/20 to-cyan-900/20 backdrop-blur-3xl border border-purple-400/10 rounded-3xl">
+          {/* Professional Background */}
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-cyan-500/5 to-emerald-500/5"></div>
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute top-0 left-0 w-4 h-4 bg-purple-400 rounded-full animate-pulse"></div>
+            <div className="absolute top-20 left-20 w-2 h-2 bg-cyan-400 rounded-full animate-pulse" style={{animationDelay: '1s'}}></div>
+            <div className="absolute top-40 right-40 w-3 h-3 bg-emerald-400 rounded-full animate-pulse" style={{animationDelay: '2s'}}></div>
+            <div className="absolute bottom-20 left-40 w-2 h-2 bg-purple-400 rounded-full animate-pulse" style={{animationDelay: '3s'}}></div>
+            <div className="absolute bottom-40 right-20 w-4 h-4 bg-cyan-400 rounded-full animate-pulse" style={{animationDelay: '4s'}}></div>
           </div>
           
-          {/* Content Overlay */}
-          <div className="relative z-10">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-400 via-cyan-400 to-pink-400 bg-clip-text text-transparent animate-pulse">
-                MemeStake Community
-              </h2>
-              <p className="text-gray-300 text-lg">Join our growing family of meme lovers!</p>
+          {/* Elegant Floating Elements */}
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute top-20 left-20 w-32 h-32 bg-gradient-to-br from-purple-500/10 to-transparent rounded-full blur-xl animate-pulse"></div>
+            <div className="absolute top-40 right-32 w-24 h-24 bg-gradient-to-br from-cyan-500/10 to-transparent rounded-full blur-lg animate-pulse" style={{ animationDelay: '1s' }}></div>
+            <div className="absolute bottom-32 left-32 w-40 h-40 bg-gradient-to-br from-emerald-500/10 to-transparent rounded-full blur-2xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+            
+            {/* Professional Icons */}
+            <div className="absolute top-24 right-24 text-purple-400/20 animate-float" style={{ animationDelay: '0.5s' }}>
+              <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+              </svg>
+            </div>
+            <div className="absolute bottom-40 right-20 text-cyan-400/20 animate-float" style={{ animationDelay: '1.5s' }}>
+              <svg className="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+              </svg>
+            </div>
+            <div className="absolute top-60 left-40 text-emerald-400/20 animate-float" style={{ animationDelay: '2.5s' }}>
+              <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+          </div>
+          
+          <div className="relative z-10 px-16 py-20">
+            {/* Professional Header */}
+            <div className="text-center mb-16">
+              <div className="inline-flex items-center space-x-3 mb-6">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center shadow-lg">
+                  <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-6h2.5l6 6H4zm16.5-9.5L19 10l-2.5-1.5L15 10l-1.5-1.5L12 10l-1.5-1.5L9 10l-2.5-1.5L5 10l-1.5-1.5L2 10v8h2l3.5-3.5L12 18.5l4.5-4 3.5 3.5H22v-8l-1.5-1.5z"/>
+                  </svg>
+                </div>
+                <h2 className="text-5xl font-extrabold bg-gradient-to-r from-purple-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent tracking-tight">
+                  MemeStake Community
+                </h2>
+              </div>
+              <p className="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                Building the future of decentralized meme culture with <span className="text-purple-400 font-semibold">innovation</span>, 
+                <span className="text-cyan-400 font-semibold"> transparency</span>, and 
+                <span className="text-emerald-400 font-semibold"> community-first</span> principles.
+              </p>
             </div>
             
-            {/* Circular Counter Display */}
-            <div className="relative flex justify-center items-center mb-8">
-              {/* Rotating Ring */}
-              <div className="absolute w-64 h-64 border-4 border-dashed border-purple-400/30 rounded-full animate-spin" style={{ animationDuration: '20s' }}></div>
-              <div className="absolute w-48 h-48 border-2 border-cyan-400/20 rounded-full animate-spin" style={{ animationDuration: '15s', animationDirection: 'reverse' }}></div>
-              
-              {/* Circulating Buttons */}
-              <div className="absolute w-64 h-64">
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full flex items-center justify-center text-white text-sm font-bold animate-spin" style={{ animationDuration: '8s' }}>+</div>
-                <div className="absolute top-1/2 -right-4 transform -translate-y-1/2 w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white text-sm font-bold animate-spin" style={{ animationDuration: '8s', animationDelay: '2s' }}>💫</div>
-                <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-emerald-400 to-green-400 rounded-full flex items-center justify-center text-white text-sm font-bold animate-spin" style={{ animationDuration: '8s', animationDelay: '4s' }}>⚡</div>
-                <div className="absolute top-1/2 -left-4 transform -translate-y-1/2 w-8 h-8 bg-gradient-to-r from-orange-400 to-red-400 rounded-full flex items-center justify-center text-white text-sm font-bold animate-spin" style={{ animationDuration: '8s', animationDelay: '6s' }}>🎉</div>
-              </div>
-              
-              {/* Central Counter */}
-              <div className={`relative bg-white/90 rounded-full w-40 h-40 flex items-center justify-center border-4 border-white/50 backdrop-blur-sm transition-all duration-300 ${holdersIncreased ? 'scale-105 shadow-lg shadow-white/30' : ''}`}>
-                <div className="text-center">
-                  <div className={`text-4xl font-bold text-gray-800 animate-pulse transition-all duration-300 ${holdersIncreased ? 'scale-110 text-purple-600' : ''}`}>
-                    {totalHolders.toLocaleString()}
+            {/* Professional Statistics Showcase */}
+            <div className="max-w-6xl mx-auto mb-16">
+              <div className="relative">
+                {/* Elegant Background Ring */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-96 h-96 border border-purple-400/20 rounded-full animate-pulse"></div>
+                  <div className="absolute w-80 h-80 border border-cyan-400/15 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
+                  <div className="absolute w-64 h-64 border border-emerald-400/10 rounded-full animate-pulse" style={{ animationDelay: '2s' }}></div>
+                </div>
+                
+                {/* Central Metric */}
+                <div className="relative z-20 flex items-center justify-center py-12">
+                  <div className={`bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-xl border border-purple-400/30 rounded-3xl p-12 shadow-2xl transition-all duration-500 ${holdersIncreased ? 'scale-105 shadow-purple-500/20' : ''}`}>
+                    <div className="text-center">
+                      <div className="mb-4">
+                        <svg className="w-16 h-16 text-purple-400 mx-auto animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 6L13.5 4.5C13.1 4.1 12.6 3.9 12 3.9S10.9 4.1 10.5 4.5L9 6L3 7V9L9 8L10.5 9.5C10.9 9.9 11.4 10.1 12 10.1S13.1 9.9 13.5 9.5L15 8L21 9ZM12 12C8.7 12 6 14.7 6 18V20H18V18C18 14.7 15.3 12 12 12Z"/>
+                        </svg>
+                      </div>
+                      <div className={`text-6xl font-black bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent mb-2 transition-all duration-300 ${holdersIncreased ? 'scale-110' : ''}`}>
+                        {totalHolders.toLocaleString()}
+                      </div>
+                      <div className="text-slate-300 text-xl font-semibold tracking-wide">Total Live Holders</div>
+                      <div className="text-slate-500 text-sm mt-2">Growing every second</div>
+                    </div>
                   </div>
-                  <div className="text-gray-600 text-sm font-medium mt-1">Total Live Holders</div>
                 </div>
               </div>
             </div>
             
-            {/* Stats Row */}
-            <div className="grid grid-cols-3 gap-6 text-center">
-              <div className="glass-effect rounded-2xl p-4 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5 hover:scale-105 transition-all duration-300">
-                <div className={`text-2xl font-bold text-cyan-400 animate-pulse transition-all duration-300 ${holdersIncreased ? 'scale-110 text-cyan-300' : ''}`}>{Math.floor(totalHolders / 1000)}K+</div>
-                <div className="text-gray-300 text-sm">Total Live Holders</div>
-              </div>
-              <div className="glass-effect rounded-2xl p-4 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5 hover:scale-105 transition-all duration-300">
-                <div className="text-2xl font-bold text-purple-400 animate-pulse">{airdropTotal.toLocaleString()}</div>
-                <div className="text-gray-300 text-sm">Total Airdrop Distribution</div>
-              </div>
-              <div className="glass-effect rounded-2xl p-4 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5 hover:scale-105 transition-all duration-300">
-                <div className="text-2xl font-bold text-emerald-400 animate-pulse">24/7</div>
-                <div className="text-gray-300 text-sm">Support</div>
+            {/* Professional Statistics Grid */}
+            <div className="max-w-5xl mx-auto mb-16">
+              <div className="grid md:grid-cols-3 gap-8">
+                {/* Community Growth */}
+                <div className="relative group">
+                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl blur-xl group-hover:blur-lg transition-all duration-300"></div>
+                  <div className="relative bg-slate-800/80 backdrop-blur-xl border border-cyan-400/30 rounded-2xl p-8 hover:border-cyan-400/50 transition-all duration-300">
+                    <div className="text-center">
+                      <div className="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-6h2.5l6 6H4zm16.5-9.5L19 10l-2.5-1.5L15 10l-1.5-1.5L12 10l-1.5-1.5L9 10l-2.5-1.5L5 10l-1.5-1.5L2 10v8h2l3.5-3.5L12 18.5l4.5-4 3.5 3.5H22v-8l-1.5-1.5z"/>
+                        </svg>
+                      </div>
+                      <div className={`text-3xl font-bold text-cyan-400 mb-2 transition-all duration-300 ${holdersIncreased ? 'scale-110 text-cyan-300' : ''}`}>{Math.floor(totalHolders / 1000)}K+</div>
+                      <div className="text-slate-300 font-semibold mb-1">Community Members</div>
+                      <div className="text-slate-500 text-sm">Active participants worldwide</div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Token Distribution */}
+                <div className="relative group">
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl blur-xl group-hover:blur-lg transition-all duration-300"></div>
+                  <div className="relative bg-slate-800/80 backdrop-blur-xl border border-purple-400/30 rounded-2xl p-8 hover:border-purple-400/50 transition-all duration-300">
+                    <div className="text-center">
+                      <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                      </div>
+                      <div className="text-3xl font-bold text-purple-400 mb-2">{airdropTotal.toLocaleString()}</div>
+                      <div className="text-slate-300 font-semibold mb-1">MEMES Distributed</div>
+                      <div className="text-slate-500 text-sm">Rewarded to our community</div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Support Excellence */}
+                <div className="relative group">
+                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-green-500/20 rounded-2xl blur-xl group-hover:blur-lg transition-all duration-300"></div>
+                  <div className="relative bg-slate-800/80 backdrop-blur-xl border border-emerald-400/30 rounded-2xl p-8 hover:border-emerald-400/50 transition-all duration-300">
+                    <div className="text-center">
+                      <div className="w-16 h-16 bg-gradient-to-br from-emerald-400 to-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                      </div>
+                      <div className="text-3xl font-bold text-emerald-400 mb-2">24/7</div>
+                      <div className="text-slate-300 font-semibold mb-1">Premium Support</div>
+                      <div className="text-slate-500 text-sm">Always here to help you succeed</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             
-            {/* Action Buttons */}
-            <div className="flex justify-center gap-4 mt-8">
-              <a
-                href="https://t.me/memestake_official"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 bg-gradient-to-r from-purple-400 to-pink-400 rounded-2xl text-white font-semibold hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-purple-400/30 inline-block"
-                data-testid="link-join-community"
-              >
-                Join Community
-              </a>
-              <button
-                onClick={() => {
-                  const shareMessage = `🚀 Join MemeStake - the ultimate meme token airdrop platform! 
+            {/* Premium Call-to-Action */}
+            <div className="text-center">
+              <div className="max-w-4xl mx-auto">
+                <h3 className="text-3xl font-bold text-slate-200 mb-6">Ready to Shape the Future?</h3>
+                <p className="text-lg text-slate-400 mb-12 max-w-2xl mx-auto">
+                  Join thousands of innovators, creators, and meme enthusiasts building the next generation of decentralized culture.
+                </p>
+                
+                <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                  <a
+                    href="https://t.me/memestake_official"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative px-10 py-5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl text-white font-bold text-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-purple-500/25 transform hover:scale-105 inline-flex items-center space-x-3"
+                    data-testid="link-join-community"
+                  >
+                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                    </svg>
+                    <span>Join Our Community</span>
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+                  </a>
+                  
+                  <button
+                    onClick={() => {
+                      const shareMessage = `🚀 Join MemeStake - the ultimate meme token airdrop platform! 
 
 Complete simple social media tasks, earn exclusive tokens, and connect with fellow meme lovers.
 
 Join our Telegram community: https://t.me/memestake_official
 
 Don't miss out on this amazing opportunity! 🎯💎`;
-                  
-                  navigator.clipboard.writeText(shareMessage);
-                  setShareCopied(true);
-                  setTimeout(() => setShareCopied(false), 2000);
-                  
-                  // Open Telegram
-                  window.open('https://t.me/share/url?url=https://memestake.com&text=Join%20MemeStake%20-%20Ultimate%20meme%20token%20airdrop%20platform!', '_blank');
-                }}
-                className="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-2xl text-white font-semibold hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30"
-                data-testid="button-share-earn"
-              >
-                {shareCopied ? 'Message Copied!' : 'Share & Earn'}
-              </button>
+                      
+                      navigator.clipboard.writeText(shareMessage);
+                      setShareCopied(true);
+                      setTimeout(() => setShareCopied(false), 2000);
+                      
+                      // Open Telegram
+                      window.open('https://t.me/share/url?url=https://memestake.com&text=Join%20MemeStake%20-%20Ultimate%20meme%20token%20airdrop%20platform!', '_blank');
+                    }}
+                    className="group relative px-10 py-5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl text-white font-bold text-lg hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-cyan-500/25 transform hover:scale-105 inline-flex items-center space-x-3"
+                    data-testid="button-share-earn"
+                  >
+                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+                    </svg>
+                    <span>{shareCopied ? '✓ Message Copied!' : 'Share & Earn Rewards'}</span>
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+                  </button>
+                </div>
+                
+                <div className="mt-8 text-sm text-slate-500">
+                  <p>🔒 Secure • 🌍 Global • ⚡ Instant</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -914,9 +1011,9 @@ Website: https://memestake.com
 
           {/* Platform Features */}
           <div className="mb-8">
-            <div className="text-center mb-8">
-              <h3 className="text-3xl font-bold mb-2 bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent animate-pulse">🗺️ Roadmap</h3>
-              <p className="text-gray-400">Our journey to revolutionize the memes ecosystem</p>
+            <div className="text-center mb-6">
+              <h3 className="text-xl font-bold mb-2 bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent animate-pulse">🗺️ Roadmap</h3>
+              <p className="text-gray-400 text-sm">Our journey to revolutionize the memes ecosystem</p>
             </div>
             
             <div className="relative">
@@ -934,13 +1031,13 @@ Website: https://memestake.com
                     <div className="absolute left-0 w-3 h-3 bg-emerald-500 rounded-full top-8 animate-pulse shadow-lg shadow-emerald-500/50"></div>
                     <div className="ml-12 p-6 rounded-2xl bg-gradient-to-r from-emerald-500/20 to-green-500/20 border border-emerald-500/30 backdrop-blur-sm hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/20">
                       <div className="flex items-start space-x-6">
-                        <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-emerald-500 to-green-500 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/30 group-hover:rotate-12 transition-all duration-300">
-                          <span className="text-white text-2xl">🎉</span>
+                        <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-emerald-500 to-green-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/30 group-hover:rotate-12 transition-all duration-300">
+                          <span className="text-white text-lg">🎉</span>
                         </div>
                         <div className="flex-grow">
-                          <div className="flex items-center space-x-4 mb-3">
-                            <h4 className="text-2xl font-bold text-emerald-400">Q1 2025 - Platform Launch</h4>
-                            <span className="bg-emerald-500/30 text-emerald-300 px-3 py-1 rounded-full text-sm font-bold animate-bounce">✅ COMPLETED</span>
+                          <div className="flex items-center space-x-3 mb-2">
+                            <h4 className="text-lg font-bold text-emerald-400">Q1 2025 - Platform Launch</h4>
+                            <span className="bg-emerald-500/30 text-emerald-300 px-2 py-1 rounded-full text-xs font-bold animate-bounce">✅ COMPLETED</span>
                           </div>
                           <div className="grid md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -982,13 +1079,13 @@ Website: https://memestake.com
                     <div className="absolute left-0 w-3 h-3 bg-cyan-500 rounded-full top-8 animate-ping shadow-lg shadow-cyan-500/50"></div>
                     <div className="ml-12 p-6 rounded-2xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 backdrop-blur-sm hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/20">
                       <div className="flex items-start space-x-6">
-                        <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:rotate-12 transition-all duration-300 animate-pulse">
-                          <span className="text-white text-2xl">⚡</span>
+                        <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:rotate-12 transition-all duration-300 animate-pulse">
+                          <span className="text-white text-lg">⚡</span>
                         </div>
                         <div className="flex-grow">
-                          <div className="flex items-center space-x-4 mb-3">
-                            <h4 className="text-2xl font-bold text-cyan-400">Q2 2025 - Enhanced Features</h4>
-                            <span className="bg-cyan-500/30 text-cyan-300 px-3 py-1 rounded-full text-sm font-bold animate-pulse">🔄 IN PROGRESS</span>
+                          <div className="flex items-center space-x-3 mb-2">
+                            <h4 className="text-lg font-bold text-cyan-400">Q2 2025 - Enhanced Features</h4>
+                            <span className="bg-cyan-500/30 text-cyan-300 px-2 py-1 rounded-full text-xs font-bold animate-pulse">🔄 IN PROGRESS</span>
                           </div>
                           <div className="grid md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -1030,13 +1127,13 @@ Website: https://memestake.com
                     <div className="absolute left-0 w-3 h-3 bg-purple-500 rounded-full top-8 animate-bounce shadow-lg shadow-purple-500/50"></div>
                     <div className="ml-12 p-6 rounded-2xl bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 backdrop-blur-sm hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/20">
                       <div className="flex items-start space-x-6">
-                        <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:rotate-12 transition-all duration-300">
-                          <span className="text-white text-2xl">🚀</span>
+                        <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:rotate-12 transition-all duration-300">
+                          <span className="text-white text-lg">🚀</span>
                         </div>
                         <div className="flex-grow">
-                          <div className="flex items-center space-x-4 mb-3">
-                            <h4 className="text-2xl font-bold text-purple-400">Q3 2025 - Ecosystem Expansion</h4>
-                            <span className="bg-purple-500/30 text-purple-300 px-3 py-1 rounded-full text-sm font-bold">🔮 UPCOMING</span>
+                          <div className="flex items-center space-x-3 mb-2">
+                            <h4 className="text-lg font-bold text-purple-400">Q3 2025 - Ecosystem Expansion</h4>
+                            <span className="bg-purple-500/30 text-purple-300 px-2 py-1 rounded-full text-xs font-bold">🔮 UPCOMING</span>
                           </div>
                           <div className="grid md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -1078,13 +1175,13 @@ Website: https://memestake.com
                     <div className="absolute left-0 w-3 h-3 bg-orange-500 rounded-full top-8 shadow-lg shadow-orange-500/50"></div>
                     <div className="ml-12 p-6 rounded-2xl bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 backdrop-blur-sm hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/20">
                       <div className="flex items-start space-x-6">
-                        <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/30 group-hover:rotate-12 transition-all duration-300">
-                          <span className="text-white text-2xl">🌟</span>
+                        <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/30 group-hover:rotate-12 transition-all duration-300">
+                          <span className="text-white text-lg">🌟</span>
                         </div>
                         <div className="flex-grow">
-                          <div className="flex items-center space-x-4 mb-3">
-                            <h4 className="text-2xl font-bold text-orange-400">Q4 2025 - Future Innovation</h4>
-                            <span className="bg-orange-500/30 text-orange-300 px-3 py-1 rounded-full text-sm font-bold">🎯 PLANNED</span>
+                          <div className="flex items-center space-x-3 mb-2">
+                            <h4 className="text-lg font-bold text-orange-400">Q4 2025 - Future Innovation</h4>
+                            <span className="bg-orange-500/30 text-orange-300 px-2 py-1 rounded-full text-xs font-bold">🎯 PLANNED</span>
                           </div>
                           <div className="grid md:grid-cols-2 gap-4">
                             <div className="space-y-2">
