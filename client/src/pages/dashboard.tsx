@@ -130,18 +130,43 @@ export default function Dashboard() {
               {/* 2. Social Media Tasks */}
               <div>
                 <h3 className="text-xl font-semibold mb-4 text-purple-400">2. Social Media Tasks</h3>
-                <div className="space-y-3">
+                
+                {/* Important Note */}
+                <div className="mb-4 p-3 rounded-xl bg-gradient-to-r from-yellow-400/10 to-orange-400/10 border border-yellow-400/30">
+                  <p className="text-yellow-400 text-sm font-medium text-center flex items-center justify-center gap-2">
+                    ⚠️ Complete all tasks to get airdrop tokens
+                  </p>
+                </div>
+                
+                {/* Compact Grid Layout */}
+                <div className="grid grid-cols-2 gap-3">
                   {tasks.map((task) => (
-                    <div key={task.id} className="flex items-center justify-between p-4 rounded-xl border border-purple-400/20 bg-black/20">
-                      <div className="flex items-center gap-3">
-                        <span className="text-xl">{task.icon}</span>
-                        <a href={task.url} className="text-white hover:text-cyan-400 transition-colors">
-                          {task.name}
-                        </a>
+                    <div key={task.id} className="relative group">
+                      <div className="glass-effect rounded-xl p-3 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5 hover:border-purple-400/40 transition-all duration-300 hover:scale-105">
+                        
+                        {/* Icon Container */}
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400/20 to-pink-400/20 flex items-center justify-center border border-purple-400/30">
+                            <span className="text-2xl">{task.icon}</span>
+                          </div>
+                          <div className="w-5 h-5 rounded-full bg-emerald-400 flex items-center justify-center">
+                            <span className="text-black text-xs font-bold">✓</span>
+                          </div>
+                        </div>
+                        
+                        {/* Task Info */}
+                        <div className="text-center">
+                          <div className="text-white text-sm font-medium mb-1">
+                            {task.name}
+                          </div>
+                          <div className="text-emerald-400 text-xs font-medium">
+                            Completed
+                          </div>
+                        </div>
+                        
+                        {/* Hover Effect */}
+                        <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-purple-400/10 to-pink-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-medium border border-emerald-400/30">
-                        Completed
-                      </span>
                     </div>
                   ))}
                 </div>
