@@ -1,0 +1,116 @@
+import { useState } from "react";
+import { Link } from "wouter";
+import { Menu, X, Bell } from "lucide-react";
+import logoImage from "@/assets/logo.png";
+
+export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <nav className="sticky top-0 z-50 glass-effect border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo Section */}
+          <Link href="/" className="flex items-center gap-3" data-testid="link-home">
+            <img 
+              src={logoImage} 
+              alt="MemeStake Logo" 
+              className="h-10 w-10 rounded-full object-cover ring-2 ring-cyan-400/30" 
+            />
+            <span className="text-2xl font-bold text-white">
+              MemeStake
+            </span>
+          </Link>
+          
+          {/* Desktop Navigation - Center */}
+          <div className="hidden lg:flex items-center gap-8">
+            <Link href="/" className="text-white font-semibold hover:text-cyan-400 transition-all duration-200">
+              Dashboard
+            </Link>
+            <a href="#about" className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200">
+              About
+            </a>
+          </div>
+          
+          {/* Desktop Right Actions */}
+          <div className="hidden md:flex items-center gap-6">
+            <a 
+              href="#" 
+              className="text-sm text-cyan-400 hover:text-white transition-all duration-200 font-medium"
+            >
+              Join Telegram
+            </a>
+            
+            <button className="p-2 hover:bg-white/10 rounded-lg transition-all duration-200">
+              <Bell className="w-5 h-5 text-gray-300 hover:text-white" />
+            </button>
+            
+            <div className="flex items-center gap-3">
+              <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-1 rounded-lg">
+                0x1234...abcd
+              </div>
+              <button 
+                className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-medium rounded-lg transition-all duration-200"
+                data-testid="button-disconnect"
+              >
+                Disconnect
+              </button>
+            </div>
+          </div>
+          
+          {/* Mobile menu button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 rounded-lg hover:bg-white/10 transition-all duration-200"
+            data-testid="button-mobile-menu"
+          >
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6 text-white" />
+            ) : (
+              <Menu className="w-6 h-6 text-white" />
+            )}
+          </button>
+        </div>
+        
+        {/* Mobile menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden pb-4 border-t border-white/10">
+            <div className="flex flex-col gap-4 pt-4">
+              <Link 
+                href="/" 
+                className="text-white font-semibold hover:text-cyan-400 transition-all duration-200 py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Dashboard
+              </Link>
+              <a 
+                href="#about" 
+                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                About
+              </a>
+              <a 
+                href="#" 
+                className="text-cyan-400 hover:text-white transition-all duration-200 py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Join Telegram
+              </a>
+              <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-2 rounded-lg">
+                0x1234...abcd
+              </div>
+              <button 
+                className="mt-2 px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white font-medium rounded-lg w-full transition-all duration-200"
+                data-testid="button-mobile-disconnect"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Disconnect
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}

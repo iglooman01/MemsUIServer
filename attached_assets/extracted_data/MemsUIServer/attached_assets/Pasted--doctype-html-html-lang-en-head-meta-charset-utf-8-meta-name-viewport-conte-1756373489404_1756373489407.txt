@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MemeStake Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --bgFrom:#0B1020; --bgTo:#1B0F3F;
+      --cyan:#00E6FF; --emerald:#00FFA3;
+    }
+    body{background:linear-gradient(180deg,var(--bgFrom),var(--bgTo));}
+    .card{ @apply rounded-2xl border border-white/10 bg-white/5 p-5; }
+    .pill{ @apply rounded-full border border-white/10 px-4 py-2; }
+    .gbtn{ background:linear-gradient(90deg,var(--cyan),var(--emerald)); }
+  </style>
+</head>
+<body class="text-white">
+  <!-- NAVBAR -->
+  <header class="border-b border-white/10 bg-black/30 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-full" style="background:linear-gradient(135deg,var(--cyan),var(--emerald));"></div>
+        <div class="text-2xl font-semibold">MemeStake</div>
+      </div>
+      <nav class="hidden gap-4 md:flex">
+        <a class="pill hover:bg-white/10" href="#">Whitepaper</a>
+        <a class="pill hover:bg-white/10" href="#">Smart Contract</a>
+        <button id="btnDisconnect" class="pill hover:bg-white/10">Disconnect</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-6">
+    <!-- TIMER -->
+    <section class="flex justify-center mb-6">
+      <div class="pill gbtn/10"
+           style="border-color:rgba(255,255,255,.15); background:#0f172a80;">
+        <span class="mr-2">⏱</span>
+        <span class="text-white/80">Time Left:</span>
+        <span id="countdown" class="ml-2 font-semibold">12d 04h 32m 11s</span>
+      </div>
+    </section>
+
+    <!-- EMAIL VERIFICATION -->
+    <section class="card mb-6">
+      <h3 class="mb-4 text-2xl font-semibold">Complete Your Email Verification</h3>
+      <input id="email" class="mb-3 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-3"
+             placeholder="Email" />
+      <div class="grid grid-cols-[1fr_auto] gap-3">
+        <input id="otp" class="rounded-xl border border-white/10 bg-black/30 px-3 py-3"
+               placeholder="OTP" />
+        <button id="btnSubmitOtp"
+                class="rounded-xl bg-gradient-to-r from-[var(--cyan)] to-[var(--emerald)] px-6 py-3 font-semibold text-black">
+          Submit
+        </button>
+      </div>
+      <p id="verifyMsg" class="mt-4 text-emerald-300 hidden">Your email is verified successfully.</p>
+    </section>
+
+    <!-- TASKS -->
+    <section class="card mb-6">
+      <h3 class="mb-4 text-2xl font-semibold">Complete Your Tasks</h3>
+
+      <div class="mb-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/20 px-4 py-3">
+        <span>Join our Telegram</span>
+        <span class="pill text-emerald-300 border-emerald-500/30">Completed</span>
+      </div>
+      <div class="mb-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/20 px-4 py-3">
+        <span>Join our Telegram Channel</span>
+        <span class="pill text-emerald-300 border-emerald-500/30">Completed</span>
+      </div>
+      <div class="mb-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/20 px-4 py-3">
+        <span>Follow on Twitter</span>
+        <span class="pill text-emerald-300 border-emerald-500/30">Completed</span>
+      </div>
+      <div class="mb-4 flex items-center justify-between rounded-xl border border-white/10 bg-black/20 px-4 py-3">
+        <span>Subscribe our YouTube Channel</span>
+        <span class="pill text-emerald-300 border-emerald-500/30">Completed</span>
+      </div>
+
+      <button id="btnClaim"
+              class="gbtn w-full rounded-xl px-6 py-3 text-center font-semibold text-black disabled:opacity-50"
+              disabled>
+        Claim Now
+      </button>
+    </section>
+
+    <!-- BOTTOM ROW -->
+    <section class="grid gap-6 md:grid-cols-2">
+      <!-- My Wallet -->
+      <div class="card">
+        <h4 class="mb-3 text-2xl font-semibold">My Wallet</h4>
+        <div class="mb-3 text-white/80">0x1234…abcd</div>
+        <div class="mb-4 flex gap-2 text-2xl">🙂 🐶 🐸 🦊</div>
+        <button class="gbtn rounded-xl px-5 py-3 font-semibold text-black">Deposit Tokens</button>
+      </div>
+
+      <!-- Total Users + Token Details -->
+      <div class="card">
+        <h4 class="mb-3 text-2xl font-semibold">Total Users</h4>
+        <div class="text-white/70">Meme Airdrop</div>
+        <div id="airdropTotal" class="mb-5 text-5xl font-extrabold">1,985</div>
+
+        <div class="mt-4 grid gap-2 text-sm">
+          <div class="flex justify-between">
+            <span class="text-white/60">Ticker:</span>
+            <span class="font-semibold">MEMES</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-white/60">Chain:</span>
+            <span>BNB Smart Chain (BEP20)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heading mirroring screenshot -->
+    <div class="mx-auto mt-8 max-w-5xl text-xl font-semibold text-white/80">
+      My Wallet &nbsp;•&nbsp; Token Details
+    </div>
+  </main>
+
+  <script>
+    // Minimal logic: enable claim only after "verification"
+    const btnSubmitOtp = document.getElementById('btnSubmitOtp');
+    const verifyMsg = document.getElementById('verifyMsg');
+    const btnClaim = document.getElementById('btnClaim');
+
+    let emailVerified = false;
+    let tasksCompleted = true; // static completed to match the screenshot
+
+    btnSubmitOtp.addEventListener('click', () => {
+      emailVerified = true;
+      verifyMsg.classList.remove('hidden');
+      maybeEnableClaim();
+    });
+
+    function maybeEnableClaim(){
+      btnClaim.disabled = !(emailVerified && tasksCompleted);
+    }
+
+    // Optional: simple countdown demo (12d 04h 32m 11s)
+    const cd = document.getElementById('countdown');
+    let d=12,h=4,m=32,s=11;
+    setInterval(()=>{
+      s--; if(s<0){s=59; m--;} if(m<0){m=59; h--;} if(h<0){h=23; d--;}
+      cd.textContent = `${String(d).padStart(2,'0')}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+    },1000);
+  </script>
+</body>
+</html>
