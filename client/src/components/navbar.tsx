@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Bell, Menu, X } from "lucide-react";
 import Notifications from "./notifications";
+import logoImage from "@/assets/logo.png";
 
 interface NavbarProps {}
 
@@ -20,7 +21,7 @@ export default function Navbar({}: NavbarProps) {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3" data-testid="link-home">
-            <div className="h-9 w-9 rounded-full bg-gradient-to-br from-cyan-400 to-emerald-400"></div>
+            <img src={logoImage} alt="MemeStake Logo" className="h-9 w-9 rounded-full object-cover" />
             <span className="text-xl font-semibold text-white">
               MemeStake
             </span>
