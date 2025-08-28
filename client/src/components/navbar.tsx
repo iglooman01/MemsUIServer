@@ -26,23 +26,32 @@ export default function Navbar({}: NavbarProps) {
             </span>
           </Link>
           
-          {/* Navigation Links - Desktop */}
+          {/* Center Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a 
-                key={link.href}
-                href={link.href} 
-                className="text-white/80 hover:text-white transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+            <Link href="/" className="text-white hover:text-cyan-400 transition-colors font-medium">
+              Dashboard
+            </Link>
+            <a href="#about" className="text-gray-300 hover:text-cyan-400 transition-colors font-medium">
+              About
+            </a>
+            <a href="#roadmap" className="text-gray-300 hover:text-cyan-400 transition-colors font-medium">
+              Roadmap
+            </a>
           </div>
           
           {/* Right side actions */}
           <div className="flex items-center gap-4">
+            <a href="#" className="text-gray-300 hover:text-cyan-400 transition-colors font-medium">
+              Join Telegram Group
+            </a>
+            <button className="text-gray-300 hover:text-white transition-colors">
+              🔔
+            </button>
+            <div className="text-sm text-gray-300">
+              0x1234...abcd
+            </div>
             <button 
-              className="hidden md:block px-4 py-2 rounded-full bg-white/10 text-white font-medium hover:bg-white/20 transition-colors"
+              className="hidden md:block px-4 py-2 rounded-lg border border-white/20 text-gray-300 hover:text-white hover:border-white/40 transition-colors"
               data-testid="button-disconnect"
             >
               Disconnect

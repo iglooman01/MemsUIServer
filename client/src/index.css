@@ -122,4 +122,13 @@
     border: 1px solid rgba(16, 185, 129, 0.3);
     background: rgba(16, 185, 129, 0.05);
   }
+
+  @keyframes marquee {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
 }
