@@ -33,15 +33,6 @@ export default function Landing() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Link href="/dashboard">
-              <button 
-                className="px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-semibold text-lg hover:opacity-90 transition-opacity cyber-glow"
-                data-testid="button-start-earning"
-              >
-                Start Earning Now
-                <ArrowRight className="inline w-5 h-5 ml-2" />
-              </button>
-            </Link>
             <button 
               className="px-8 py-4 rounded-xl border border-cyan-400/40 text-cyan-300 font-semibold text-lg hover:bg-cyan-400/10 transition-colors"
               data-testid="button-whitepaper"
