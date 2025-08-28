@@ -320,29 +320,80 @@ export default function Dashboard() {
 
 
         {/* 7. COMMUNITY */}
-        <section className="relative glass-effect rounded-2xl p-8 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5 overflow-hidden">
-          {/* Background Image */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center opacity-10 rounded-2xl"
-            style={{
-              backgroundImage: `url(${communityBg})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat'
-            }}
-          ></div>
+        <section className="relative glass-effect rounded-2xl p-12 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5 overflow-hidden">
+          {/* Animated Background Elements */}
+          <div className="absolute inset-0">
+            {/* Moving Circles */}
+            <div className="absolute top-10 left-10 w-20 h-20 bg-gradient-to-r from-cyan-400/20 to-purple-400/20 rounded-full animate-bounce"></div>
+            <div className="absolute top-20 right-20 w-16 h-16 bg-gradient-to-r from-purple-400/20 to-pink-400/20 rounded-full animate-pulse"></div>
+            <div className="absolute bottom-20 left-20 w-12 h-12 bg-gradient-to-r from-emerald-400/20 to-cyan-400/20 rounded-full animate-spin"></div>
+            <div className="absolute bottom-10 right-10 w-24 h-24 bg-gradient-to-r from-pink-400/20 to-orange-400/20 rounded-full animate-ping"></div>
+            
+            {/* Floating Emojis */}
+            <div className="absolute top-16 left-1/4 text-2xl animate-bounce" style={{ animationDelay: '0.5s' }}>🚀</div>
+            <div className="absolute top-32 right-1/4 text-2xl animate-bounce" style={{ animationDelay: '1s' }}>💎</div>
+            <div className="absolute bottom-32 left-1/3 text-2xl animate-bounce" style={{ animationDelay: '1.5s' }}>🎯</div>
+            <div className="absolute bottom-16 right-1/3 text-2xl animate-bounce" style={{ animationDelay: '2s' }}>🔥</div>
+          </div>
           
           {/* Content Overlay */}
           <div className="relative z-10">
-            <h2 className="text-2xl font-bold text-center mb-8 text-purple-400">Community</h2>
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-400 via-cyan-400 to-pink-400 bg-clip-text text-transparent animate-pulse">
+                🌟 Community 🌟
+              </h2>
+              <p className="text-gray-300 text-lg">Join our growing family of meme lovers!</p>
+            </div>
             
-            {/* Total Airdrop Distribution Counter */}
-            <div className="text-center mb-8">
-              <div className="text-6xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text animate-pulse">
-                {airdropTotal.toLocaleString()}
+            {/* Circular Counter Display */}
+            <div className="relative flex justify-center items-center mb-8">
+              {/* Rotating Ring */}
+              <div className="absolute w-64 h-64 border-4 border-dashed border-purple-400/30 rounded-full animate-spin" style={{ animationDuration: '20s' }}></div>
+              <div className="absolute w-48 h-48 border-2 border-cyan-400/20 rounded-full animate-spin" style={{ animationDuration: '15s', animationDirection: 'reverse' }}></div>
+              
+              {/* Circulating Buttons */}
+              <div className="absolute w-64 h-64">
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full flex items-center justify-center text-white text-sm font-bold animate-spin" style={{ animationDuration: '8s' }}>+</div>
+                <div className="absolute top-1/2 -right-4 transform -translate-y-1/2 w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white text-sm font-bold animate-spin" style={{ animationDuration: '8s', animationDelay: '2s' }}>💫</div>
+                <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-emerald-400 to-green-400 rounded-full flex items-center justify-center text-white text-sm font-bold animate-spin" style={{ animationDuration: '8s', animationDelay: '4s' }}>⚡</div>
+                <div className="absolute top-1/2 -left-4 transform -translate-y-1/2 w-8 h-8 bg-gradient-to-r from-orange-400 to-red-400 rounded-full flex items-center justify-center text-white text-sm font-bold animate-spin" style={{ animationDuration: '8s', animationDelay: '6s' }}>🎉</div>
               </div>
-              <div className="text-gray-400 mt-2">Total Airdrop Distribution</div>
-              <div className="text-xs text-gray-500 mt-1">✨ Updates every 5 seconds</div>
+              
+              {/* Central Counter */}
+              <div className="relative bg-gradient-to-br from-purple-400/10 to-cyan-400/10 rounded-full w-40 h-40 flex items-center justify-center border-4 border-gradient-to-r from-purple-400/30 to-cyan-400/30 backdrop-blur-sm">
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text animate-pulse">
+                    {airdropTotal.toLocaleString()}
+                  </div>
+                  <div className="text-purple-400 text-sm font-medium mt-1">Members</div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Stats Row */}
+            <div className="grid grid-cols-3 gap-6 text-center">
+              <div className="glass-effect rounded-2xl p-4 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5 hover:scale-105 transition-all duration-300">
+                <div className="text-2xl font-bold text-cyan-400 animate-pulse">25K+</div>
+                <div className="text-gray-300 text-sm">Active Users</div>
+              </div>
+              <div className="glass-effect rounded-2xl p-4 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5 hover:scale-105 transition-all duration-300">
+                <div className="text-2xl font-bold text-purple-400 animate-pulse">500M</div>
+                <div className="text-gray-300 text-sm">Total Rewards</div>
+              </div>
+              <div className="glass-effect rounded-2xl p-4 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5 hover:scale-105 transition-all duration-300">
+                <div className="text-2xl font-bold text-emerald-400 animate-pulse">24/7</div>
+                <div className="text-gray-300 text-sm">Support</div>
+              </div>
+            </div>
+            
+            {/* Action Buttons */}
+            <div className="flex justify-center gap-4 mt-8">
+              <button className="px-6 py-3 bg-gradient-to-r from-purple-400 to-pink-400 rounded-2xl text-white font-semibold hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-purple-400/30">
+                Join Community
+              </button>
+              <button className="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-2xl text-white font-semibold hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30">
+                Share & Earn
+              </button>
             </div>
           </div>
 
