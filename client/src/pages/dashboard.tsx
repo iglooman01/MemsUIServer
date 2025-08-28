@@ -363,16 +363,6 @@ export default function Dashboard() {
 
         </section>
 
-        {/* Social Links */}
-        <section className="glass-effect rounded-2xl p-8 text-center border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5">
-          <div className="flex justify-center gap-4 text-2xl">
-            <a href="#" className="hover:scale-110 transition-transform">📱</a>
-            <a href="#" className="hover:scale-110 transition-transform">🐦</a>
-            <a href="#" className="hover:scale-110 transition-transform">📺</a>
-            <a href="#" className="hover:scale-110 transition-transform">🎮</a>
-          </div>
-        </section>
-
         {/* Additional Details Section - All Information Visible */}
         <section className="glass-effect rounded-2xl p-8 mt-6 border border-gray-400/20 bg-gradient-to-br from-gray-400/5 to-slate-400/5">
           <h2 className="text-2xl font-bold text-center mb-8 text-gradient bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">Complete Platform Details</h2>
