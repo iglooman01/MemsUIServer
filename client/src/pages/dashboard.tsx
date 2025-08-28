@@ -84,7 +84,7 @@ export default function Dashboard() {
             <div className="bg-gradient-to-r from-cyan-400 to-purple-400 h-3 rounded-full w-3/4"></div>
           </div>
           <div className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-            {countdown.days} Days : {countdown.hours} Hrs : {countdown.seconds} Sec
+            {countdown.days} Days : {countdown.hours} Hrs : {countdown.minutes} Mins : {countdown.seconds} Sec
           </div>
         </section>
 
