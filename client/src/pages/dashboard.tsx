@@ -17,6 +17,8 @@ export default function Dashboard() {
   const [resendTimer, setResendTimer] = useState(30);
   const [isClaimingAirdrop, setIsClaimingAirdrop] = useState(false);
   const [referralCopied, setReferralCopied] = useState(false);
+  const [totalHolders, setTotalHolders] = useState(47832);
+  const [holdersIncreased, setHoldersIncreased] = useState(false);
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
   const [airdropTotal, setAirdropTotal] = useState(47832);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -53,6 +55,20 @@ export default function Dashboard() {
     const counter = setInterval(() => {
       setAirdropTotal(prev => prev + Math.floor(Math.random() * 3) + 1);
     }, 5000);
+
+    return () => clearInterval(counter);
+  }, []);
+
+  // Total holders counter with animation effect
+  useEffect(() => {
+    const counter = setInterval(() => {
+      setTotalHolders(prev => {
+        const increase = Math.floor(Math.random() * 5) + 1;
+        setHoldersIncreased(true);
+        setTimeout(() => setHoldersIncreased(false), 1000);
+        return prev + increase;
+      });
+    }, 6000);
 
     return () => clearInterval(counter);
   }, []);
@@ -582,10 +598,10 @@ export default function Dashboard() {
           {/* Animated Background Elements */}
           <div className="absolute inset-0">
             {/* Moving Circles */}
-            <div className="absolute top-10 left-10 w-20 h-20 bg-gradient-to-r from-cyan-400/20 to-purple-400/20 rounded-full animate-bounce"></div>
-            <div className="absolute top-20 right-20 w-16 h-16 bg-gradient-to-r from-purple-400/20 to-pink-400/20 rounded-full animate-pulse"></div>
-            <div className="absolute bottom-20 left-20 w-12 h-12 bg-gradient-to-r from-emerald-400/20 to-cyan-400/20 rounded-full animate-spin"></div>
-            <div className="absolute bottom-10 right-10 w-24 h-24 bg-gradient-to-r from-pink-400/20 to-orange-400/20 rounded-full animate-ping"></div>
+            <div className="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full animate-bounce"></div>
+            <div className="absolute top-20 right-20 w-16 h-16 bg-white/20 rounded-full animate-pulse"></div>
+            <div className="absolute bottom-20 left-20 w-12 h-12 bg-white/15 rounded-full animate-spin"></div>
+            <div className={`absolute bottom-10 right-10 w-24 h-24 bg-white/25 rounded-full animate-ping ${holdersIncreased ? 'animate-bounce scale-110' : ''}`} style={{ transition: 'all 0.3s ease' }}></div>
             
             {/* Floating Emojis */}
             <div className="absolute top-16 left-1/4 text-2xl animate-bounce" style={{ animationDelay: '0.5s' }}>🚀</div>
@@ -598,7 +614,7 @@ export default function Dashboard() {
           <div className="relative z-10">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-400 via-cyan-400 to-pink-400 bg-clip-text text-transparent animate-pulse">
-                🌟 Community 🌟
+                MemeStake Community
               </h2>
               <p className="text-gray-300 text-lg">Join our growing family of meme lovers!</p>
             </div>
@@ -618,12 +634,12 @@ export default function Dashboard() {
               </div>
               
               {/* Central Counter */}
-              <div className="relative bg-gradient-to-br from-purple-400/10 to-cyan-400/10 rounded-full w-40 h-40 flex items-center justify-center border-4 border-gradient-to-r from-purple-400/30 to-cyan-400/30 backdrop-blur-sm">
+              <div className={`relative bg-white/90 rounded-full w-40 h-40 flex items-center justify-center border-4 border-white/50 backdrop-blur-sm transition-all duration-300 ${holdersIncreased ? 'scale-105 shadow-lg shadow-white/30' : ''}`}>
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text animate-pulse">
-                    {airdropTotal.toLocaleString()}
+                  <div className={`text-4xl font-bold text-gray-800 animate-pulse transition-all duration-300 ${holdersIncreased ? 'scale-110 text-purple-600' : ''}`}>
+                    {totalHolders.toLocaleString()}
                   </div>
-                  <div className="text-purple-400 text-sm font-medium mt-1">Members</div>
+                  <div className="text-gray-600 text-sm font-medium mt-1">Total Live Holders</div>
                 </div>
               </div>
             </div>
