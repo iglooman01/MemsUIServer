@@ -103,12 +103,9 @@ export default function Dashboard() {
                       className="flex-1 rounded-xl border border-white/20 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
                       placeholder="Enter your email"
                     />
-                    <button
-                      onClick={handleGetOtp}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-semibold hover:opacity-90"
-                    >
-                      Get OTP
-                    </button>
+                    <div className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-center">
+                      <div className="text-cyan-400 font-semibold">📧 Sent</div>
+                    </div>
                   </div>
                   <div className="flex gap-3">
                     <input
@@ -118,12 +115,9 @@ export default function Dashboard() {
                       className="flex-1 rounded-xl border border-white/20 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
                       placeholder="Enter OTP"
                     />
-                    <button
-                      onClick={handleSubmitOtp}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-semibold hover:opacity-90"
-                    >
-                      Submit
-                    </button>
+                    <div className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-cyan-400/20 border border-emerald-400/30 text-center">
+                      <div className="text-emerald-400 font-semibold">✅ Verified</div>
+                    </div>
                   </div>
                   <p className="text-emerald-300 flex items-center gap-2">
                     ✅ Your email is verified successfully.
@@ -151,12 +145,12 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              {/* 3. Claim Your Airdrop */}
+              {/* 3. Your Airdrop Status */}
               <div>
-                <h3 className="text-xl font-semibold mb-4">3. Claim Your Airdrop</h3>
-                <button className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black text-lg font-bold hover:opacity-90">
-                  Claim Now
-                </button>
+                <h3 className="text-xl font-semibold mb-4">3. Your Airdrop Status</h3>
+                <div className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-center">
+                  <div className="text-white text-lg font-bold">✅ Airdrop Completed</div>
+                </div>
                 <div className="mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                   <p className="text-emerald-300 font-medium">
                     🎉 Congratulations! Your Airdrop Tokens: 500
@@ -173,9 +167,9 @@ export default function Dashboard() {
                 <h4 className="text-lg font-semibold mb-4">My Wallet</h4>
                 <div className="text-gray-300 mb-4">0x1234...abcd</div>
                 <div className="flex gap-2 text-2xl mb-4">🚀 💎 🎯 🔥</div>
-                <button className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-semibold hover:opacity-90">
-                  Deposit Tokens
-                </button>
+                <div className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-emerald-400/30 text-center">
+                  <div className="text-white font-semibold">💰 Wallet Connected</div>
+                </div>
               </div>
 
               {/* Token Details */}
