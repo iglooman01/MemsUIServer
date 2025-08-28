@@ -840,126 +840,233 @@ Don't miss out on this amazing opportunity! 🎯💎`;
 
           {/* Platform Features */}
           <div className="mb-8">
-            <h3 className="text-xl font-semibold mb-4 text-emerald-400">Roadmap</h3>
-            <div className="glass-effect rounded-xl p-6 border border-gradient-to-r from-emerald-400/20 to-cyan-400/20 bg-gradient-to-br from-emerald-400/5 to-cyan-400/5">
-              <div className="space-y-6">
-                
-                {/* Q1 2025 - COMPLETED */}
-                <div className="relative">
-                  <div className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold">✓</span>
-                    </div>
-                    <div className="flex-grow">
-                      <div className="flex items-center space-x-3 mb-2">
-                        <h4 className="font-bold text-emerald-400 text-lg">Q1 2025 - Platform Launch</h4>
-                        <span className="bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded-full text-xs font-medium">COMPLETED</span>
-                      </div>
-                      <div className="grid md:grid-cols-2 gap-3 text-sm">
-                        <div className="space-y-1">
-                          <div className="text-emerald-300">• Airdrop system launch</div>
-                          <div className="text-emerald-300">• Social media task integration</div>
-                          <div className="text-emerald-300">• Email verification system</div>
+            <div className="text-center mb-8">
+              <h3 className="text-3xl font-bold mb-2 bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent animate-pulse">🗺️ Roadmap</h3>
+              <p className="text-gray-400">Our journey to revolutionize the memes ecosystem</p>
+            </div>
+            
+            <div className="relative">
+              {/* Animated Background */}
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-400/5 via-cyan-400/5 to-purple-400/5 rounded-3xl blur-sm"></div>
+              
+              <div className="relative glass-effect rounded-3xl p-8 border border-gradient-to-r from-emerald-400/30 to-purple-400/30 bg-gradient-to-br from-emerald-400/10 via-cyan-400/10 to-purple-400/10 backdrop-blur-xl">
+                <div className="space-y-8 relative">
+                  
+                  {/* Timeline Line */}
+                  <div className="absolute left-6 top-6 bottom-6 w-0.5 bg-gradient-to-b from-emerald-500 via-cyan-500 via-purple-500 to-orange-500 opacity-30"></div>
+                  
+                  {/* Q1 2025 - COMPLETED */}
+                  <div className="relative group">
+                    <div className="absolute left-0 w-3 h-3 bg-emerald-500 rounded-full top-8 animate-pulse shadow-lg shadow-emerald-500/50"></div>
+                    <div className="ml-12 p-6 rounded-2xl bg-gradient-to-r from-emerald-500/20 to-green-500/20 border border-emerald-500/30 backdrop-blur-sm hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/20">
+                      <div className="flex items-start space-x-6">
+                        <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-emerald-500 to-green-500 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/30 group-hover:rotate-12 transition-all duration-300">
+                          <span className="text-white text-2xl">🎉</span>
                         </div>
-                        <div className="space-y-1">
-                          <div className="text-emerald-300">• Referral program activation</div>
-                          <div className="text-emerald-300">• Community dashboard</div>
-                          <div className="text-emerald-300">• Token smart contract deploy</div>
+                        <div className="flex-grow">
+                          <div className="flex items-center space-x-4 mb-3">
+                            <h4 className="text-2xl font-bold text-emerald-400">Q1 2025 - Platform Launch</h4>
+                            <span className="bg-emerald-500/30 text-emerald-300 px-3 py-1 rounded-full text-sm font-bold animate-bounce">✅ COMPLETED</span>
+                          </div>
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2 text-emerald-200 hover:text-emerald-100 transition-colors">
+                                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                                <span>🎁 Airdrop system launch</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-emerald-200 hover:text-emerald-100 transition-colors">
+                                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                                <span>📱 Social media task integration</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-emerald-200 hover:text-emerald-100 transition-colors">
+                                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                                <span>📧 Email verification system</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2 text-emerald-200 hover:text-emerald-100 transition-colors">
+                                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                                <span>👥 Referral program activation</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-emerald-200 hover:text-emerald-100 transition-colors">
+                                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                                <span>📊 Community dashboard</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-emerald-200 hover:text-emerald-100 transition-colors">
+                                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                                <span>🔗 Token smart contract deploy</span>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Q2 2025 - IN PROGRESS */}
-                <div className="relative">
-                  <div className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center animate-pulse">
-                      <span className="text-white font-bold">⚡</span>
-                    </div>
-                    <div className="flex-grow">
-                      <div className="flex items-center space-x-3 mb-2">
-                        <h4 className="font-bold text-cyan-400 text-lg">Q2 2025 - Enhanced Features</h4>
-                        <span className="bg-cyan-500/20 text-cyan-400 px-2 py-1 rounded-full text-xs font-medium animate-pulse">IN PROGRESS</span>
-                      </div>
-                      <div className="grid md:grid-cols-2 gap-3 text-sm">
-                        <div className="space-y-1">
-                          <div className="text-cyan-300">• Advanced staking pools</div>
-                          <div className="text-cyan-300">• Multi-tier reward system</div>
-                          <div className="text-cyan-300">• Mobile app development</div>
+                  {/* Q2 2025 - IN PROGRESS */}
+                  <div className="relative group">
+                    <div className="absolute left-0 w-3 h-3 bg-cyan-500 rounded-full top-8 animate-ping shadow-lg shadow-cyan-500/50"></div>
+                    <div className="ml-12 p-6 rounded-2xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 backdrop-blur-sm hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/20">
+                      <div className="flex items-start space-x-6">
+                        <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:rotate-12 transition-all duration-300 animate-pulse">
+                          <span className="text-white text-2xl">⚡</span>
                         </div>
-                        <div className="space-y-1">
-                          <div className="text-cyan-300">• Partnership integrations</div>
-                          <div className="text-cyan-300">• Enhanced security features</div>
-                          <div className="text-cyan-300">• API for developers</div>
+                        <div className="flex-grow">
+                          <div className="flex items-center space-x-4 mb-3">
+                            <h4 className="text-2xl font-bold text-cyan-400">Q2 2025 - Enhanced Features</h4>
+                            <span className="bg-cyan-500/30 text-cyan-300 px-3 py-1 rounded-full text-sm font-bold animate-pulse">🔄 IN PROGRESS</span>
+                          </div>
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2 text-cyan-200 hover:text-cyan-100 transition-colors">
+                                <span className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+                                <span>🎯 Advanced staking pools</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-cyan-200 hover:text-cyan-100 transition-colors">
+                                <span className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+                                <span>🏆 Multi-tier reward system</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-cyan-200 hover:text-cyan-100 transition-colors">
+                                <span className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+                                <span>📱 Mobile app development</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2 text-cyan-200 hover:text-cyan-100 transition-colors">
+                                <span className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+                                <span>🤝 Partnership integrations</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-cyan-200 hover:text-cyan-100 transition-colors">
+                                <span className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+                                <span>🔒 Enhanced security features</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-cyan-200 hover:text-cyan-100 transition-colors">
+                                <span className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+                                <span>🛠️ API for developers</span>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Q3 2025 - UPCOMING */}
-                <div className="relative">
-                  <div className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold">🚀</span>
-                    </div>
-                    <div className="flex-grow">
-                      <div className="flex items-center space-x-3 mb-2">
-                        <h4 className="font-bold text-purple-400 text-lg">Q3 2025 - Ecosystem Expansion</h4>
-                        <span className="bg-purple-500/20 text-purple-400 px-2 py-1 rounded-full text-xs font-medium">UPCOMING</span>
-                      </div>
-                      <div className="grid md:grid-cols-2 gap-3 text-sm">
-                        <div className="space-y-1">
-                          <div className="text-purple-300">• NFT marketplace launch</div>
-                          <div className="text-purple-300">• Play-to-earn games</div>
-                          <div className="text-purple-300">• Cross-chain integration</div>
+                  {/* Q3 2025 - UPCOMING */}
+                  <div className="relative group">
+                    <div className="absolute left-0 w-3 h-3 bg-purple-500 rounded-full top-8 animate-bounce shadow-lg shadow-purple-500/50"></div>
+                    <div className="ml-12 p-6 rounded-2xl bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 backdrop-blur-sm hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/20">
+                      <div className="flex items-start space-x-6">
+                        <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:rotate-12 transition-all duration-300">
+                          <span className="text-white text-2xl">🚀</span>
                         </div>
-                        <div className="space-y-1">
-                          <div className="text-purple-300">• DAO governance system</div>
-                          <div className="text-purple-300">• DeFi yield farming</div>
-                          <div className="text-purple-300">• Community tournaments</div>
+                        <div className="flex-grow">
+                          <div className="flex items-center space-x-4 mb-3">
+                            <h4 className="text-2xl font-bold text-purple-400">Q3 2025 - Ecosystem Expansion</h4>
+                            <span className="bg-purple-500/30 text-purple-300 px-3 py-1 rounded-full text-sm font-bold">🔮 UPCOMING</span>
+                          </div>
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2 text-purple-200 hover:text-purple-100 transition-colors">
+                                <span className="w-2 h-2 bg-purple-400 rounded-full"></span>
+                                <span>🎨 NFT marketplace launch</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-purple-200 hover:text-purple-100 transition-colors">
+                                <span className="w-2 h-2 bg-purple-400 rounded-full"></span>
+                                <span>🎮 Play-to-earn games</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-purple-200 hover:text-purple-100 transition-colors">
+                                <span className="w-2 h-2 bg-purple-400 rounded-full"></span>
+                                <span>🌐 Cross-chain integration</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2 text-purple-200 hover:text-purple-100 transition-colors">
+                                <span className="w-2 h-2 bg-purple-400 rounded-full"></span>
+                                <span>🗳️ DAO governance system</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-purple-200 hover:text-purple-100 transition-colors">
+                                <span className="w-2 h-2 bg-purple-400 rounded-full"></span>
+                                <span>🚜 DeFi yield farming</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-purple-200 hover:text-purple-100 transition-colors">
+                                <span className="w-2 h-2 bg-purple-400 rounded-full"></span>
+                                <span>🏆 Community tournaments</span>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Q4 2025 - FUTURE */}
-                <div className="relative">
-                  <div className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold">🌟</span>
-                    </div>
-                    <div className="flex-grow">
-                      <div className="flex items-center space-x-3 mb-2">
-                        <h4 className="font-bold text-orange-400 text-lg">Q4 2025 - Future Innovation</h4>
-                        <span className="bg-orange-500/20 text-orange-400 px-2 py-1 rounded-full text-xs font-medium">PLANNED</span>
-                      </div>
-                      <div className="grid md:grid-cols-2 gap-3 text-sm">
-                        <div className="space-y-1">
-                          <div className="text-orange-300">• AI-powered recommendations</div>
-                          <div className="text-orange-300">• Metaverse integration</div>
-                          <div className="text-orange-300">• Advanced analytics</div>
+                  {/* Q4 2025 - FUTURE */}
+                  <div className="relative group">
+                    <div className="absolute left-0 w-3 h-3 bg-orange-500 rounded-full top-8 shadow-lg shadow-orange-500/50"></div>
+                    <div className="ml-12 p-6 rounded-2xl bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 backdrop-blur-sm hover:scale-[1.02] transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/20">
+                      <div className="flex items-start space-x-6">
+                        <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/30 group-hover:rotate-12 transition-all duration-300">
+                          <span className="text-white text-2xl">🌟</span>
                         </div>
-                        <div className="space-y-1">
-                          <div className="text-orange-300">• Global expansion</div>
-                          <div className="text-orange-300">• Enterprise partnerships</div>
-                          <div className="text-orange-300">• Next-gen features</div>
+                        <div className="flex-grow">
+                          <div className="flex items-center space-x-4 mb-3">
+                            <h4 className="text-2xl font-bold text-orange-400">Q4 2025 - Future Innovation</h4>
+                            <span className="bg-orange-500/30 text-orange-300 px-3 py-1 rounded-full text-sm font-bold">🎯 PLANNED</span>
+                          </div>
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2 text-orange-200 hover:text-orange-100 transition-colors">
+                                <span className="w-2 h-2 bg-orange-400 rounded-full"></span>
+                                <span>🤖 AI-powered recommendations</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-orange-200 hover:text-orange-100 transition-colors">
+                                <span className="w-2 h-2 bg-orange-400 rounded-full"></span>
+                                <span>🌌 Metaverse integration</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-orange-200 hover:text-orange-100 transition-colors">
+                                <span className="w-2 h-2 bg-orange-400 rounded-full"></span>
+                                <span>📈 Advanced analytics</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2 text-orange-200 hover:text-orange-100 transition-colors">
+                                <span className="w-2 h-2 bg-orange-400 rounded-full"></span>
+                                <span>🌍 Global expansion</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-orange-200 hover:text-orange-100 transition-colors">
+                                <span className="w-2 h-2 bg-orange-400 rounded-full"></span>
+                                <span>🏢 Enterprise partnerships</span>
+                              </div>
+                              <div className="flex items-center space-x-2 text-orange-200 hover:text-orange-100 transition-colors">
+                                <span className="w-2 h-2 bg-orange-400 rounded-full"></span>
+                                <span>🚀 Next-gen features</span>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Progress Indicator */}
-                <div className="mt-6 pt-6 border-t border-gray-700/50">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-sm text-gray-400">Overall Progress</span>
-                    <span className="text-sm text-emerald-400 font-medium">40% Complete</span>
-                  </div>
-                  <div className="w-full bg-gray-700/50 rounded-full h-2">
-                    <div className="bg-gradient-to-r from-emerald-500 to-cyan-500 h-2 rounded-full w-[40%] animate-pulse"></div>
+                  {/* Enhanced Progress Indicator */}
+                  <div className="mt-8 pt-8 border-t border-gradient-to-r from-emerald-400/30 to-purple-400/30">
+                    <div className="text-center mb-6">
+                      <h5 className="text-xl font-bold text-transparent bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text mb-2">Overall Progress</h5>
+                      <div className="text-3xl font-bold text-emerald-400 mb-2">40%</div>
+                      <p className="text-gray-400 text-sm">Revolutionizing the memes ecosystem, one milestone at a time</p>
+                    </div>
+                    <div className="relative">
+                      <div className="w-full bg-gray-800/50 rounded-full h-4 shadow-inner">
+                        <div className="bg-gradient-to-r from-emerald-500 via-cyan-500 to-purple-500 h-4 rounded-full w-[40%] animate-pulse shadow-lg relative overflow-hidden">
+                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between mt-2 text-xs text-gray-500">
+                        <span>Launch</span>
+                        <span>Growth</span>
+                        <span>Expansion</span>
+                        <span>Innovation</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
