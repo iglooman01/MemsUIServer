@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
+import { SiTelegram, SiX, SiYoutube, SiDiscord } from "react-icons/si";
 
 export default function Dashboard() {
   const [email, setEmail] = useState("");
@@ -10,10 +11,10 @@ export default function Dashboard() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [airdropClaimed, setAirdropClaimed] = useState(false);
   const [tasks, setTasks] = useState([
-    { id: 1, name: "Join Telegram Group", icon: "📱", completed: false, url: "#" },
-    { id: 2, name: "Join Telegram Channel", icon: "📢", completed: false, url: "#" },
-    { id: 3, name: "Follow on Twitter/X", icon: "🐦", completed: false, url: "#" },
-    { id: 4, name: "Subscribe YouTube", icon: "📺", completed: false, url: "#" }
+    { id: 1, name: "Join Telegram Group", icon: SiTelegram, completed: false, url: "#" },
+    { id: 2, name: "Join Telegram Channel", icon: SiTelegram, completed: false, url: "#" },
+    { id: 3, name: "Follow on Twitter/X", icon: SiX, completed: false, url: "#" },
+    { id: 4, name: "Subscribe YouTube", icon: SiYoutube, completed: false, url: "#" }
   ]);
 
   // Check eligibility for airdrop claim
@@ -138,112 +139,91 @@ export default function Dashboard() {
 
               {/* 2. Social Media Tasks */}
               <div>
-                <h3 className="text-xl font-semibold mb-6 text-purple-400">2. Social Media Tasks</h3>
+                <h3 className="text-xl font-semibold mb-4 text-purple-400">2. Social Media Tasks</h3>
                 
                 {/* Important Note */}
-                <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-yellow-400/15 to-orange-400/15 border border-yellow-400/40 backdrop-blur-sm">
-                  <div className="flex items-center justify-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-yellow-400/20 flex items-center justify-center">
-                      <span className="text-yellow-400 text-lg">⚠️</span>
-                    </div>
-                    <p className="text-yellow-300 font-semibold">Complete all tasks to get airdrop tokens</p>
-                  </div>
+                <div className="mb-4 p-3 rounded-xl bg-gradient-to-r from-yellow-400/10 to-orange-400/10 border border-yellow-400/30">
+                  <p className="text-yellow-400 text-sm font-medium text-center flex items-center justify-center gap-2">
+                    ⚠️ Complete all tasks to get airdrop tokens
+                  </p>
                 </div>
                 
-                {/* Beautiful Task Cards */}
-                <div className="space-y-4">
-                  {tasks.map((task, index) => (
-                    <div key={task.id} className="relative group">
-                      <div className={`glass-effect rounded-2xl p-5 border transition-all duration-300 hover:scale-[1.02] ${
-                        task.completed 
-                          ? 'border-emerald-400/40 bg-gradient-to-r from-emerald-400/10 to-green-400/10 shadow-lg shadow-emerald-400/20' 
-                          : 'border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5 hover:border-purple-400/40'
-                      }`}>
-                        
-                        <div className="flex items-center gap-4">
-                          {/* Task Number */}
-                          <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${
-                            task.completed ? 'bg-emerald-400/20 text-emerald-400' : 'bg-gray-400/20 text-gray-400'
-                          }`}>
-                            {index + 1}
-                          </div>
+                {/* Compact Grid Layout */}
+                <div className="grid grid-cols-2 gap-3">
+                  {tasks.map((task) => {
+                    const IconComponent = task.icon;
+                    return (
+                      <div key={task.id} className="relative group">
+                        <div className={`glass-effect rounded-xl p-3 border transition-all duration-300 hover:scale-105 ${
+                          task.completed 
+                            ? 'border-emerald-400/40 bg-gradient-to-br from-emerald-400/10 to-green-400/10' 
+                            : 'border-gray-400/30 bg-gradient-to-br from-gray-400/5 to-slate-400/5 hover:border-purple-400/40'
+                        }`}>
                           
-                          {/* Icon */}
-                          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl ${
-                            task.completed 
-                              ? 'bg-gradient-to-br from-emerald-400/20 to-green-400/20 border border-emerald-400/30' 
-                              : 'bg-gradient-to-br from-purple-400/10 to-pink-400/10 border border-gray-400/20'
-                          }`}>
-                            {task.icon}
-                          </div>
-                          
-                          {/* Task Details */}
-                          <div className="flex-1">
-                            <h4 className="text-white font-semibold text-lg mb-1">
-                              {task.name}
-                            </h4>
-                            <p className={`text-sm ${
-                              task.completed ? 'text-emerald-400' : 'text-gray-400'
+                          {/* Icon and Status */}
+                          <div className="flex items-center justify-between mb-2">
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                              task.completed 
+                                ? 'bg-emerald-400/20 border border-emerald-400/30' 
+                                : 'bg-purple-400/10 border border-gray-400/20'
                             }`}>
-                              {task.completed ? 'Task completed successfully' : 'Click to complete this task'}
-                            </p>
-                          </div>
-                          
-                          {/* Status */}
-                          <div className="flex flex-col items-center gap-2">
-                            <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                              <IconComponent className={`w-5 h-5 ${
+                                task.completed ? 'text-emerald-400' : 'text-purple-400'
+                              }`} />
+                            </div>
+                            <div className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
                               task.completed 
                                 ? 'bg-emerald-400 text-black' 
-                                : 'bg-gray-400/30 text-gray-400 border-2 border-dashed border-gray-400/50'
+                                : 'bg-gray-400/30 text-gray-400'
                             }`}>
                               {task.completed ? '✓' : '○'}
                             </div>
-                            <span className={`text-xs font-medium ${
+                          </div>
+                          
+                          {/* Task Info */}
+                          <div className="text-center">
+                            <div className="text-white text-sm font-medium mb-1 leading-tight">
+                              {task.name}
+                            </div>
+                            <div className={`text-xs ${
                               task.completed ? 'text-emerald-400' : 'text-gray-400'
                             }`}>
-                              {task.completed ? 'Done' : 'Pending'}
-                            </span>
+                              {task.completed ? 'Completed' : 'Pending'}
+                            </div>
                           </div>
-                        </div>
-                        
-                        {/* Progress Bar */}
-                        <div className="mt-4">
-                          <div className="w-full h-2 bg-gray-600/30 rounded-full overflow-hidden">
-                            <div className={`h-full transition-all duration-500 ${
-                              task.completed 
-                                ? 'w-full bg-gradient-to-r from-emerald-400 to-green-400' 
-                                : 'w-0 bg-gray-400/50'
-                            }`}></div>
+                          
+                          {/* Small Progress Bar */}
+                          <div className="mt-2">
+                            <div className="w-full h-1 bg-gray-600/30 rounded-full overflow-hidden">
+                              <div className={`h-full transition-all duration-500 ${
+                                task.completed 
+                                  ? 'w-full bg-gradient-to-r from-emerald-400 to-green-400' 
+                                  : 'w-0 bg-gray-400/50'
+                              }`}></div>
+                            </div>
                           </div>
+                          
+                          {/* Hover Effect */}
+                          <div className={`absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${
+                            task.completed 
+                              ? 'bg-gradient-to-br from-emerald-400/5 to-green-400/5' 
+                              : 'bg-gradient-to-br from-purple-400/5 to-pink-400/5'
+                          }`}></div>
                         </div>
-                        
-                        {/* Hover Glow Effect */}
-                        <div className={`absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${
-                          task.completed 
-                            ? 'bg-gradient-to-r from-emerald-400/5 to-green-400/5' 
-                            : 'bg-gradient-to-r from-purple-400/5 to-pink-400/5'
-                        }`}></div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
                 
-                {/* Task Summary */}
-                <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-purple-400/10 to-cyan-400/10 border border-purple-400/20">
-                  <div className="flex items-center justify-between">
-                    <span className="text-gray-300">Progress:</span>
-                    <div className="flex items-center gap-3">
-                      <div className="text-purple-400 font-bold">
-                        {tasks.filter(t => t.completed).length}/{tasks.length} Completed
-                      </div>
-                      <div className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        allTasksCompleted 
-                          ? 'bg-emerald-400/20 text-emerald-400 border border-emerald-400/30' 
-                          : 'bg-orange-400/20 text-orange-400 border border-orange-400/30'
-                      }`}>
-                        {allTasksCompleted ? 'All Done!' : 'In Progress'}
-                      </div>
-                    </div>
+                {/* Progress Summary */}
+                <div className="mt-4 flex items-center justify-between text-sm">
+                  <span className="text-gray-400">Progress:</span>
+                  <div className={`px-3 py-1 rounded-full text-xs font-medium ${
+                    allTasksCompleted 
+                      ? 'bg-emerald-400/20 text-emerald-400' 
+                      : 'bg-orange-400/20 text-orange-400'
+                  }`}>
+                    {tasks.filter(t => t.completed).length}/{tasks.length} {allTasksCompleted ? 'Complete!' : 'Tasks'}
                   </div>
                 </div>
               </div>
