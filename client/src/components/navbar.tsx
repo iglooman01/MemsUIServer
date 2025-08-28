@@ -23,7 +23,7 @@ export default function Navbar({}: NavbarProps) {
           <Link href="/" className="flex items-center gap-3" data-testid="link-home">
             <img src={logoImage} alt="MemeStake Logo" className="h-9 w-9 rounded-full object-cover" />
             <span className="text-xl font-semibold text-white">
-              MemeStake
+              MemeStake ✨ UPDATED
             </span>
           </Link>
           
