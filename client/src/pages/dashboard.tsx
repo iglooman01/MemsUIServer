@@ -214,7 +214,7 @@ export default function Dashboard() {
                     </p>
                   )}
                   
-                  {otpSent && (
+                  {otpSent && !emailVerified && (
                     <div className="space-y-2">
                       <p className="text-gray-400 text-xs">
                         📧 OTP sent to your email. Check your spam folder if you don't see it.
@@ -238,7 +238,7 @@ export default function Dashboard() {
                     </div>
                   )}
                   
-                  {otpSent && (
+                  {otpSent && !emailVerified && (
                     <div className="flex gap-3">
                       <input
                         type="text"
@@ -253,22 +253,20 @@ export default function Dashboard() {
                       />
                       <button
                         onClick={handleSubmitOtp}
-                        disabled={isLoadingVerification || emailVerified}
+                        disabled={isLoadingVerification}
                         className={`px-6 py-3 rounded-xl font-semibold transition-all duration-200 ${
-                          emailVerified
-                            ? "bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-emerald-400"
-                            : isLoadingVerification
+                          isLoadingVerification
                             ? "bg-gray-600/20 border border-gray-400/30 text-gray-400 cursor-not-allowed"
                             : "bg-gradient-to-r from-emerald-400/20 to-cyan-400/20 border border-emerald-400/30 text-emerald-400 hover:bg-emerald-400/30"
                         }`}
                         data-testid="button-verify-otp"
                       >
-                        {isLoadingVerification ? "⏳ Verifying..." : emailVerified ? "✅ Verified" : "🔍 Verify"}
+                        {isLoadingVerification ? "⏳ Verifying..." : "🔍 Verify"}
                       </button>
                     </div>
                   )}
                   
-                  {verificationError && (
+                  {verificationError && !emailVerified && (
                     <p className="text-red-400 text-sm flex items-center gap-2">
                       ❌ {verificationError}
                     </p>
