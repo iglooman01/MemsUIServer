@@ -218,38 +218,34 @@ export default function Dashboard() {
               </div>
 
               {/* Token Details */}
-              <div className="glass-effect rounded-xl p-6 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5">
-                <h4 className="text-lg font-semibold mb-4 text-purple-400">Token Details</h4>
-                <div className="space-y-3 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">Token Name:</span>
-                    <span>MemeStake</span>
+              <div className="glass-effect rounded-2xl p-8 border border-purple-400/30 bg-gradient-to-br from-purple-400/10 to-pink-400/10 hover:border-purple-400/50 transition-all duration-300 group relative overflow-hidden">
+                <h4 className="text-xl font-bold mb-6 text-center bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Token Details</h4>
+                
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-400/5 to-pink-400/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div className="relative z-10 text-center">
+                  <div className="mb-6">
+                    <div className="text-5xl mb-4 animate-bounce">🎁</div>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">Ticker:</span>
-                    <span>MEMES</span>
+                  
+                  <div className="bg-gradient-to-r from-purple-400/20 to-pink-400/20 rounded-2xl p-6 border border-purple-400/30">
+                    <p className="text-lg font-semibold bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent animate-pulse">
+                      Invite your friends and get extra tokens
+                    </p>
+                    
+                    <div className="mt-4 flex justify-center">
+                      <div className="flex gap-1">
+                        <div className="w-2 h-2 bg-purple-400 rounded-full animate-ping"></div>
+                        <div className="w-2 h-2 bg-pink-400 rounded-full animate-ping" style={{ animationDelay: '0.2s' }}></div>
+                        <div className="w-2 h-2 bg-purple-400 rounded-full animate-ping" style={{ animationDelay: '0.4s' }}></div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">Chain:</span>
-                    <span>BNB Smart Chain (BEP20)</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">Total Supply:</span>
-                    <span>1,000,000,000</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-400">Contract Address:</span>
-                    <button
-                      onClick={handleCopyContract}
-                      className="px-2 py-1 rounded bg-purple-400/20 text-xs hover:bg-purple-400/30 border border-purple-400/30 text-purple-300"
-                    >
-                      Copy
-                    </button>
+                  
+                  <div className="mt-6">
+                    <div className="w-20 h-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full mx-auto opacity-60"></div>
                   </div>
                 </div>
-                <p className="text-xs text-gray-400 mt-4">
-                  Invite your friends and get extra tokens
-                </p>
               </div>
             </div>
           </div>
