@@ -1,12 +1,18 @@
 import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { SiTelegram, SiX, SiYoutube, SiDiscord } from "react-icons/si";
+import { apiRequest } from "@/lib/queryClient";
 import communityBg from '@/assets/community-bg.png';
 
 export default function Dashboard() {
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [emailVerified, setEmailVerified] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+  const [isLoadingOtp, setIsLoadingOtp] = useState(false);
+  const [isLoadingVerification, setIsLoadingVerification] = useState(false);
+  const [otpError, setOtpError] = useState("");
+  const [verificationError, setVerificationError] = useState("");
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
   const [airdropTotal, setAirdropTotal] = useState(47832);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -47,12 +53,56 @@ export default function Dashboard() {
     return () => clearInterval(counter);
   }, []);
 
-  const handleGetOtp = () => {
-    alert("OTP sent to your email!");
+  const handleGetOtp = async () => {
+    if (!email || !/\S+@\S+\.\S+/.test(email)) {
+      setOtpError("Please enter a valid email address");
+      return;
+    }
+
+    setIsLoadingOtp(true);
+    setOtpError("");
+    
+    try {
+      const response = await apiRequest("POST", "/api/auth/send-otp", { email });
+      
+      if (response.ok) {
+        setOtpSent(true);
+        setOtpError("");
+      } else {
+        const error = await response.json();
+        setOtpError(error.error || "Failed to send OTP");
+      }
+    } catch (error) {
+      setOtpError("Failed to send OTP. Please try again.");
+    } finally {
+      setIsLoadingOtp(false);
+    }
   };
 
-  const handleSubmitOtp = () => {
-    setEmailVerified(true);
+  const handleSubmitOtp = async () => {
+    if (!otp || otp.length !== 6) {
+      setVerificationError("Please enter a valid 6-digit OTP");
+      return;
+    }
+
+    setIsLoadingVerification(true);
+    setVerificationError("");
+
+    try {
+      const response = await apiRequest("POST", "/api/auth/verify-otp", { email, otp });
+
+      if (response.ok) {
+        setEmailVerified(true);
+        setVerificationError("");
+      } else {
+        const error = await response.json();
+        setVerificationError(error.error || "Failed to verify OTP");
+      }
+    } catch (error) {
+      setVerificationError("Failed to verify OTP. Please try again.");
+    } finally {
+      setIsLoadingVerification(false);
+    }
   };
 
   const handleTaskComplete = (taskId: number) => {
@@ -112,29 +162,76 @@ export default function Dashboard() {
                     <input
                       type="email"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        setOtpError("");
+                      }}
                       className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
                       placeholder="Enter your email"
+                      disabled={otpSent}
                     />
-                    <div className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-center">
-                      <div className="text-cyan-400 font-semibold">📧 Sent</div>
-                    </div>
+                    <button
+                      onClick={handleGetOtp}
+                      disabled={isLoadingOtp || otpSent}
+                      className={`px-6 py-3 rounded-xl font-semibold transition-all duration-200 ${
+                        otpSent
+                          ? "bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-emerald-400"
+                          : isLoadingOtp
+                          ? "bg-gray-600/20 border border-gray-400/30 text-gray-400 cursor-not-allowed"
+                          : "bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/30"
+                      }`}
+                      data-testid="button-send-otp"
+                    >
+                      {isLoadingOtp ? "⏳ Sending..." : otpSent ? "✅ Sent" : "📧 Send OTP"}
+                    </button>
                   </div>
-                  <div className="flex gap-3">
-                    <input
-                      type="text"
-                      value={otp}
-                      onChange={(e) => setOtp(e.target.value)}
-                      className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
-                      placeholder="Enter OTP"
-                    />
-                    <div className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-cyan-400/20 border border-emerald-400/30 text-center">
-                      <div className="text-emerald-400 font-semibold">✅ Verified</div>
+                  {otpError && (
+                    <p className="text-red-400 text-sm flex items-center gap-2">
+                      ❌ {otpError}
+                    </p>
+                  )}
+                  
+                  {otpSent && (
+                    <div className="flex gap-3">
+                      <input
+                        type="text"
+                        value={otp}
+                        onChange={(e) => {
+                          setOtp(e.target.value.replace(/\D/g, '').slice(0, 6));
+                          setVerificationError("");
+                        }}
+                        className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
+                        placeholder="Enter 6-digit OTP"
+                        maxLength={6}
+                      />
+                      <button
+                        onClick={handleSubmitOtp}
+                        disabled={isLoadingVerification || emailVerified}
+                        className={`px-6 py-3 rounded-xl font-semibold transition-all duration-200 ${
+                          emailVerified
+                            ? "bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-emerald-400"
+                            : isLoadingVerification
+                            ? "bg-gray-600/20 border border-gray-400/30 text-gray-400 cursor-not-allowed"
+                            : "bg-gradient-to-r from-emerald-400/20 to-cyan-400/20 border border-emerald-400/30 text-emerald-400 hover:bg-emerald-400/30"
+                        }`}
+                        data-testid="button-verify-otp"
+                      >
+                        {isLoadingVerification ? "⏳ Verifying..." : emailVerified ? "✅ Verified" : "🔍 Verify"}
+                      </button>
                     </div>
-                  </div>
-                  <p className="text-emerald-400 flex items-center gap-2">
-                    ✅ Your email is verified successfully.
-                  </p>
+                  )}
+                  
+                  {verificationError && (
+                    <p className="text-red-400 text-sm flex items-center gap-2">
+                      ❌ {verificationError}
+                    </p>
+                  )}
+                  
+                  {emailVerified && (
+                    <p className="text-emerald-400 flex items-center gap-2">
+                      ✅ Your email is verified successfully.
+                    </p>
+                  )}
                 </div>
               </div>
 

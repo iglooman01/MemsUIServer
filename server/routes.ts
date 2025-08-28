@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema } from "@shared/schema";
+import { sendOtpEmail } from "./services/emailService";
 import { z } from "zod";
 
 function generateOTP(): string {
@@ -42,8 +43,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         otpExpiresAt,
       });
 
-      // In production, send actual email here
-      console.log(`OTP for ${email}: ${otpCode}`);
+      // Send OTP email using Sendgrid
+      const emailSent = await sendOtpEmail(email, otpCode);
+      
+      if (!emailSent) {
+        console.log(`Fallback: OTP for ${email}: ${otpCode}`);
+      }
       
       res.json({ message: "OTP sent successfully", userId: user.id });
     } catch (error) {
