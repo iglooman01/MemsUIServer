@@ -517,28 +517,470 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* Stats Section */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-          <div className="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center border border-gray-500/20 bg-gradient-to-br from-cyan-500/5 to-blue-500/5">
-            <div className={`text-2xl sm:text-3xl font-black text-cyan-400 mb-2 transition-all duration-500 ${holdersIncreased ? 'scale-110 text-cyan-300' : ''}`}>
-              {totalHolders.toLocaleString()}
+        {/* MemeStake Community Section */}
+        <section className="glass-effect rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-purple-500/5 to-emerald-500/5"></div>
+          <div className="relative z-10">
+            <div className="text-center mb-8 sm:mb-12">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent mb-4">
+                MemeStake Community
+              </h2>
+              <p className="text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+                Building the future of decentralized meme culture with innovation, transparency, and community-first principles.
+              </p>
             </div>
-            <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">Total Live Holders</div>
-            <div className="text-xs text-slate-500 mt-1">Growing every second</div>
-          </div>
-          
-          <div className="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center border border-gray-500/20 bg-gradient-to-br from-purple-500/5 to-pink-500/5">
-            <div className="text-2xl sm:text-3xl font-black text-purple-400 mb-2">47K+</div>
-            <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">Community Members</div>
-            <div className="text-xs text-slate-500 mt-1">Active participants worldwide</div>
-          </div>
-          
-          <div className="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center border border-gray-500/20 bg-gradient-to-br from-emerald-500/5 to-green-500/5">
-            <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-2">
-              {airdropTotal.toLocaleString()}
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-6">
+              <div className="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center border border-gray-500/20 bg-gradient-to-br from-cyan-500/5 to-blue-500/5">
+                <div className={`text-2xl sm:text-3xl font-black text-cyan-400 mb-2 transition-all duration-500 ${holdersIncreased ? 'scale-110 text-cyan-300' : ''}`}>
+                  {totalHolders.toLocaleString()}
+                </div>
+                <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">Total Live Holders</div>
+                <div className="text-xs text-slate-500 mt-1">Growing every second</div>
+              </div>
+              
+              <div className="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center border border-gray-500/20 bg-gradient-to-br from-purple-500/5 to-pink-500/5">
+                <div className="text-2xl sm:text-3xl font-black text-purple-400 mb-2">47K+</div>
+                <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">Community Members</div>
+                <div className="text-xs text-slate-500 mt-1">Active participants worldwide</div>
+              </div>
+              
+              <div className="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center border border-gray-500/20 bg-gradient-to-br from-emerald-500/5 to-green-500/5">
+                <div className="text-2xl sm:text-3xl font-black text-emerald-400 mb-2">
+                  {airdropTotal.toLocaleString()}
+                </div>
+                <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">MEMES Distributed</div>
+                <div className="text-xs text-slate-500 mt-1">Rewarded to our community</div>
+              </div>
+
+              <div className="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center border border-gray-500/20 bg-gradient-to-br from-yellow-500/5 to-orange-500/5">
+                <div className="text-2xl sm:text-3xl font-black text-yellow-400 mb-2">24/7</div>
+                <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">Premium Support</div>
+                <div className="text-xs text-slate-500 mt-1">Always here to help you succeed</div>
+              </div>
             </div>
-            <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">MEMES Distributed</div>
-            <div className="text-xs text-slate-500 mt-1">Rewarded to our community</div>
+          </div>
+        </section>
+
+        {/* Complete Platform Details */}
+        <section className="glass-effect rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5">
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent mb-4">
+              Complete Platform Details
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
+            {/* Tokenomics */}
+            <div className="space-y-6">
+              <div className="glass-effect rounded-xl sm:rounded-2xl p-6 border border-gray-500/20 bg-gradient-to-br from-slate-900/30 to-slate-800/30">
+                <h3 className="text-xl sm:text-2xl font-bold text-white mb-4">Tokenomics</h3>
+                
+                <div className="mb-6">
+                  <h4 className="text-lg font-bold text-cyan-400 mb-3">MEMES Token</h4>
+                  <p className="text-gray-300 text-sm mb-4">The ultimate memes token for airdrops, staking, and community rewards</p>
+                  
+                  <div className="bg-slate-800/50 rounded-lg p-4 border border-cyan-400/20">
+                    <div className="text-center">
+                      <div className="text-2xl font-black text-cyan-400">1,000,000,000</div>
+                      <div className="text-sm text-gray-400">Total Supply</div>
+                      <div className="text-xs text-gray-500 mt-1">Fixed supply - no inflation</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h5 className="text-md font-bold text-purple-400">Token Distribution</h5>
+                  
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center p-3 bg-slate-800/30 rounded-lg border border-gray-600/20">
+                      <div>
+                        <div className="text-sm font-medium text-white">Public Sale & Airdrops</div>
+                        <div className="text-xs text-gray-400">Community distribution</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-cyan-400">50%</div>
+                        <div className="text-xs text-gray-400">500M tokens</div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between items-center p-3 bg-slate-800/30 rounded-lg border border-gray-600/20">
+                      <div>
+                        <div className="text-sm font-medium text-white">Staking Rewards</div>
+                        <div className="text-xs text-gray-400">Long-term incentives</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-emerald-400">30%</div>
+                        <div className="text-xs text-gray-400">300M tokens</div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between items-center p-3 bg-slate-800/30 rounded-lg border border-gray-600/20">
+                      <div>
+                        <div className="text-sm font-medium text-white">Team & Development</div>
+                        <div className="text-xs text-gray-400">24-month vesting</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-purple-400">20%</div>
+                        <div className="text-xs text-gray-400">200M tokens</div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between items-center p-3 bg-slate-800/30 rounded-lg border border-gray-600/20">
+                      <div>
+                        <div className="text-sm font-medium text-white">Marketing & Partnerships</div>
+                        <div className="text-xs text-gray-400">Growth & expansion</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-yellow-400">10%</div>
+                        <div className="text-xs text-gray-400">100M tokens</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6">
+                  <h5 className="text-md font-bold text-emerald-400 mb-3">Token Utility</h5>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-center">
+                      <span className="w-2 h-2 bg-cyan-400 rounded-full mr-3"></span>
+                      Airdrop rewards for task completion
+                    </li>
+                    <li className="flex items-center">
+                      <span className="w-2 h-2 bg-emerald-400 rounded-full mr-3"></span>
+                      Staking for additional rewards
+                    </li>
+                    <li className="flex items-center">
+                      <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                      Referral bonus multipliers
+                    </li>
+                    <li className="flex items-center">
+                      <span className="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                      Governance voting rights
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="mt-6 p-4 bg-blue-500/10 border border-blue-400/30 rounded-lg">
+                  <div className="text-sm text-blue-400 font-medium mb-2">Contract Address</div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-white font-mono text-xs">0xAbCdEf1234567890AbCdEf1234567890AbCdEf12</span>
+                    <button
+                      onClick={handleCopyContract}
+                      className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded text-xs hover:bg-blue-500/30 transition-colors"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-6">
+                  <h5 className="text-md font-bold text-cyan-400 mb-3">📄 Documentation</h5>
+                  <a
+                    href="/whitepaper.pdf"
+                    target="_blank"
+                    className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg font-medium hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 text-sm"
+                  >
+                    <span className="mr-2">📄</span>
+                    Download Whitepaper
+                    <span className="ml-2">⬇️</span>
+                  </a>
+                  <div className="text-xs text-gray-400 mt-2">Complete technical documentation and tokenomics</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Staking Features */}
+            <div className="space-y-6">
+              <div className="glass-effect rounded-xl sm:rounded-2xl p-6 border border-gray-500/20 bg-gradient-to-br from-slate-900/30 to-slate-800/30">
+                <h3 className="text-xl sm:text-2xl font-bold text-white mb-6">Staking Features</h3>
+                
+                <div className="space-y-6">
+                  <div className="text-center p-6 bg-gradient-to-br from-yellow-500/10 to-orange-500/10 rounded-xl border border-yellow-400/20">
+                    <div className="text-4xl mb-3">💰</div>
+                    <h4 className="text-lg font-bold text-yellow-400 mb-2">High APY</h4>
+                    <p className="text-gray-300 text-sm">Up to 250% APY for long-term staking</p>
+                  </div>
+                  
+                  <div className="text-center p-6 bg-gradient-to-br from-purple-500/10 to-indigo-500/10 rounded-xl border border-purple-400/20">
+                    <div className="text-4xl mb-3">🔒</div>
+                    <h4 className="text-lg font-bold text-purple-400 mb-2">Flexible Periods</h4>
+                    <p className="text-gray-300 text-sm">1 month to 1 year staking options</p>
+                  </div>
+                  
+                  <div className="text-center p-6 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 rounded-xl border border-cyan-400/20">
+                    <div className="text-4xl mb-3">⚡</div>
+                    <h4 className="text-lg font-bold text-cyan-400 mb-2">Instant Rewards</h4>
+                    <p className="text-gray-300 text-sm">Daily reward distribution</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Detailed Roadmap */}
+        <section className="glass-effect rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5">
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent mb-4">
+              🗺️ Roadmap
+            </h2>
+            <p className="text-gray-300 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+              Our journey to revolutionize the memes ecosystem
+            </p>
+          </div>
+
+          <div className="space-y-8">
+            {/* Q1 2025 */}
+            <div className="glass-effect rounded-xl p-6 border border-emerald-400/30 bg-gradient-to-br from-emerald-500/10 to-green-500/10">
+              <div className="flex items-center mb-4">
+                <div className="text-2xl mr-3">🎉</div>
+                <div>
+                  <h3 className="text-xl font-bold text-emerald-400">Q1 2025 - Platform Launch</h3>
+                  <div className="text-sm text-emerald-300 font-medium">✅ COMPLETED</div>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-300">
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-emerald-400 rounded-full mr-3"></span>
+                  🎁 Airdrop system launch
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-emerald-400 rounded-full mr-3"></span>
+                  📱 Social media task integration
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-emerald-400 rounded-full mr-3"></span>
+                  📧 Email verification system
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-emerald-400 rounded-full mr-3"></span>
+                  👥 Referral program activation
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-emerald-400 rounded-full mr-3"></span>
+                  📊 Community dashboard
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-emerald-400 rounded-full mr-3"></span>
+                  🔗 Token smart contract deploy
+                </div>
+              </div>
+            </div>
+
+            {/* Q2 2025 */}
+            <div className="glass-effect rounded-xl p-6 border border-cyan-400/30 bg-gradient-to-br from-cyan-500/10 to-blue-500/10">
+              <div className="flex items-center mb-4">
+                <div className="text-2xl mr-3">⚡</div>
+                <div>
+                  <h3 className="text-xl font-bold text-cyan-400">Q2 2025 - Enhanced Features</h3>
+                  <div className="text-sm text-cyan-300 font-medium">🔄 IN PROGRESS</div>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-300">
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-cyan-400 rounded-full mr-3"></span>
+                  🎯 Advanced staking pools
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-cyan-400 rounded-full mr-3"></span>
+                  🏆 Multi-tier reward system
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-cyan-400 rounded-full mr-3"></span>
+                  📱 Mobile app development
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-cyan-400 rounded-full mr-3"></span>
+                  🤝 Partnership integrations
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-cyan-400 rounded-full mr-3"></span>
+                  🔒 Enhanced security features
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-cyan-400 rounded-full mr-3"></span>
+                  🛠️ API for developers
+                </div>
+              </div>
+            </div>
+
+            {/* Q3 2025 */}
+            <div className="glass-effect rounded-xl p-6 border border-purple-400/30 bg-gradient-to-br from-purple-500/10 to-indigo-500/10">
+              <div className="flex items-center mb-4">
+                <div className="text-2xl mr-3">🚀</div>
+                <div>
+                  <h3 className="text-xl font-bold text-purple-400">Q3 2025 - Ecosystem Expansion</h3>
+                  <div className="text-sm text-purple-300 font-medium">🔮 UPCOMING</div>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-300">
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  🎨 NFT marketplace launch
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  🎮 Play-to-earn games
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  🌐 Cross-chain integration
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  🗳️ DAO governance system
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  🚜 DeFi yield farming
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  🏆 Community tournaments
+                </div>
+              </div>
+            </div>
+
+            {/* Q4 2025 */}
+            <div className="glass-effect rounded-xl p-6 border border-yellow-400/30 bg-gradient-to-br from-yellow-500/10 to-orange-500/10">
+              <div className="flex items-center mb-4">
+                <div className="text-2xl mr-3">🌟</div>
+                <div>
+                  <h3 className="text-xl font-bold text-yellow-400">Q4 2025 - Future Innovation</h3>
+                  <div className="text-sm text-yellow-300 font-medium">🎯 PLANNED</div>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-300">
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                  🤖 AI-powered recommendations
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                  🌌 Metaverse integration
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                  📈 Advanced analytics
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                  🌍 Global expansion
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                  🏢 Enterprise partnerships
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-yellow-400 rounded-full mr-3"></span>
+                  🚀 Next-gen features
+                </div>
+              </div>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="glass-effect rounded-xl p-6 border border-gray-500/20 bg-gradient-to-br from-slate-900/30 to-slate-800/30">
+              <h5 className="text-lg font-bold text-white mb-4 text-center">Overall Progress</h5>
+              <div className="w-full bg-slate-800/60 rounded-xl h-4 mb-4 border border-gray-400/20 shadow-inner">
+                <div className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-400 h-4 rounded-xl w-2/5 relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
+                </div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-cyan-400 mb-2">40%</div>
+                <div className="text-sm text-gray-400">Revolutionizing the memes ecosystem, one milestone at a time</div>
+                <div className="flex justify-center mt-4 space-x-4 text-xs text-gray-500">
+                  <span>Launch</span>
+                  <span>Growth</span>
+                  <span>Expansion</span>
+                  <span>Innovation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="glass-effect rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5">
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent mb-4">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-gray-300 text-base sm:text-lg">
+              Everything you need to know about MemeStake
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto space-y-4">
+            {[
+              {
+                question: "What is MemeStake?",
+                answer: "MemeStake is a comprehensive cryptocurrency platform that combines meme coin staking with gamified user engagement. Users can participate in task-based airdrops, stake various meme tokens, and earn rewards through our referral system."
+              },
+              {
+                question: "How do I earn rewards?",
+                answer: "You can earn rewards by completing social media tasks, referring friends, and staking your MEMES tokens. Each completed task earns you airdrop tokens, while referrals provide bonus multipliers."
+              },
+              {
+                question: "Is my investment safe?",
+                answer: "Yes, MemeStake uses industry-standard security measures including smart contract audits, secure wallet integration, and transparent tokenomics. All transactions are recorded on the blockchain for complete transparency."
+              },
+              {
+                question: "When can I withdraw my tokens?",
+                answer: "Airdrop tokens can be claimed immediately after completing all required tasks. Staked tokens follow the staking period you choose (1 month to 1 year), while referral tokens will be distributed slot-by-slot after coin launch."
+              },
+              {
+                question: "What are the tokenomics?",
+                answer: "MEMES has a fixed supply of 1 billion tokens: 50% for public sale & airdrops, 30% for staking rewards, 20% for team & development (24-month vesting), and 10% for marketing & partnerships."
+              },
+              {
+                question: "How does staking work?",
+                answer: "Stake your MEMES tokens for flexible periods (1 month to 1 year) and earn up to 250% APY. Rewards are distributed daily, and you can choose your staking duration based on your investment strategy."
+              }
+            ].map((faq, index) => (
+              <div key={index} className="glass-effect rounded-xl border border-gray-500/20 bg-gradient-to-br from-slate-900/30 to-slate-800/30 overflow-hidden">
+                <button
+                  onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
+                  className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-slate-800/30 transition-colors"
+                  data-testid={`button-faq-${index}`}
+                >
+                  <span className="font-medium text-white">{faq.question}</span>
+                  <div className="flex items-center">
+                    <span className="text-cyan-400 font-medium text-sm mr-2">Show</span>
+                    <ChevronDown 
+                      className={`w-5 h-5 text-cyan-400 transition-transform duration-200 ${
+                        expandedFaq === index ? 'rotate-180' : ''
+                      }`} 
+                    />
+                  </div>
+                </button>
+                {expandedFaq === index && (
+                  <div className="px-6 pb-4">
+                    <p className="text-gray-300 text-sm leading-relaxed">{faq.answer}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-400/30 rounded-xl">
+              <div className="text-2xl mr-3">💬</div>
+              <div>
+                <h4 className="text-lg font-bold text-cyan-400 mb-1">Still need help?</h4>
+                <p className="text-gray-300 text-sm mb-3">Our community team is here to help you get started with MemeStake</p>
+                <a
+                  href="https://t.me/memestake_official"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg font-medium hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 text-sm"
+                  data-testid="link-contact-support"
+                >
+                  Contact Support
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
