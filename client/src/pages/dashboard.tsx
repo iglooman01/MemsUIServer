@@ -714,7 +714,7 @@ Don't miss out on this amazing opportunity! 🎯💎`;
                     MEMES Token
                   </h4>
                   <p className="text-gray-400 text-sm">
-                    The ultimate meme token for airdrops, staking, and community rewards
+                    The ultimate memes token for airdrops, staking, and community rewards
                   </p>
                 </div>
 
