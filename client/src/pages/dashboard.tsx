@@ -811,63 +811,6 @@ export default function Dashboard() {
                 </div>
               </div>
             </div>
-            
-            {/* Premium Call-to-Action */}
-            <div className="text-center">
-              <div className="max-w-4xl mx-auto">
-                <h3 className="text-3xl font-bold text-slate-200 mb-6">Ready to Shape the Future?</h3>
-                <p className="text-lg text-slate-400 mb-12 max-w-2xl mx-auto">
-                  Join thousands of innovators, creators, and meme enthusiasts building the next generation of decentralized culture.
-                </p>
-                
-                <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                  <a
-                    href="https://t.me/memestake_official"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative px-10 py-5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl text-white font-bold text-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-purple-500/25 transform hover:scale-105 inline-flex items-center space-x-3"
-                    data-testid="link-join-community"
-                  >
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-                    </svg>
-                    <span>Join Our Community</span>
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-                  </a>
-                  
-                  <button
-                    onClick={() => {
-                      const shareMessage = `🚀 Join MemeStake - the ultimate meme token airdrop platform! 
-
-Complete simple social media tasks, earn exclusive tokens, and connect with fellow meme lovers.
-
-Join our Telegram community: https://t.me/memestake_official
-
-Don't miss out on this amazing opportunity! 🎯💎`;
-                      
-                      navigator.clipboard.writeText(shareMessage);
-                      setShareCopied(true);
-                      setTimeout(() => setShareCopied(false), 2000);
-                      
-                      // Open Telegram
-                      window.open('https://t.me/share/url?url=https://memestake.com&text=Join%20MemeStake%20-%20Ultimate%20meme%20token%20airdrop%20platform!', '_blank');
-                    }}
-                    className="group relative px-10 py-5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl text-white font-bold text-lg hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-cyan-500/25 transform hover:scale-105 inline-flex items-center space-x-3"
-                    data-testid="button-share-earn"
-                  >
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
-                    </svg>
-                    <span>{shareCopied ? '✓ Message Copied!' : 'Share & Earn Rewards'}</span>
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
-                  </button>
-                </div>
-                
-                <div className="mt-8 text-sm text-slate-500">
-                  <p>🔒 Secure • 🌍 Global • ⚡ Instant</p>
-                </div>
-              </div>
-            </div>
           </div>
 
         </section>
@@ -1398,7 +1341,66 @@ Website: https://memestake.com
 
         </section>
 
-        {/* Final Footer */}
+        {/* Ready to Shape the Future - Call to Action */}
+        <section className="glass-effect rounded-2xl p-8 mt-6 border border-purple-400/30 bg-gradient-to-br from-purple-500/10 to-pink-500/10 backdrop-blur-xl">
+          <div className="text-center">
+            <div className="max-w-4xl mx-auto">
+              <h3 className="text-3xl font-bold text-slate-200 mb-6">Ready to Shape the Future?</h3>
+              <p className="text-lg text-slate-400 mb-12 max-w-2xl mx-auto">
+                Join thousands of innovators, creators, and meme enthusiasts building the next generation of decentralized culture.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a
+                  href="https://t.me/memestake_official"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative px-10 py-5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl text-white font-bold text-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-purple-500/25 transform hover:scale-105 inline-flex items-center space-x-3"
+                  data-testid="link-join-community"
+                >
+                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                  </svg>
+                  <span>Join Our Community</span>
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+                </a>
+                
+                <button
+                  onClick={() => {
+                    const shareMessage = `🚀 Join MemeStake - the ultimate meme token airdrop platform! 
+
+Complete simple social media tasks, earn exclusive tokens, and connect with fellow meme lovers.
+
+Join our Telegram community: https://t.me/memestake_official
+
+Don't miss out on this amazing opportunity! 🎯💎`;
+                    
+                    navigator.clipboard.writeText(shareMessage);
+                    setShareCopied(true);
+                    setTimeout(() => setShareCopied(false), 2000);
+                    
+                    // Open Telegram
+                    window.open('https://t.me/share/url?url=https://memestake.com&text=Join%20MemeStake%20-%20Ultimate%20meme%20token%20airdrop%20platform!', '_blank');
+                  }}
+                  className="group relative px-10 py-5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl text-white font-bold text-lg hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-cyan-500/25 transform hover:scale-105 inline-flex items-center space-x-3"
+                  data-testid="button-share-earn"
+                >
+                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+                  </svg>
+                  <span>{shareCopied ? '✓ Message Copied!' : 'Share & Earn Rewards'}</span>
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+                </button>
+              </div>
+              
+              <div className="mt-8 text-sm text-slate-500">
+                <p>🔒 Secure • 🌍 Global • ⚡ Instant</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Final Footer */
         <footer className="glass-effect rounded-2xl p-6 text-center border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5 mt-6">
           {/* Social Media Icons */}
           <div className="flex justify-center items-center gap-4 mb-4">
@@ -1453,7 +1455,6 @@ Website: https://memestake.com
             <p className="text-gray-500 text-sm">© 2025 MemeStake. All rights reserved.</p>
           </div>
         </footer>
-
       </div>
     </div>
   );
