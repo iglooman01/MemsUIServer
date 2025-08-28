@@ -284,15 +284,6 @@ export default function Dashboard() {
             {/* RIGHT COLUMN */}
             <div className="space-y-6">
               
-              {/* My Wallet */}
-              <div className="glass-effect rounded-xl p-6 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5">
-                <h4 className="text-lg font-semibold mb-4 text-cyan-400">My Wallet</h4>
-                <div className="text-gray-300 mb-4">0x1234...abcd</div>
-                <div className="flex gap-2 text-2xl mb-4">🚀 💎 🎯 🔥</div>
-                <div className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-emerald-400/30 text-center">
-                  <div className="text-white font-semibold">💰 Wallet Connected</div>
-                </div>
-              </div>
 
             </div>
           </div>
