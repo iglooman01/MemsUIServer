@@ -15,6 +15,7 @@ export default function Dashboard() {
   const [verificationError, setVerificationError] = useState("");
   const [canResend, setCanResend] = useState(false);
   const [resendTimer, setResendTimer] = useState(30);
+  const [isClaimingAirdrop, setIsClaimingAirdrop] = useState(false);
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
   const [airdropTotal, setAirdropTotal] = useState(47832);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -139,9 +140,23 @@ export default function Dashboard() {
     alert("Contract address copied!");
   };
 
-  const handleClaimAirdrop = () => {
-    if (isEligible) {
+  const handleClaimAirdrop = async () => {
+    if (!isEligible) return;
+    
+    setIsClaimingAirdrop(true);
+    
+    try {
+      // Simulate smart contract call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      // Here would be actual smart contract interaction
+      // Example: const result = await contractInstance.claimAirdrop();
+      
       setAirdropClaimed(true);
+    } catch (error) {
+      alert("Failed to claim airdrop. Please try again.");
+    } finally {
+      setIsClaimingAirdrop(false);
     }
   };
 
@@ -420,14 +435,87 @@ export default function Dashboard() {
               {/* 3. Your Airdrop Status */}
               <div>
                 <h3 className="text-xl font-semibold mb-4 text-emerald-400">3. Your Airdrop Status</h3>
-                <div className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-center">
-                  <div className="text-white text-lg font-bold">✅ Airdrop Completed</div>
-                </div>
-                <div className="mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                  <p className="text-emerald-400 font-medium">
-                    🎉 Congratulations! Your Airdrop Tokens: 500
-                  </p>
-                </div>
+                
+                {!airdropClaimed ? (
+                  <div className="space-y-4">
+                    {/* Eligibility Status */}
+                    <div className={`w-full py-4 rounded-xl text-center border ${
+                      isEligible 
+                        ? 'bg-gradient-to-r from-emerald-400/20 to-green-400/20 border-emerald-400/30' 
+                        : 'bg-gradient-to-r from-orange-400/20 to-yellow-400/20 border-orange-400/30'
+                    }`}>
+                      <div className={`text-lg font-bold ${isEligible ? 'text-emerald-400' : 'text-orange-400'}`}>
+                        {isEligible 
+                          ? '🎉 Congratulations, you are eligible for airdrop! Claim now'
+                          : '⏳ Complete email verification and all tasks to become eligible'
+                        }
+                      </div>
+                    </div>
+                    
+                    {/* Claim Button */}
+                    {isEligible && (
+                      <button
+                        onClick={handleClaimAirdrop}
+                        disabled={isClaimingAirdrop}
+                        className={`w-full py-4 rounded-xl font-bold text-lg transition-all duration-200 ${
+                          isClaimingAirdrop
+                            ? 'bg-gray-600/20 border border-gray-400/30 text-gray-400 cursor-not-allowed'
+                            : 'bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white shadow-lg hover:shadow-xl hover:scale-[1.02]'
+                        }`}
+                        data-testid="button-claim-airdrop"
+                      >
+                        {isClaimingAirdrop ? '⏳ Claiming Airdrop...' : '🎁 Claim Your Airdrop'}
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {/* Success Message */}
+                    <div className="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-center">
+                      <div className="text-emerald-400 text-lg font-bold">✅ Airdrop Claimed Successfully!</div>
+                    </div>
+                    
+                    {/* Token Amount */}
+                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                      <p className="text-emerald-400 font-medium text-center">
+                        🎉 Congratulations! Your Airdrop Tokens: 500 MEME
+                      </p>
+                    </div>
+                    
+                    {/* Wallet Guide */}
+                    <div className="p-4 rounded-xl bg-blue-400/10 border border-blue-400/20">
+                      <div className="space-y-3">
+                        <p className="text-blue-400 text-sm font-medium">
+                          💡 Don't see tokens in your wallet?
+                        </p>
+                        <p className="text-gray-300 text-xs">
+                          You need to manually add the token to your wallet using our contract address:
+                        </p>
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            value="0xAbCdEf1234567890AbCdEf1234567890AbCdEf12"
+                            readOnly
+                            className="flex-1 px-3 py-2 rounded-lg bg-black/30 border border-blue-400/30 text-blue-400 text-xs font-mono"
+                          />
+                          <button
+                            onClick={() => {
+                              navigator.clipboard.writeText("0xAbCdEf1234567890AbCdEf1234567890AbCdEf12");
+                              alert("Contract address copied!");
+                            }}
+                            className="px-3 py-2 bg-blue-400/20 hover:bg-blue-400/30 border border-blue-400/30 rounded-lg text-blue-400 text-xs font-medium transition-colors"
+                            data-testid="button-copy-contract"
+                          >
+                            Copy
+                          </button>
+                        </div>
+                        <p className="text-gray-400 text-xs">
+                          Search for "Add Custom Token" in your wallet and paste this address.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* 4. Referral */}
