@@ -16,6 +16,7 @@ export default function Dashboard() {
   const [canResend, setCanResend] = useState(false);
   const [resendTimer, setResendTimer] = useState(30);
   const [isClaimingAirdrop, setIsClaimingAirdrop] = useState(false);
+  const [referralCopied, setReferralCopied] = useState(false);
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
   const [airdropTotal, setAirdropTotal] = useState(47832);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -553,11 +554,12 @@ export default function Dashboard() {
                       <button
                         onClick={() => {
                           navigator.clipboard.writeText("https://memestake.com/ref/user123");
-                          alert("Referral link copied!");
+                          setReferralCopied(true);
+                          setTimeout(() => setReferralCopied(false), 2000);
                         }}
                         className="px-4 py-2 bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/30 rounded-lg text-emerald-400 text-sm font-medium transition-colors"
                       >
-                        Copy
+                        {referralCopied ? 'Done' : 'Copy'}
                       </button>
                     </div>
                   </div>
