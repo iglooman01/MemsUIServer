@@ -179,42 +179,97 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0B1020] to-[#1B0F3F] text-white font-sans">
+    <div className="min-h-screen bg-gradient-to-br from-[#0F1419] via-[#1A1B23] to-[#0B0E11] text-white font-['Inter'] antialiased">
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+      <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
         
         {/* 2. AIRDROP END TIMER */}
-        <section className="glass-effect rounded-2xl p-6 text-center border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5">
-          <h2 className="text-xl font-semibold mb-4 text-cyan-400">🎁 Airdrop End</h2>
-          <div className="w-full bg-gray-800/50 rounded-full h-3 mb-4 border border-cyan-400/30">
-            <div className="bg-gradient-to-r from-cyan-400 to-purple-400 h-3 rounded-full w-3/4"></div>
-          </div>
-          <div className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-            {countdown.days} Days : {countdown.hours} Hrs : {countdown.minutes} Mins : {countdown.seconds} Sec
+        <section className="relative overflow-hidden rounded-3xl p-8 text-center border border-cyan-500/30 bg-gradient-to-br from-slate-900/80 via-cyan-900/10 to-purple-900/20 backdrop-blur-xl shadow-2xl">
+          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-purple-500/5 to-emerald-500/5"></div>
+          <div className="relative z-10">
+            <div className="flex items-center justify-center space-x-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 animate-pulse"></div>
+              <h2 className="text-2xl font-bold text-slate-200 tracking-wide">Airdrop Countdown</h2>
+              <div className="w-3 h-3 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400 animate-pulse"></div>
+            </div>
+            <div className="w-full bg-slate-800/60 rounded-2xl h-4 mb-8 border border-cyan-400/20 shadow-inner">
+              <div className="bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 h-4 rounded-2xl w-3/4 relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
+              </div>
+            </div>
+            <div className="grid grid-cols-4 gap-6 max-w-2xl mx-auto">
+              <div className="bg-slate-800/50 rounded-2xl p-4 border border-cyan-400/20">
+                <div className="text-3xl font-black text-cyan-400 mb-1">{countdown.days}</div>
+                <div className="text-sm font-medium text-slate-400 uppercase tracking-wider">Days</div>
+              </div>
+              <div className="bg-slate-800/50 rounded-2xl p-4 border border-purple-400/20">
+                <div className="text-3xl font-black text-purple-400 mb-1">{countdown.hours}</div>
+                <div className="text-sm font-medium text-slate-400 uppercase tracking-wider">Hours</div>
+              </div>
+              <div className="bg-slate-800/50 rounded-2xl p-4 border border-emerald-400/20">
+                <div className="text-3xl font-black text-emerald-400 mb-1">{countdown.minutes}</div>
+                <div className="text-sm font-medium text-slate-400 uppercase tracking-wider">Minutes</div>
+              </div>
+              <div className="bg-slate-800/50 rounded-2xl p-4 border border-orange-400/20">
+                <div className="text-3xl font-black text-orange-400 mb-1">{countdown.seconds}</div>
+                <div className="text-sm font-medium text-slate-400 uppercase tracking-wider">Seconds</div>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* 3. NEWS BAR */}
-        <section className="glass-effect rounded-2xl p-4 border border-orange-400/20 bg-gradient-to-r from-orange-400/5 to-red-400/5">
-          <div className="overflow-hidden whitespace-nowrap">
-            <div className="animate-marquee inline-block text-orange-300">
-              🚀 MemeStake airdrop is live! Complete tasks to claim your tokens, invite friends for extra rewards, and join our Telegram for updates.
+        <section className="relative overflow-hidden rounded-2xl p-5 border border-orange-400/30 bg-gradient-to-r from-slate-900/80 via-orange-900/20 to-red-900/20 backdrop-blur-xl shadow-lg">
+          <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 via-red-500/10 to-orange-500/10"></div>
+          <div className="relative z-10 flex items-center space-x-4">
+            <div className="flex space-x-2">
+              <div className="w-2 h-2 rounded-full bg-orange-400 animate-bounce"></div>
+              <div className="w-2 h-2 rounded-full bg-red-400 animate-bounce" style={{animationDelay: '0.2s'}}></div>
+              <div className="w-2 h-2 rounded-full bg-orange-400 animate-bounce" style={{animationDelay: '0.4s'}}></div>
+            </div>
+            <div className="overflow-hidden flex-1">
+              <div className="animate-marquee inline-block text-orange-200 font-medium tracking-wide">
+                🚀 MemeStake airdrop is LIVE! Complete social tasks to claim exclusive MEMES tokens • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+              </div>
             </div>
           </div>
         </section>
 
         {/* 4. AIRDROP - Large 2-column card */}
-        <section className="glass-effect rounded-2xl p-8 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-cyan-400/5">
-          <div className="grid lg:grid-cols-2 gap-8">
+        <section className="relative overflow-hidden rounded-3xl p-10 border border-purple-400/30 bg-gradient-to-br from-slate-900/90 via-purple-900/20 to-cyan-900/20 backdrop-blur-2xl shadow-2xl">
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-cyan-500/5 to-emerald-500/5"></div>
+          <div className="relative z-10">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-black mb-4 bg-gradient-to-r from-purple-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent tracking-tight">
+                Claim Your MEMES Airdrop
+              </h2>
+              <p className="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                Complete the verification steps below to claim your exclusive MEMES tokens and join our growing community.
+              </p>
+            </div>
+            <div className="grid lg:grid-cols-2 gap-12">
             
             {/* LEFT COLUMN */}
             <div className="space-y-8">
               
               {/* 1. Email Verification */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4 text-cyan-400">1. Email Verification</h3>
-                <div className="space-y-3">
-                  <div className="flex gap-3">
+              <div className="space-y-6">
+                <div className="flex items-center space-x-3 mb-6">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center shadow-lg">
+                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-200">Email Verification</h3>
+                  {emailVerified && (
+                    <div className="flex items-center space-x-2 px-3 py-1 bg-emerald-500/20 border border-emerald-400/30 rounded-full">
+                      <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                      <span className="text-emerald-400 text-sm font-medium">Verified</span>
+                    </div>
+                  )}
+                </div>
+                <div className="space-y-4">
+                  <div className="flex gap-4">
                     <input
                       type="email"
                       value={email}
@@ -222,19 +277,19 @@ export default function Dashboard() {
                         setEmail(e.target.value);
                         setOtpError("");
                       }}
-                      className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
-                      placeholder="Enter your email"
+                      className="flex-1 rounded-2xl border border-slate-600/50 bg-slate-800/50 backdrop-blur-sm px-5 py-4 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400/50 focus:ring-2 focus:ring-cyan-400/20 transition-all duration-300 text-lg"
+                      placeholder="Enter your email address"
                       disabled={otpSent}
                     />
                     <button
                       onClick={handleGetOtp}
                       disabled={isLoadingOtp || otpSent}
-                      className={`px-6 py-3 rounded-xl font-semibold transition-all duration-200 ${
+                      className={`px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 shadow-lg ${
                         otpSent
-                          ? "bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-emerald-400"
+                          ? "bg-gradient-to-r from-emerald-500/80 to-green-500/80 border border-emerald-400/50 text-white shadow-emerald-500/25"
                           : isLoadingOtp
-                          ? "bg-gray-600/20 border border-gray-400/30 text-gray-400 cursor-not-allowed"
-                          : "bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/30"
+                          ? "bg-slate-600/50 border border-slate-500/50 text-slate-400 cursor-not-allowed"
+                          : "bg-gradient-to-r from-cyan-500 to-blue-500 border border-cyan-400/50 text-white hover:from-cyan-600 hover:to-blue-600 shadow-cyan-500/25 transform hover:scale-105"
                       }`}
                       data-testid="button-send-otp"
                     >
@@ -590,6 +645,7 @@ export default function Dashboard() {
 
             </div>
           </div>
+        </div>
         </section>
 
 
