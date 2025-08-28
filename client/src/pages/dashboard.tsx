@@ -10,8 +10,7 @@ export default function Dashboard() {
     { id: 1, name: "Join Telegram Group", icon: "📱", completed: true, url: "#" },
     { id: 2, name: "Join Telegram Channel", icon: "📢", completed: true, url: "#" },
     { id: 3, name: "Follow on Twitter/X", icon: "🐦", completed: true, url: "#" },
-    { id: 4, name: "Subscribe YouTube", icon: "📺", completed: true, url: "#" },
-    { id: 5, name: "Join Discord", icon: "🎮", completed: true, url: "#" }
+    { id: 4, name: "Subscribe YouTube", icon: "📺", completed: true, url: "#" }
   ]);
 
   // Countdown timer
