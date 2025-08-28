@@ -534,6 +534,9 @@ export default function Dashboard() {
                       <span className="text-gray-400">Your Referral Tokens:</span>
                       <span className="text-cyan-400 font-semibold text-lg">1,150</span>
                     </div>
+                    <p className="text-gray-500 text-xs mt-2">
+                      Referral tokens will be claimed slot by slot at fixed times
+                    </p>
                   </div>
                   
                   <div className="glass-effect rounded-xl p-4 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5">
