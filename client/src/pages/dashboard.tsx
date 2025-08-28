@@ -575,25 +575,6 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* 5. MIDDLE ROW - Three cards */}
-        <section className="grid md:grid-cols-2 gap-6">
-          
-          {/* Total Users */}
-          <div className="glass-effect rounded-xl p-6 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5">
-            <h4 className="text-lg font-semibold mb-2 text-cyan-400">Total Users</h4>
-            <div className="text-gray-400 mb-2">Meme Airdrop</div>
-            <div className="text-4xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text">25,347</div>
-          </div>
-
-          {/* Meme Airdrop - Total Distribution */}
-          <div className="glass-effect rounded-xl p-6 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5">
-            <h4 className="text-lg font-semibold mb-2 text-emerald-400">Meme Airdrop</h4>
-            <div className="text-gray-400 mb-2">Total Airdrop Distribution</div>
-            <div className="text-4xl font-bold text-transparent bg-gradient-to-r from-emerald-400 to-green-400 bg-clip-text animate-pulse">
-              {airdropTotal.toLocaleString()}
-            </div>
-          </div>
-        </section>
 
 
         {/* 7. COMMUNITY */}
