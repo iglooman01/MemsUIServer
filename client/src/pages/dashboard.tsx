@@ -1399,12 +1399,58 @@ Website: https://memestake.com
         </section>
 
         {/* Final Footer */}
-        <footer className="glass-effect rounded-2xl p-8 text-center border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5 mt-6">
-          <div className="flex flex-wrap justify-center gap-6">
-            <a href="#about" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium">About</a>
-            <a href="#staking" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium">Staking</a>
-            <a href="#whitepaper" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium">Whitepaper</a>
-            <a href="#smart-contract" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium">Smart Contract</a>
+        <footer className="glass-effect rounded-2xl p-6 text-center border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5 mt-6">
+          {/* Social Media Icons */}
+          <div className="flex justify-center items-center gap-4 mb-4">
+            <a
+              href="https://t.me/memestake_official"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-blue-500/30"
+              data-testid="link-telegram"
+            >
+              <SiTelegram className="w-5 h-5 text-white" />
+            </a>
+            <a
+              href="https://twitter.com/memestake_official"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 bg-gradient-to-br from-gray-800 to-black rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-gray-500/30"
+              data-testid="link-twitter"
+            >
+              <SiX className="w-5 h-5 text-white" />
+            </a>
+            <a
+              href="https://youtube.com/@memestake_official"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-red-500/30"
+              data-testid="link-youtube"
+            >
+              <SiYoutube className="w-5 h-5 text-white" />
+            </a>
+            <a
+              href="https://discord.gg/memestake"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-indigo-500/30"
+              data-testid="link-discord"
+            >
+              <SiDiscord className="w-5 h-5 text-white" />
+            </a>
+          </div>
+
+          {/* Navigation Links */}
+          <div className="flex flex-wrap justify-center gap-6 mb-4">
+            <a href="#about" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium text-sm">About</a>
+            <a href="#staking" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium text-sm">Staking</a>
+            <a href="#whitepaper" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium text-sm">Whitepaper</a>
+            <a href="#smart-contract" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium text-sm">Smart Contract</a>
+          </div>
+
+          {/* Copyright */}
+          <div className="border-t border-gray-600/30 pt-4">
+            <p className="text-gray-500 text-sm">© 2025 MemeStake. All rights reserved.</p>
           </div>
         </footer>
 
