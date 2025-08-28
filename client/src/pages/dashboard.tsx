@@ -20,10 +20,10 @@ export default function Dashboard() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [airdropClaimed, setAirdropClaimed] = useState(false);
   const [tasks, setTasks] = useState([
-    { id: 1, name: "Join Telegram Group", icon: SiTelegram, completed: false, url: "#" },
-    { id: 2, name: "Join Telegram Channel", icon: SiTelegram, completed: false, url: "#" },
-    { id: 3, name: "Follow on Twitter/X", icon: SiX, completed: false, url: "#" },
-    { id: 4, name: "Subscribe YouTube", icon: SiYoutube, completed: false, url: "#" }
+    { id: 1, name: "Join Telegram Group", icon: SiTelegram, completed: false, url: "https://t.me/memestake_group" },
+    { id: 2, name: "Join Telegram Channel", icon: SiTelegram, completed: false, url: "https://t.me/memestake_official" },
+    { id: 3, name: "Follow on Twitter/X", icon: SiX, completed: false, url: "https://twitter.com/memestake_official" },
+    { id: 4, name: "Subscribe YouTube", icon: SiYoutube, completed: false, url: "https://youtube.com/@memestake_official" }
   ]);
 
   // Check eligibility for airdrop claim
@@ -337,6 +337,20 @@ export default function Dashboard() {
                                 {task.name}
                               </div>
                             </div>
+                            
+                            {/* Visit Link Button */}
+                            {emailVerified && (
+                              <a
+                                href={task.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2 py-1 rounded-md text-xs font-medium bg-blue-400/20 text-blue-400 hover:bg-blue-400/30 transition-colors"
+                                data-testid={`link-task-${task.id}`}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                Visit
+                              </a>
+                            )}
                             
                             {/* Action Button or Status */}
                             {!emailVerified ? (
