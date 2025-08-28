@@ -148,29 +148,47 @@ export default function Dashboard() {
                   </p>
                 </div>
                 
-                {/* Compact Grid Layout */}
-                <div className="grid grid-cols-2 gap-3">
+                {/* Single Line Layout - 4 Lines */}
+                <div className="space-y-2">
                   {tasks.map((task) => {
                     const IconComponent = task.icon;
                     return (
                       <div key={task.id} className="relative group">
-                        <div className={`glass-effect rounded-xl p-3 border transition-all duration-300 hover:scale-105 ${
+                        <div className={`glass-effect rounded-lg p-2 border transition-all duration-300 hover:scale-[1.01] ${
                           task.completed 
-                            ? 'border-emerald-400/40 bg-gradient-to-br from-emerald-400/10 to-green-400/10' 
-                            : 'border-gray-400/30 bg-gradient-to-br from-gray-400/5 to-slate-400/5 hover:border-purple-400/40'
+                            ? 'border-emerald-400/40 bg-gradient-to-r from-emerald-400/10 to-green-400/10' 
+                            : 'border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5 hover:border-purple-400/40'
                         }`}>
                           
-                          {/* Icon and Status */}
-                          <div className="flex items-center justify-between mb-2">
-                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                          <div className="flex items-center gap-3">
+                            {/* Icon */}
+                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                               task.completed 
                                 ? 'bg-emerald-400/20 border border-emerald-400/30' 
                                 : 'bg-purple-400/10 border border-gray-400/20'
                             }`}>
-                              <IconComponent className={`w-5 h-5 ${
+                              <IconComponent className={`w-4 h-4 ${
                                 task.completed ? 'text-emerald-400' : 'text-purple-400'
                               }`} />
                             </div>
+                            
+                            {/* Task Name */}
+                            <div className="flex-1">
+                              <div className="text-white text-sm font-medium">
+                                {task.name}
+                              </div>
+                            </div>
+                            
+                            {/* Status */}
+                            <div className={`px-2 py-1 rounded-full text-xs font-medium ${
+                              task.completed 
+                                ? 'bg-emerald-400/20 text-emerald-400' 
+                                : 'bg-gray-400/20 text-gray-400'
+                            }`}>
+                              {task.completed ? 'Done' : 'Pending'}
+                            </div>
+                            
+                            {/* Checkmark */}
                             <div className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
                               task.completed 
                                 ? 'bg-emerald-400 text-black' 
@@ -180,34 +198,11 @@ export default function Dashboard() {
                             </div>
                           </div>
                           
-                          {/* Task Info */}
-                          <div className="text-center">
-                            <div className="text-white text-sm font-medium mb-1 leading-tight">
-                              {task.name}
-                            </div>
-                            <div className={`text-xs ${
-                              task.completed ? 'text-emerald-400' : 'text-gray-400'
-                            }`}>
-                              {task.completed ? 'Completed' : 'Pending'}
-                            </div>
-                          </div>
-                          
-                          {/* Small Progress Bar */}
-                          <div className="mt-2">
-                            <div className="w-full h-1 bg-gray-600/30 rounded-full overflow-hidden">
-                              <div className={`h-full transition-all duration-500 ${
-                                task.completed 
-                                  ? 'w-full bg-gradient-to-r from-emerald-400 to-green-400' 
-                                  : 'w-0 bg-gray-400/50'
-                              }`}></div>
-                            </div>
-                          </div>
-                          
                           {/* Hover Effect */}
-                          <div className={`absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${
+                          <div className={`absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${
                             task.completed 
-                              ? 'bg-gradient-to-br from-emerald-400/5 to-green-400/5' 
-                              : 'bg-gradient-to-br from-purple-400/5 to-pink-400/5'
+                              ? 'bg-gradient-to-r from-emerald-400/5 to-green-400/5' 
+                              : 'bg-gradient-to-r from-purple-400/5 to-pink-400/5'
                           }`}></div>
                         </div>
                       </div>
