@@ -706,22 +706,112 @@ Don't miss out on this amazing opportunity! 🎯💎`;
           {/* Tokenomics */}
           <div className="mb-8">
             <h3 className="text-xl font-semibold mb-4 text-cyan-400">Tokenomics</h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="glass-effect rounded-xl p-4 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5">
-                <div className="text-3xl font-bold text-cyan-400 mb-2">1B</div>
-                <div className="text-gray-300">Total Supply</div>
-              </div>
-              <div className="glass-effect rounded-xl p-4 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5">
-                <div className="text-3xl font-bold text-emerald-400 mb-2">50%</div>
-                <div className="text-gray-300">Public Sale</div>
-              </div>
-              <div className="glass-effect rounded-xl p-4 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5">
-                <div className="text-3xl font-bold text-purple-400 mb-2">30%</div>
-                <div className="text-gray-300">Staking Rewards</div>
-              </div>
-              <div className="glass-effect rounded-xl p-4 border border-orange-400/20 bg-gradient-to-br from-orange-400/5 to-red-400/5">
-                <div className="text-3xl font-bold text-orange-400 mb-2">20%</div>
-                <div className="text-gray-300">Team & Dev</div>
+            <div className="glass-effect rounded-xl p-6 border border-gradient-to-r from-cyan-400/20 to-purple-400/20 bg-gradient-to-br from-cyan-400/5 via-purple-400/5 to-emerald-400/5">
+              <div className="space-y-6">
+                {/* Token Header */}
+                <div className="text-center border-b border-gray-700/50 pb-4">
+                  <h4 className="text-2xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text mb-2">
+                    MEME Token
+                  </h4>
+                  <p className="text-gray-400 text-sm">
+                    The ultimate meme token for airdrops, staking, and community rewards
+                  </p>
+                </div>
+
+                {/* Total Supply */}
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-transparent bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text mb-2">
+                    1,000,000,000
+                  </div>
+                  <div className="text-lg text-gray-300 font-medium">Total Supply</div>
+                  <div className="text-sm text-gray-500 mt-1">Fixed supply - no inflation</div>
+                </div>
+
+                {/* Token Distribution */}
+                <div className="space-y-4">
+                  <h5 className="text-lg font-semibold text-purple-400 text-center mb-4">Token Distribution</h5>
+                  
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {/* Public Sale */}
+                    <div className="flex items-center justify-between p-3 rounded-lg bg-emerald-400/10 border border-emerald-400/20">
+                      <div>
+                        <div className="text-emerald-400 font-semibold">Public Sale & Airdrops</div>
+                        <div className="text-xs text-gray-400">Community distribution</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-emerald-400">50%</div>
+                        <div className="text-xs text-gray-400">500M tokens</div>
+                      </div>
+                    </div>
+
+                    {/* Staking Rewards */}
+                    <div className="flex items-center justify-between p-3 rounded-lg bg-purple-400/10 border border-purple-400/20">
+                      <div>
+                        <div className="text-purple-400 font-semibold">Staking Rewards</div>
+                        <div className="text-xs text-gray-400">Long-term incentives</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-purple-400">30%</div>
+                        <div className="text-xs text-gray-400">300M tokens</div>
+                      </div>
+                    </div>
+
+                    {/* Team & Development */}
+                    <div className="flex items-center justify-between p-3 rounded-lg bg-orange-400/10 border border-orange-400/20">
+                      <div>
+                        <div className="text-orange-400 font-semibold">Team & Development</div>
+                        <div className="text-xs text-gray-400">24-month vesting</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-orange-400">20%</div>
+                        <div className="text-xs text-gray-400">200M tokens</div>
+                      </div>
+                    </div>
+
+                    {/* Marketing & Partnerships */}
+                    <div className="flex items-center justify-between p-3 rounded-lg bg-cyan-400/10 border border-cyan-400/20">
+                      <div>
+                        <div className="text-cyan-400 font-semibold">Marketing & Partnerships</div>
+                        <div className="text-xs text-gray-400">Growth & expansion</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-cyan-400">10%</div>
+                        <div className="text-xs text-gray-400">100M tokens</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Token Utility */}
+                <div className="space-y-3 pt-4 border-t border-gray-700/50">
+                  <h5 className="text-lg font-semibold text-cyan-400 text-center">Token Utility</h5>
+                  <div className="grid md:grid-cols-2 gap-3 text-sm">
+                    <div className="flex items-center space-x-2">
+                      <span className="text-emerald-400">•</span>
+                      <span className="text-gray-300">Airdrop rewards for task completion</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <span className="text-purple-400">•</span>
+                      <span className="text-gray-300">Staking for additional rewards</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <span className="text-cyan-400">•</span>
+                      <span className="text-gray-300">Referral bonus multipliers</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <span className="text-orange-400">•</span>
+                      <span className="text-gray-300">Governance voting rights</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contract Info */}
+                <div className="text-center pt-4 border-t border-gray-700/50">
+                  <div className="text-xs text-gray-500 mb-2">Contract Address</div>
+                  <div className="font-mono text-xs text-gray-400 bg-black/20 px-3 py-1 rounded-lg">
+                    0xAbCdEf1234567890AbCdEf1234567890AbCdEf12
+                  </div>
+                </div>
               </div>
             </div>
           </div>
