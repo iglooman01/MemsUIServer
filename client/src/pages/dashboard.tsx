@@ -248,21 +248,15 @@ export default function Dashboard() {
 
         </section>
 
-        {/* 8. FOOTER */}
-        <footer className="glass-effect rounded-2xl p-8 text-center border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5">
-          <div className="flex flex-wrap justify-center gap-6 mb-6">
-            <a href="#about" className="text-gray-400 hover:text-cyan-400 transition-colors">About</a>
-            <a href="#staking" className="text-gray-400 hover:text-cyan-400 transition-colors">Staking</a>
-            <a href="#whitepaper" className="text-gray-400 hover:text-cyan-400 transition-colors">Whitepaper</a>
-            <a href="#smart-contract" className="text-gray-400 hover:text-cyan-400 transition-colors">Smart Contract</a>
-          </div>
+        {/* Social Links */}
+        <section className="glass-effect rounded-2xl p-8 text-center border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5">
           <div className="flex justify-center gap-4 text-2xl">
             <a href="#" className="hover:scale-110 transition-transform">📱</a>
             <a href="#" className="hover:scale-110 transition-transform">🐦</a>
             <a href="#" className="hover:scale-110 transition-transform">📺</a>
             <a href="#" className="hover:scale-110 transition-transform">🎮</a>
           </div>
-        </footer>
+        </section>
 
         {/* Additional Details Section - All Information Visible */}
         <section className="glass-effect rounded-2xl p-8 mt-6 border border-gray-400/20 bg-gradient-to-br from-gray-400/5 to-slate-400/5">
@@ -421,6 +415,16 @@ export default function Dashboard() {
           </div>
 
         </section>
+
+        {/* Final Footer */}
+        <footer className="glass-effect rounded-2xl p-8 text-center border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5 mt-6">
+          <div className="flex flex-wrap justify-center gap-6">
+            <a href="#about" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium">About</a>
+            <a href="#staking" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium">Staking</a>
+            <a href="#whitepaper" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium">Whitepaper</a>
+            <a href="#smart-contract" className="text-gray-400 hover:text-cyan-400 transition-colors font-medium">Smart Contract</a>
+          </div>
+        </footer>
 
       </div>
     </div>
