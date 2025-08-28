@@ -53,12 +53,13 @@ export default function Navbar() {
               <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-1 rounded-lg">
                 0x1234...abcd
               </div>
-              <button 
-                className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-medium rounded-lg transition-all duration-200"
+              <Link 
+                href="/"
+                className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-medium rounded-lg transition-all duration-200 text-center"
                 data-testid="button-disconnect"
               >
                 Disconnect
-              </button>
+              </Link>
             </div>
           </div>
           
@@ -107,13 +108,14 @@ export default function Navbar() {
               <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-2 rounded-lg">
                 0x1234...abcd
               </div>
-              <button 
-                className="mt-2 px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white font-medium rounded-lg w-full transition-all duration-200"
+              <Link 
+                href="/"
+                className="mt-2 px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white font-medium rounded-lg w-full transition-all duration-200 text-center block"
                 data-testid="button-mobile-disconnect"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Disconnect
-              </button>
+              </Link>
             </div>
           </div>
         )}
