@@ -1148,9 +1148,15 @@ Don't miss out on this amazing opportunity! 🎯💎`;
                 <p className="text-gray-300 mb-8 text-lg max-w-md">
                   Our community team is here to help you get started with MemeStake
                 </p>
-                <button className="px-8 py-4 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-xl font-semibold text-black hover:opacity-90 transition-all duration-200 text-lg shadow-lg hover:shadow-cyan-400/25">
+                <a
+                  href="https://t.me/memestake_official"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block px-8 py-4 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-xl font-semibold text-black hover:opacity-90 transition-all duration-200 text-lg shadow-lg hover:shadow-cyan-400/25"
+                  data-testid="link-contact-support"
+                >
                   Contact Support
-                </button>
+                </a>
               </div>
             </div>
           </div>
