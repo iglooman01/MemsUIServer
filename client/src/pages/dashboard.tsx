@@ -1431,15 +1431,6 @@ Don't miss out on this amazing opportunity! 🎯💎`;
             >
               <SiYoutube className="w-5 h-5 text-white" />
             </a>
-            <a
-              href="https://discord.gg/memestake"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-indigo-500/30"
-              data-testid="link-discord"
-            >
-              <SiDiscord className="w-5 h-5 text-white" />
-            </a>
           </div>
 
           {/* Navigation Links */}
