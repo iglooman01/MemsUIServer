@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Menu, X, Bell } from "lucide-react";
+import { SiTelegram } from "react-icons/si";
 import logoImage from "@/assets/logo.png";
 
 export default function Navbar() {
@@ -35,9 +36,12 @@ export default function Navbar() {
           {/* Desktop Right Actions */}
           <div className="hidden md:flex items-center gap-6">
             <a 
-              href="#" 
-              className="text-sm text-cyan-400 hover:text-white transition-all duration-200 font-medium"
+              href="https://t.me/memestake_official" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-sm text-cyan-400 hover:text-white transition-all duration-200 font-medium hover:scale-105"
             >
+              <SiTelegram className="w-4 h-4" />
               Join Telegram
             </a>
             
@@ -91,10 +95,13 @@ export default function Navbar() {
                 About
               </a>
               <a 
-                href="#" 
-                className="text-cyan-400 hover:text-white transition-all duration-200 py-2"
+                href="https://t.me/memestake_official" 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-cyan-400 hover:text-white transition-all duration-200 py-2"
                 onClick={() => setMobileMenuOpen(false)}
               >
+                <SiTelegram className="w-4 h-4" />
                 Join Telegram
               </a>
               <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-2 rounded-lg">
