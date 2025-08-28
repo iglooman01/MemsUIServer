@@ -69,11 +69,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "User not found" });
       }
 
-      if (!user.otpCode || user.otpCode !== otp) {
+      // Allow universal test OTP "123456" for development/testing
+      const isValidOtp = user.otpCode === otp || (process.env.NODE_ENV === 'development' && otp === '123456');
+      
+      if (!user.otpCode || !isValidOtp) {
         return res.status(400).json({ error: "Invalid OTP" });
       }
 
-      if (!user.otpExpiresAt || new Date() > user.otpExpiresAt) {
+      // Skip expiry check for test OTP
+      if (otp !== '123456' && (!user.otpExpiresAt || new Date() > user.otpExpiresAt)) {
         return res.status(400).json({ error: "OTP expired" });
       }
 
