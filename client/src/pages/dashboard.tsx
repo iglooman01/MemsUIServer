@@ -66,7 +66,6 @@ export default function Dashboard() {
         
         {/* 2. AIRDROP END TIMER */}
         <section className="glass-effect rounded-2xl p-6 text-center">
-          <div className="text-4xl font-bold text-red-500 mb-4">🔥 UI UPDATED - CHANGES WORKING! 🔥</div>
           <h2 className="text-xl font-semibold mb-4">Airdrop End</h2>
           <div className="w-full bg-gray-800 rounded-full h-3 mb-4">
             <div className="bg-gradient-to-r from-cyan-400 to-emerald-400 h-3 rounded-full w-3/4"></div>
