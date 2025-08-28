@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { ChevronDown } from "lucide-react";
 
 export default function Dashboard() {
   const [email, setEmail] = useState("");
@@ -6,6 +7,7 @@ export default function Dashboard() {
   const [emailVerified, setEmailVerified] = useState(true);
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
   const [airdropTotal, setAirdropTotal] = useState(47832);
+  const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [tasks, setTasks] = useState([
     { id: 1, name: "Join Telegram Group", icon: "📱", completed: true, url: "#" },
     { id: 2, name: "Join Telegram Channel", icon: "📢", completed: true, url: "#" },
@@ -339,23 +341,81 @@ export default function Dashboard() {
 
           {/* FAQ Section */}
           <div className="mb-8">
-            <h3 className="text-xl font-semibold mb-4 text-orange-400">Frequently Asked Questions</h3>
-            <div className="space-y-4">
-              <div className="glass-effect rounded-xl p-4 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5">
-                <h4 className="font-semibold mb-2 text-cyan-400">What is MemeStake?</h4>
-                <p className="text-gray-300 text-sm">MemeStake is a decentralized platform that combines meme culture with DeFi staking mechanisms, offering sustainable rewards for community participation.</p>
-              </div>
-              <div className="glass-effect rounded-xl p-4 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5">
-                <h4 className="font-semibold mb-2 text-emerald-400">How do I earn rewards?</h4>
-                <p className="text-gray-300 text-sm">Stake your MEMES tokens, participate in social tasks, refer friends, and engage with our gaming ecosystem to earn various rewards.</p>
-              </div>
-              <div className="glass-effect rounded-xl p-4 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5">
-                <h4 className="font-semibold mb-2 text-purple-400">Is my investment safe?</h4>
-                <p className="text-gray-300 text-sm">Yes, our smart contracts are audited, we use multi-sig wallets, and all transactions are transparent on the blockchain.</p>
-              </div>
-              <div className="glass-effect rounded-xl p-4 border border-orange-400/20 bg-gradient-to-br from-orange-400/5 to-red-400/5">
-                <h4 className="font-semibold mb-2 text-orange-400">When can I withdraw my tokens?</h4>
-                <p className="text-gray-300 text-sm">You can withdraw anytime after your chosen staking period ends. Early withdrawal may incur a small penalty fee.</p>
+            <div className="text-center mb-12">
+              <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                Frequently Asked Questions
+              </h3>
+              <p className="text-gray-300 text-lg">Everything you need to know about MemeStake</p>
+            </div>
+            
+            <div className="max-w-4xl mx-auto space-y-6">
+              {[
+                {
+                  question: "What is MemeStake?",
+                  answer: "MemeStake is a decentralized platform that combines meme culture with DeFi staking mechanisms, offering sustainable rewards for community participation."
+                },
+                {
+                  question: "How do I earn rewards?",
+                  answer: "Stake your MEMES tokens, participate in social tasks, refer friends, and engage with our gaming ecosystem to earn various rewards."
+                },
+                {
+                  question: "Is my investment safe?",
+                  answer: "Yes, our smart contracts are audited, we use multi-sig wallets, and all transactions are transparent on the blockchain."
+                },
+                {
+                  question: "When can I withdraw my tokens?",
+                  answer: "You can withdraw anytime after your chosen staking period ends. Early withdrawal may incur a small penalty fee."
+                },
+                {
+                  question: "What are the tokenomics?",
+                  answer: "Total supply: 1B tokens. 50% Public Sale, 30% Staking Rewards, 20% Team & Development with 2-year vesting."
+                },
+                {
+                  question: "How does staking work?",
+                  answer: "Stake tokens into pools to earn rewards over time. Yields depend on pool allocation, duration, and program parameters announced at launch."
+                }
+              ].map((faq, index) => (
+                <div key={index} className="glass-effect rounded-2xl overflow-hidden border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-cyan-400/5 hover:border-cyan-400/40 transition-all duration-300">
+                  <button
+                    onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
+                    className="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-white/5 transition-all duration-200 group"
+                  >
+                    <span className="text-lg font-semibold text-white group-hover:text-cyan-400 transition-colors">
+                      {faq.question}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-cyan-400 font-medium">
+                        {expandedFaq === index ? 'Hide' : 'Show'}
+                      </span>
+                      <ChevronDown 
+                        className={`w-5 h-5 text-cyan-400 transition-transform duration-300 ${
+                          expandedFaq === index ? 'rotate-180' : ''
+                        }`} 
+                      />
+                    </div>
+                  </button>
+                  {expandedFaq === index && (
+                    <div className="px-8 pb-6 border-t border-white/10">
+                      <div className="pt-4 text-gray-300 leading-relaxed">
+                        {faq.answer}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Help Section */}
+            <div className="text-center mt-16">
+              <div className="glass-effect rounded-3xl p-12 inline-block border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5">
+                <div className="text-6xl mb-6">💬</div>
+                <h4 className="text-2xl font-bold mb-4 text-white">Still need help?</h4>
+                <p className="text-gray-300 mb-8 text-lg max-w-md">
+                  Our community team is here to help you get started with MemeStake
+                </p>
+                <button className="px-8 py-4 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-xl font-semibold text-black hover:opacity-90 transition-all duration-200 text-lg shadow-lg hover:shadow-cyan-400/25">
+                  Contact Support
+                </button>
               </div>
             </div>
           </div>
