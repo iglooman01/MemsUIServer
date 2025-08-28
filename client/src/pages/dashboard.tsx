@@ -1446,7 +1446,6 @@ Don't miss out on this amazing opportunity! 🎯💎`;
             <p className="text-gray-500 text-sm">© 2025 MemeStake. All rights reserved.</p>
           </div>
         </footer>
-
       </div>
     </div>
   );
