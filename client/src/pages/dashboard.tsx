@@ -420,25 +420,6 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Team & Contact */}
-          <div>
-            <h3 className="text-xl font-semibold mb-4 text-pink-400">Team & Contact</h3>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="glass-effect rounded-xl p-4 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5">
-                <h4 className="font-semibold mb-3 text-cyan-400">🏗️ Development Team</h4>
-                <p className="text-gray-400 text-sm mb-2">Experienced blockchain developers and DeFi experts</p>
-                <p className="text-gray-400 text-sm">5+ years in crypto space with successful track record</p>
-              </div>
-              <div className="glass-effect rounded-xl p-4 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5">
-                <h4 className="font-semibold mb-3 text-emerald-400">📧 Get In Touch</h4>
-                <div className="space-y-2 text-sm">
-                  <div>Email: team@memestake.io</div>
-                  <div>Telegram: @memestake_official</div>
-                  <div>Twitter: @MemeStakeOfficial</div>
-                </div>
-              </div>
-            </div>
-          </div>
         </section>
 
       </div>
