@@ -662,9 +662,15 @@ export default function Dashboard() {
             
             {/* Action Buttons */}
             <div className="flex justify-center gap-4 mt-8">
-              <button className="px-6 py-3 bg-gradient-to-r from-purple-400 to-pink-400 rounded-2xl text-white font-semibold hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-purple-400/30">
+              <a
+                href="https://t.me/memestake_official"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 bg-gradient-to-r from-purple-400 to-pink-400 rounded-2xl text-white font-semibold hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-purple-400/30 inline-block"
+                data-testid="link-join-community"
+              >
                 Join Community
-              </button>
+              </a>
               <button className="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-2xl text-white font-semibold hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30">
                 Share & Earn
               </button>
