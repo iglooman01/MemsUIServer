@@ -1,13 +1,33 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Wallet } from "lucide-react";
 import { Link } from "wouter";
+import { useState } from "react";
 
 export default function Landing() {
+  const [showWalletModal, setShowWalletModal] = useState(false);
+  
   const stats = [
     { label: "Total Value Locked", value: "$2.1M", color: "text-cyan-400" },
     { label: "Active Stakers", value: "15,420", color: "text-emerald-400" },
     { label: "Average APY", value: "47%", color: "text-cyan-400" },
     { label: "Supported Tokens", value: "8", color: "text-emerald-400" },
   ];
+
+  const wallets = [
+    { name: "MetaMask", logo: "🦊", popular: true },
+    { name: "WalletConnect", logo: "🔗", popular: true },
+    { name: "Coinbase Wallet", logo: "🔵", popular: true },
+    { name: "Trust Wallet", logo: "🛡️", popular: false },
+    { name: "Rainbow", logo: "🌈", popular: false },
+    { name: "Phantom", logo: "👻", popular: false },
+  ];
+
+  const handleWalletConnect = (walletName: string) => {
+    // Simulate wallet connection process
+    setTimeout(() => {
+      // Redirect to dashboard after successful connection
+      window.location.href = "https://mems-ui-server-dashbaord.replit.app/";
+    }, 1000);
+  };
 
   return (
     <div className="min-h-screen">
@@ -34,6 +54,14 @@ export default function Landing() {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
             <button 
+              onClick={() => setShowWalletModal(true)}
+              className="px-8 py-4 bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-700 hover:to-emerald-700 text-white font-semibold text-lg rounded-xl transition-all duration-200 flex items-center gap-2 hover:scale-105"
+              data-testid="button-connect-wallet"
+            >
+              <Wallet className="w-5 h-5" />
+              Connect Wallet
+            </button>
+            <button 
               className="px-8 py-4 rounded-xl border border-cyan-400/40 text-cyan-300 font-semibold text-lg hover:bg-cyan-400/10 transition-colors"
               data-testid="button-whitepaper"
             >
@@ -56,6 +84,56 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      {/* Wallet Selection Modal */}
+      {showWalletModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="glass-effect rounded-2xl p-6 w-full max-w-md border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-white">Connect Wallet</h3>
+              <button 
+                onClick={() => setShowWalletModal(false)}
+                className="text-gray-400 hover:text-white transition-colors"
+                data-testid="button-close-modal"
+              >
+                ✕
+              </button>
+            </div>
+            
+            <p className="text-gray-300 mb-6 text-sm">
+              Choose your preferred wallet to connect and access your MemeStake dashboard.
+            </p>
+            
+            <div className="space-y-3">
+              {wallets.map((wallet, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleWalletConnect(wallet.name)}
+                  className="w-full flex items-center justify-between p-4 rounded-xl border border-white/10 hover:border-cyan-400/40 bg-white/5 hover:bg-cyan-400/10 transition-all duration-200 group"
+                  data-testid={`button-wallet-${wallet.name.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl">{wallet.logo}</span>
+                    <span className="text-white font-medium">{wallet.name}</span>
+                    {wallet.popular && (
+                      <span className="text-xs bg-cyan-400/20 text-cyan-300 px-2 py-1 rounded-full">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-cyan-400 transition-colors" />
+                </button>
+              ))}
+            </div>
+            
+            <div className="mt-6 text-center">
+              <p className="text-xs text-gray-400">
+                By connecting your wallet, you agree to our Terms of Service and Privacy Policy.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Footer */}
       <footer className="border-t border-white/10 mt-20">
