@@ -812,6 +812,80 @@ Don't miss out on this amazing opportunity! 🎯💎`;
                     0xAbCdEf1234567890AbCdEf1234567890AbCdEf12
                   </div>
                 </div>
+
+                {/* Whitepaper Download */}
+                <div className="text-center pt-4 border-t border-gray-700/50">
+                  <h5 className="text-lg font-semibold text-purple-400 mb-4">📄 Documentation</h5>
+                  <button
+                    onClick={() => {
+                      // Create a simple whitepaper content
+                      const whitepaperContent = `
+MemeStake Whitepaper
+===================
+
+Executive Summary
+-----------------
+MemeStake is a revolutionary cryptocurrency platform that combines meme coin staking with gamified user engagement. Our mission is to create the ultimate ecosystem for meme lovers to earn, stake, and participate in community-driven rewards.
+
+Token Economics
+--------------
+Token: MEMES
+Total Supply: 1,000,000,000 MEMES
+Contract: 0xAbCdEf1234567890AbCdEf1234567890AbCdEf12
+
+Distribution:
+• 50% - Public Sale & Airdrops (500M tokens)
+• 30% - Staking Rewards (300M tokens)  
+• 20% - Team & Development (200M tokens)
+• 10% - Marketing & Partnerships (100M tokens)
+
+Platform Features
+-----------------
+• Task-based airdrop system
+• Social media integration
+• Referral rewards program
+• Multi-pool staking system
+• Community governance
+• NFT marketplace (Q3 2025)
+• Play-to-earn games (Q3 2025)
+
+Roadmap
+-------
+Q1 2025: Platform Launch ✅
+Q2 2025: Enhanced Features 🔄
+Q3 2025: Ecosystem Expansion 🚀
+Q4 2025: Future Innovation 🌟
+
+Contact
+-------
+Telegram: https://t.me/memestake_official
+Website: https://memestake.com
+
+© 2025 MemeStake. All rights reserved.
+                      `;
+                      
+                      // Create blob and download
+                      const blob = new Blob([whitepaperContent], { type: 'text/plain' });
+                      const url = window.URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = url;
+                      a.download = 'MemeStake-Whitepaper-v1.0.txt';
+                      document.body.appendChild(a);
+                      a.click();
+                      window.URL.revokeObjectURL(url);
+                      document.body.removeChild(a);
+                    }}
+                    className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-purple-500/25 transition-all duration-300 hover:scale-105 flex items-center space-x-2 mx-auto"
+                    data-testid="button-download-whitepaper"
+                  >
+                    <span>📄</span>
+                    <span>Download Whitepaper</span>
+                    <span>⬇️</span>
+                  </button>
+                  <p className="text-xs text-gray-500 mt-2">
+                    Complete technical documentation and tokenomics
+                  </p>
+                </div>
               </div>
             </div>
           </div>
