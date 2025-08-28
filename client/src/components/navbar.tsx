@@ -16,7 +16,7 @@ export default function Navbar() {
             <img 
               src={logoImage} 
               alt="MemeStake Logo" 
-              className="h-10 w-10 rounded-full object-cover ring-2 ring-cyan-400/30" 
+              className="h-10 w-10 rounded-full object-cover ring-2 ring-yellow-400/30" 
             />
             <span className="text-2xl font-bold text-white">
               MemeStake
