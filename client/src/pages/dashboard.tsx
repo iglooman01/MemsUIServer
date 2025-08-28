@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
-import { SiTelegram, SiX, SiYoutube, SiDiscord } from "react-icons/si";
+import { SiTelegram, SiX, SiYoutube } from "react-icons/si";
 import { apiRequest } from "@/lib/queryClient";
 import communityBg from '@/assets/community-bg.png';
 
