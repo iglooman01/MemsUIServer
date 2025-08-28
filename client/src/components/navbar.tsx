@@ -35,9 +35,6 @@ export default function Navbar({}: NavbarProps) {
             <a href="#about" className="text-gray-300 hover:text-cyan-400 transition-colors font-medium">
               About
             </a>
-            <a href="#roadmap" className="text-gray-300 hover:text-cyan-400 transition-colors font-medium">
-              Roadmap
-            </a>
           </div>
           
           {/* Right side actions */}

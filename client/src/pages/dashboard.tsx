@@ -237,40 +237,6 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* 6. ROADMAP */}
-        <section id="roadmap" className="glass-effect rounded-2xl p-8">
-          <h2 className="text-2xl font-bold text-center mb-8">Roadmap</h2>
-          <div className="grid md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full mx-auto mb-4 flex items-center justify-center text-black font-bold text-xl">
-                Q1
-              </div>
-              <h3 className="font-semibold mb-2">Meme Staking Launch</h3>
-              <p className="text-gray-400 text-sm">Platform launch with core staking features</p>
-            </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full mx-auto mb-4 flex items-center justify-center text-black font-bold text-xl">
-                Q2
-              </div>
-              <h3 className="font-semibold mb-2">Meme NFT Pools</h3>
-              <p className="text-gray-400 text-sm">NFT integration and special reward pools</p>
-            </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full mx-auto mb-4 flex items-center justify-center text-black font-bold text-xl">
-                Q3
-              </div>
-              <h3 className="font-semibold mb-2">Meme Gaming Integration</h3>
-              <p className="text-gray-400 text-sm">Play-to-earn gaming mechanics</p>
-            </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full mx-auto mb-4 flex items-center justify-center text-black font-bold text-xl">
-                Q4
-              </div>
-              <h3 className="font-semibold mb-2">Cross-chain Staking</h3>
-              <p className="text-gray-400 text-sm">Multi-blockchain support and expansion</p>
-            </div>
-          </div>
-        </section>
 
         {/* 7. COMMUNITY */}
         <section className="glass-effect rounded-2xl p-8">
@@ -317,7 +283,6 @@ export default function Dashboard() {
             <a href="#staking" className="text-gray-400 hover:text-cyan-400 transition-colors">Staking</a>
             <a href="#whitepaper" className="text-gray-400 hover:text-cyan-400 transition-colors">Whitepaper</a>
             <a href="#smart-contract" className="text-gray-400 hover:text-cyan-400 transition-colors">Smart Contract</a>
-            <a href="#roadmap" className="text-gray-400 hover:text-cyan-400 transition-colors">Roadmap</a>
           </div>
           <div className="flex justify-center gap-4 text-2xl">
             <a href="#" className="hover:scale-110 transition-transform">📱</a>
