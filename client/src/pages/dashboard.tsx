@@ -244,29 +244,6 @@ export default function Dashboard() {
             <div className="text-xs text-gray-500 mt-1">✨ Updates every 5 seconds</div>
           </div>
 
-          {/* Top 5 Referrals */}
-          <div className="max-w-md mx-auto">
-            <h3 className="text-lg font-semibold text-center mb-4 text-cyan-400">Top 5 Referrals</h3>
-            <div className="space-y-2">
-              {[
-                { rank: 1, address: "0xAbc...123", referrals: 847 },
-                { rank: 2, address: "0xDef...456", referrals: 623 },
-                { rank: 3, address: "0xGhi...789", referrals: 445 },
-                { rank: 4, address: "0xJkl...012", referrals: 387 },
-                { rank: 5, address: "0xMno...345", referrals: 291 }
-              ].map((user) => (
-                <div key={user.rank} className="flex items-center justify-between p-3 rounded-lg bg-black/20 border border-purple-400/20">
-                  <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full flex items-center justify-center text-black text-sm font-bold">
-                      {user.rank}
-                    </span>
-                    <span className="font-mono text-sm">{user.address}</span>
-                  </div>
-                  <span className="text-cyan-400 font-semibold">{user.referrals}</span>
-                </div>
-              ))}
-            </div>
-          </div>
         </section>
 
         {/* 8. FOOTER */}
