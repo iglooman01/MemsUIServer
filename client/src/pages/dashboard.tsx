@@ -159,6 +159,49 @@ export default function Dashboard() {
                   </p>
                 </div>
               </div>
+
+              {/* 4. Referral */}
+              <div>
+                <h3 className="text-xl font-semibold mb-4 text-purple-400">4. Referral</h3>
+                <div className="space-y-4">
+                  <div className="glass-effect rounded-xl p-4 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-400">Your Referrals:</span>
+                      <span className="text-purple-400 font-semibold text-lg">23</span>
+                    </div>
+                  </div>
+                  
+                  <div className="glass-effect rounded-xl p-4 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-400">Your Referral Tokens:</span>
+                      <span className="text-cyan-400 font-semibold text-lg">1,150</span>
+                    </div>
+                  </div>
+                  
+                  <div className="glass-effect rounded-xl p-4 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5">
+                    <div className="mb-2">
+                      <span className="text-gray-400">Your Referral Link:</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value="https://memestake.com/ref/user123"
+                        readOnly
+                        className="flex-1 px-3 py-2 rounded-lg bg-black/30 border border-emerald-400/30 text-emerald-400 text-sm font-mono"
+                      />
+                      <button
+                        onClick={() => {
+                          navigator.clipboard.writeText("https://memestake.com/ref/user123");
+                          alert("Referral link copied!");
+                        }}
+                        className="px-4 py-2 bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/30 rounded-lg text-emerald-400 text-sm font-medium transition-colors"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* RIGHT COLUMN */}
