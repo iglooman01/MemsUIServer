@@ -3,15 +3,15 @@ import { useState, useEffect } from "react";
 export default function Dashboard() {
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
-  const [emailVerified, setEmailVerified] = useState(false);
+  const [emailVerified, setEmailVerified] = useState(true);
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
   const [airdropTotal, setAirdropTotal] = useState(47832);
   const [tasks, setTasks] = useState([
     { id: 1, name: "Join Telegram Group", icon: "📱", completed: true, url: "#" },
     { id: 2, name: "Join Telegram Channel", icon: "📢", completed: true, url: "#" },
     { id: 3, name: "Follow on Twitter/X", icon: "🐦", completed: true, url: "#" },
-    { id: 4, name: "Subscribe YouTube", icon: "📺", completed: false, url: "#" },
-    { id: 5, name: "Join Discord", icon: "🎮", completed: false, url: "#" }
+    { id: 4, name: "Subscribe YouTube", icon: "📺", completed: true, url: "#" },
+    { id: 5, name: "Join Discord", icon: "🎮", completed: true, url: "#" }
   ]);
 
   // Countdown timer
@@ -126,11 +126,9 @@ export default function Dashboard() {
                       Submit
                     </button>
                   </div>
-                  {emailVerified && (
-                    <p className="text-emerald-300 flex items-center gap-2">
-                      ✅ Your email is verified successfully.
-                    </p>
-                  )}
+                  <p className="text-emerald-300 flex items-center gap-2">
+                    ✅ Your email is verified successfully.
+                  </p>
                 </div>
               </div>
 
@@ -146,18 +144,9 @@ export default function Dashboard() {
                           {task.name}
                         </a>
                       </div>
-                      {task.completed ? (
-                        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-sm font-medium">
-                          Completed
-                        </span>
-                      ) : (
-                        <button
-                          onClick={() => handleTaskComplete(task.id)}
-                          className="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-300 text-sm font-medium hover:bg-yellow-500/30"
-                        >
-                          Pending
-                        </button>
-                      )}
+                      <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-sm font-medium">
+                        Completed
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -166,19 +155,14 @@ export default function Dashboard() {
               {/* 3. Claim Your Airdrop */}
               <div>
                 <h3 className="text-xl font-semibold mb-4">3. Claim Your Airdrop</h3>
-                <button
-                  disabled={!emailVerified || !allTasksCompleted}
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black text-lg font-bold hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
+                <button className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black text-lg font-bold hover:opacity-90">
                   Claim Now
                 </button>
-                {emailVerified && allTasksCompleted && (
-                  <div className="mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-                    <p className="text-emerald-300 font-medium">
-                      🎉 Congratulations! Your Airdrop Tokens: 500
-                    </p>
-                  </div>
-                )}
+                <div className="mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                  <p className="text-emerald-300 font-medium">
+                    🎉 Congratulations! Your Airdrop Tokens: 500
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -342,6 +326,148 @@ export default function Dashboard() {
             <a href="#" className="hover:scale-110 transition-transform">🎮</a>
           </div>
         </footer>
+
+        {/* Additional Details Section - All Information Visible */}
+        <section className="glass-effect rounded-2xl p-8 mt-6">
+          <h2 className="text-2xl font-bold text-center mb-8">Complete Platform Details</h2>
+          
+          {/* Tokenomics */}
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold mb-4">Tokenomics</h3>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="glass-effect rounded-xl p-4">
+                <div className="text-3xl font-bold text-cyan-400 mb-2">1B</div>
+                <div className="text-gray-300">Total Supply</div>
+              </div>
+              <div className="glass-effect rounded-xl p-4">
+                <div className="text-3xl font-bold text-emerald-400 mb-2">50%</div>
+                <div className="text-gray-300">Public Sale</div>
+              </div>
+              <div className="glass-effect rounded-xl p-4">
+                <div className="text-3xl font-bold text-cyan-400 mb-2">30%</div>
+                <div className="text-gray-300">Staking Rewards</div>
+              </div>
+              <div className="glass-effect rounded-xl p-4">
+                <div className="text-3xl font-bold text-emerald-400 mb-2">20%</div>
+                <div className="text-gray-300">Team & Dev</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Staking Information */}
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold mb-4">Staking Features</h3>
+            <div className="grid md:grid-cols-3 gap-4">
+              <div className="glass-effect rounded-xl p-4">
+                <div className="text-2xl mb-2">💰</div>
+                <h4 className="font-semibold mb-2">High APY</h4>
+                <p className="text-gray-400 text-sm">Up to 250% APY for long-term staking</p>
+              </div>
+              <div className="glass-effect rounded-xl p-4">
+                <div className="text-2xl mb-2">🔒</div>
+                <h4 className="font-semibold mb-2">Flexible Periods</h4>
+                <p className="text-gray-400 text-sm">1 month to 1 year staking options</p>
+              </div>
+              <div className="glass-effect rounded-xl p-4">
+                <div className="text-2xl mb-2">⚡</div>
+                <h4 className="font-semibold mb-2">Instant Rewards</h4>
+                <p className="text-gray-400 text-sm">Daily reward distribution</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Platform Features */}
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold mb-4">Platform Features</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 className="font-semibold mb-3 text-cyan-400">🎮 Gaming Integration</h4>
+                <ul className="space-y-2 text-gray-300 text-sm">
+                  <li>• Play-to-earn meme games</li>
+                  <li>• NFT rewards for top players</li>
+                  <li>• Weekly tournaments</li>
+                  <li>• Community challenges</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold mb-3 text-emerald-400">💎 NFT Ecosystem</h4>
+                <ul className="space-y-2 text-gray-300 text-sm">
+                  <li>• Exclusive meme NFT collection</li>
+                  <li>• Staking bonus for NFT holders</li>
+                  <li>• Cross-platform utilities</li>
+                  <li>• Community governance rights</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Security & Audit */}
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold mb-4">Security & Audits</h3>
+            <div className="glass-effect rounded-xl p-6">
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="text-center">
+                  <div className="text-3xl mb-2">🛡️</div>
+                  <h4 className="font-semibold mb-2">Smart Contract Audited</h4>
+                  <p className="text-gray-400 text-sm">Multiple security audits completed</p>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl mb-2">🔐</div>
+                  <h4 className="font-semibold mb-2">Multi-Sig Wallet</h4>
+                  <p className="text-gray-400 text-sm">Enhanced security protocols</p>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl mb-2">📊</div>
+                  <h4 className="font-semibold mb-2">Transparent</h4>
+                  <p className="text-gray-400 text-sm">All transactions on-chain</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* FAQ Section */}
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold mb-4">Frequently Asked Questions</h3>
+            <div className="space-y-4">
+              <div className="glass-effect rounded-xl p-4">
+                <h4 className="font-semibold mb-2 text-cyan-400">What is MemeStake?</h4>
+                <p className="text-gray-300 text-sm">MemeStake is a decentralized platform that combines meme culture with DeFi staking mechanisms, offering sustainable rewards for community participation.</p>
+              </div>
+              <div className="glass-effect rounded-xl p-4">
+                <h4 className="font-semibold mb-2 text-emerald-400">How do I earn rewards?</h4>
+                <p className="text-gray-300 text-sm">Stake your MEMES tokens, participate in social tasks, refer friends, and engage with our gaming ecosystem to earn various rewards.</p>
+              </div>
+              <div className="glass-effect rounded-xl p-4">
+                <h4 className="font-semibold mb-2 text-cyan-400">Is my investment safe?</h4>
+                <p className="text-gray-300 text-sm">Yes, our smart contracts are audited, we use multi-sig wallets, and all transactions are transparent on the blockchain.</p>
+              </div>
+              <div className="glass-effect rounded-xl p-4">
+                <h4 className="font-semibold mb-2 text-emerald-400">When can I withdraw my tokens?</h4>
+                <p className="text-gray-300 text-sm">You can withdraw anytime after your chosen staking period ends. Early withdrawal may incur a small penalty fee.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Team & Contact */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4">Team & Contact</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="glass-effect rounded-xl p-4">
+                <h4 className="font-semibold mb-3">🏗️ Development Team</h4>
+                <p className="text-gray-400 text-sm mb-2">Experienced blockchain developers and DeFi experts</p>
+                <p className="text-gray-400 text-sm">5+ years in crypto space with successful track record</p>
+              </div>
+              <div className="glass-effect rounded-xl p-4">
+                <h4 className="font-semibold mb-3">📧 Get In Touch</h4>
+                <div className="space-y-2 text-sm">
+                  <div>Email: team@memestake.io</div>
+                  <div>Telegram: @memestake_official</div>
+                  <div>Twitter: @MemeStakeOfficial</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
       </div>
     </div>
