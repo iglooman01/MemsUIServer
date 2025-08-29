@@ -142,42 +142,42 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0B1020] to-[#1B0F3F] text-white font-sans overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
+    <div className="min-h-screen bg-white text-slate-900 font-sans overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
         
         {/* Airdrop Countdown */}
-        <section className="glass-effect rounded-2xl p-4 sm:p-6 text-center border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5">
+        <section className="modern-card elevation-1 text-center bg-gradient-to-br from-blue-50 to-indigo-50 border border-slate-200">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 text-center">
             <div>
-              <div className="text-4xl font-bold text-cyan-400">{countdown.days}</div>
-              <div className="text-gray-300">Days</div>
+              <div className="text-4xl font-bold text-blue-600">{countdown.days}</div>
+              <div className="text-slate-600">Days</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-purple-400">{countdown.hours}</div>
-              <div className="text-gray-300">Hours</div>
+              <div className="text-4xl font-bold text-purple-600">{countdown.hours}</div>
+              <div className="text-slate-600">Hours</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-emerald-400">{countdown.minutes}</div>
-              <div className="text-gray-300">Minutes</div>
+              <div className="text-4xl font-bold text-emerald-600">{countdown.minutes}</div>
+              <div className="text-slate-600">Minutes</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-orange-400">{countdown.seconds}</div>
-              <div className="text-gray-300">Seconds</div>
+              <div className="text-4xl font-bold text-orange-600">{countdown.seconds}</div>
+              <div className="text-slate-600">Seconds</div>
             </div>
           </div>
         </section>
 
         {/* News Bar */}
         {showInvitationBar && (
-          <section className="glass-effect rounded-2xl p-3 sm:p-4 border border-orange-400/20 bg-gradient-to-r from-orange-400/5 to-red-400/5 relative">
+          <section className="modern-card elevation-1 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 relative">
             <div className="overflow-hidden whitespace-nowrap pr-10">
-              <div className="animate-marquee inline-block text-orange-300">
-                🚀 MemeStake <span className="text-yellow-400 font-bold">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-cyan-400 font-bold">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+              <div className="animate-marquee inline-block text-amber-700">
+                🚀 MemeStake <span className="text-blue-600 font-bold">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-emerald-600 font-bold">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
               </div>
             </div>
             <button 
               onClick={() => setShowInvitationBar(false)}
-              className="absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full bg-gray-500/20 hover:bg-red-500/30 border border-gray-400/30 hover:border-red-400/50 text-gray-400 hover:text-red-300 transition-all duration-300"
+              className="absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full bg-slate-100 hover:bg-red-100 border border-slate-300 hover:border-red-300 text-slate-500 hover:text-red-600 transition-all duration-300"
               data-testid="button-close-invitation"
             >
               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -188,13 +188,13 @@ export default function Dashboard() {
         )}
 
         {/* Main Airdrop Section */}
-        <section className="glass-effect rounded-2xl p-8 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-cyan-400/5">
+        <section className="modern-card elevation-2 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-white mb-3">
+            <h1 className="text-display text-slate-900 mb-3">
               Claim Your MEMES Airdrop
             </h1>
-            <p className="text-gray-400">
-              Complete the verification steps below to claim your exclusive MEMES tokens from our <span className="text-yellow-400 font-semibold">decentralized airdrop</span> <span className="text-cyan-400 font-semibold">direct in your wallet</span> and join our growing community.
+            <p className="text-slate-600">
+              Complete the verification steps below to claim your exclusive MEMES tokens from our <span className="text-blue-600 font-semibold">decentralized airdrop</span> <span className="text-emerald-600 font-semibold">direct in your wallet</span> and join our growing community.
             </p>
           </div>
 
@@ -205,7 +205,7 @@ export default function Dashboard() {
               
               {/* Email Verification */}
               <div>
-                <h3 className="text-xl font-semibold mb-4 text-cyan-400">Email Verification</h3>
+                <h3 className="text-h2 text-slate-900 mb-4">Email Verification</h3>
                 <div className="space-y-3">
                   {!emailVerified ? (
                     <>
@@ -214,17 +214,17 @@ export default function Dashboard() {
                           type="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
+                          className="input-field flex-1"
                           placeholder="Enter your email"
                           data-testid="input-email"
                         />
                         <button 
                           onClick={handleGetOtp}
                           disabled={isLoadingOtp || !email}
-                          className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-center hover:bg-cyan-400/30 transition-all duration-300 disabled:opacity-50"
+                          className="btn-primary disabled:opacity-50"
                           data-testid="button-send-otp"
                         >
-                          <div className="text-cyan-400 font-semibold">{isLoadingOtp ? "Sending..." : "📧 Send OTP"}</div>
+                          <div className="text-white font-medium">{isLoadingOtp ? "Sending..." : "📧 Send OTP"}</div>
                         </button>
                         <button 
                           onClick={() => { setEmailVerified(true); setUserId('test-user-123'); }}
