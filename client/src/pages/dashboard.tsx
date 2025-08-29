@@ -97,16 +97,25 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* 4. AIRDROP - Large 2-column card */}
+        {/* Main Airdrop Section */}
         <section className="glass-effect rounded-2xl p-8 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-cyan-400/5">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-white mb-3">
+              Claim Your MEMES Airdrop
+            </h1>
+            <p className="text-gray-400">
+              Complete the verification steps below to claim your exclusive MEMES tokens and join our growing community.
+            </p>
+          </div>
+
           <div className="grid lg:grid-cols-2 gap-8">
             
             {/* LEFT COLUMN */}
             <div className="space-y-8">
               
-              {/* 1. Email Verification */}
+              {/* Email Verification */}
               <div>
-                <h3 className="text-xl font-semibold mb-4 text-cyan-400">1. Email Verification</h3>
+                <h3 className="text-xl font-semibold mb-4 text-cyan-400">Email Verification</h3>
                 <div className="space-y-3">
                   <div className="flex gap-3">
                     <input
@@ -116,25 +125,16 @@ export default function Dashboard() {
                       className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
                       placeholder="Enter your email"
                     />
-                    <div className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-center">
-                      <div className="text-cyan-400 font-semibold">📧 Sent</div>
-                    </div>
+                    <button className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-center hover:bg-cyan-400/30 transition-all duration-300">
+                      <div className="text-cyan-400 font-semibold">📧 Send OTP</div>
+                    </button>
+                    <button 
+                      onClick={() => setEmailVerified(true)}
+                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-center hover:bg-emerald-400/30 transition-all duration-300"
+                    >
+                      <div className="text-emerald-400 font-semibold">🚀 Skip for Testing</div>
+                    </button>
                   </div>
-                  <div className="flex gap-3">
-                    <input
-                      type="text"
-                      value={otp}
-                      onChange={(e) => setOtp(e.target.value)}
-                      className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
-                      placeholder="Enter OTP"
-                    />
-                    <div className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-cyan-400/20 border border-emerald-400/30 text-center">
-                      <div className="text-emerald-400 font-semibold">✅ Verified</div>
-                    </div>
-                  </div>
-                  <p className="text-emerald-400 flex items-center gap-2">
-                    ✅ Your email is verified successfully.
-                  </p>
                 </div>
               </div>
 
@@ -142,69 +142,38 @@ export default function Dashboard() {
               <div>
                 <h3 className="text-xl font-semibold mb-4 text-purple-400">2. Social Media Tasks</h3>
                 
-                {/* Important Note */}
-                <div className="mb-4 p-3 rounded-xl bg-gradient-to-r from-yellow-400/10 to-orange-400/10 border border-yellow-400/30">
-                  <p className="text-yellow-400 text-sm font-medium text-center flex items-center justify-center gap-2">
-                    ⚠️ Complete all tasks to get airdrop tokens
-                  </p>
-                </div>
+                {!emailVerified ? (
+                  <div className="mb-4 p-6 rounded-xl bg-gradient-to-r from-yellow-400/10 to-orange-400/10 border border-yellow-400/30 text-center">
+                    <p className="text-yellow-400 text-lg font-medium flex items-center justify-center gap-2">
+                      🔒 Verify your email first to unlock tasks
+                    </p>
+                  </div>
+                ) : null}
                 
-                {/* Single Line Layout - 4 Lines */}
-                <div className="space-y-2">
+                {/* Tasks */}
+                <div className="space-y-3">
                   {tasks.map((task) => {
                     const IconComponent = task.icon;
+                    const isLocked = !emailVerified;
                     return (
-                      <div key={task.id} className="relative group">
-                        <div className={`glass-effect rounded-lg p-2 border transition-all duration-300 hover:scale-[1.01] ${
-                          task.completed 
-                            ? 'border-emerald-400/40 bg-gradient-to-r from-emerald-400/10 to-green-400/10' 
-                            : 'border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5 hover:border-purple-400/40'
-                        }`}>
-                          
-                          <div className="flex items-center gap-3">
-                            {/* Icon */}
-                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                              task.completed 
-                                ? 'bg-emerald-400/20 border border-emerald-400/30' 
-                                : 'bg-purple-400/10 border border-gray-400/20'
-                            }`}>
-                              <IconComponent className={`w-4 h-4 ${
-                                task.completed ? 'text-emerald-400' : 'text-purple-400'
-                              }`} />
-                            </div>
-                            
-                            {/* Task Name */}
-                            <div className="flex-1">
-                              <div className="text-white text-sm font-medium">
-                                {task.name}
-                              </div>
-                            </div>
-                            
-                            {/* Status */}
-                            <div className={`px-2 py-1 rounded-full text-xs font-medium ${
-                              task.completed 
-                                ? 'bg-emerald-400/20 text-emerald-400' 
-                                : 'bg-gray-400/20 text-gray-400'
-                            }`}>
-                              {task.completed ? 'Done' : 'Pending'}
-                            </div>
-                            
-                            {/* Checkmark */}
-                            <div className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
-                              task.completed 
-                                ? 'bg-emerald-400 text-black' 
-                                : 'bg-gray-400/30 text-gray-400'
-                            }`}>
-                              {task.completed ? '✓' : '○'}
-                            </div>
+                      <div key={task.id} className="flex items-center justify-between p-3 rounded-xl border border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5">
+                        <div className="flex items-center gap-3">
+                          <IconComponent className={`w-5 h-5 ${isLocked ? 'text-gray-500' : 'text-purple-400'}`} />
+                          <span className={`font-medium ${isLocked ? 'text-gray-500' : 'text-white'}`}>{task.name}</span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                            isLocked ? 'bg-gray-500/20 text-gray-500' : 
+                            task.completed ? 'bg-emerald-400/20 text-emerald-400' : 'bg-orange-400/20 text-orange-400'
+                          }`}>
+                            {isLocked ? 'Locked' : task.completed ? 'Done' : 'Pending'}
+                          </span>
+                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${
+                            isLocked ? 'bg-gray-500/30 text-gray-500' :
+                            task.completed ? 'bg-emerald-400 text-black' : 'bg-gray-400/30 text-gray-400'
+                          }`}>
+                            {isLocked ? '🔒' : task.completed ? '✓' : '○'}
                           </div>
-                          
-                          {/* Hover Effect */}
-                          <div className={`absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${
-                            task.completed 
-                              ? 'bg-gradient-to-r from-emerald-400/5 to-green-400/5' 
-                              : 'bg-gradient-to-r from-purple-400/5 to-pink-400/5'
-                          }`}></div>
                         </div>
                       </div>
                     );
@@ -219,7 +188,7 @@ export default function Dashboard() {
                       ? 'bg-emerald-400/20 text-emerald-400' 
                       : 'bg-orange-400/20 text-orange-400'
                   }`}>
-                    {tasks.filter(t => t.completed).length}/{tasks.length} {allTasksCompleted ? 'Complete!' : 'Tasks'}
+                    {emailVerified ? tasks.filter(t => t.completed).length : 0}/{tasks.length} Tasks
                   </div>
                 </div>
               </div>
@@ -228,104 +197,64 @@ export default function Dashboard() {
             {/* RIGHT COLUMN */}
             <div className="space-y-8">
               
-              {/* 3. Referral System */}
+              {/* 3. Your Airdrop Status */}
               <div>
-                <h3 className="text-xl font-semibold mb-4 text-emerald-400">3. Invite & Earn</h3>
-                <div className="space-y-3">
-                  {/* Referral Link */}
-                  <div className="flex gap-3">
-                    <input
-                      type="text"
-                      value="https://memestake.com?ref=ABC123"
-                      readOnly
-                      className="flex-1 rounded-xl border border-emerald-400/30 bg-black/30 px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-400"
-                    />
-                    <button 
-                      onClick={() => {
-                        navigator.clipboard.writeText('https://memestake.com?ref=ABC123');
-                        alert('Referral link copied!');
-                      }}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 hover:bg-emerald-400/30 transition-all duration-300"
-                    >
-                      <div className="text-emerald-400 font-semibold">📋 Copy</div>
-                    </button>
-                  </div>
-                  
-                  {/* Share text for social media */}
-                  <div className="flex gap-3">
-                    <textarea
-                      value="🚀 Join the MemeStake airdrop! Get free MEMES tokens by completing simple tasks. Limited time offer! https://memestake.com?ref=ABC123 #MemeStake #Airdrop #DeFi"
-                      readOnly
-                      rows={3}
-                      className="flex-1 rounded-xl border border-emerald-400/30 bg-black/30 px-4 py-3 text-white text-sm resize-none focus:outline-none focus:border-emerald-400"
-                    />
-                    <button 
-                      onClick={() => {
-                        navigator.clipboard.writeText('🚀 Join the MemeStake airdrop! Get free MEMES tokens by completing simple tasks. Limited time offer! https://memestake.com?ref=ABC123 #MemeStake #Airdrop #DeFi');
-                        alert('Share text copied!');
-                      }}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 hover:bg-emerald-400/30 transition-all duration-300"
-                    >
-                      <div className="text-emerald-400 font-semibold">📋 Copy</div>
-                    </button>
-                  </div>
-
-                  {/* Referral Stats */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 rounded-xl bg-gradient-to-r from-emerald-400/10 to-green-400/10 border border-emerald-400/20 text-center">
-                      <div className="text-2xl font-bold text-emerald-400">12</div>
-                      <div className="text-xs text-gray-400">Referrals</div>
-                    </div>
-                    <div className="p-3 rounded-xl bg-gradient-to-r from-purple-400/10 to-pink-400/10 border border-purple-400/20 text-center">
-                      <div className="text-2xl font-bold text-purple-400">+240</div>
-                      <div className="text-xs text-gray-400">Bonus Tokens</div>
-                    </div>
-                  </div>
+                <h3 className="text-xl font-semibold mb-4 text-orange-400">3. Your Airdrop Status</h3>
+                <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center">
+                  <p className="text-orange-400 font-medium">
+                    Complete your social media tasks to claim your airdrop tokens
+                  </p>
                 </div>
               </div>
 
-              {/* 4. Claim Airdrop */}
+              {/* 4. Referral */}
               <div>
-                <h3 className="text-xl font-semibold mb-4 text-orange-400">4. Claim Airdrop</h3>
-                
-                {/* Requirements Check */}
-                <div className="mb-4 space-y-2">
-                  <div className={`flex items-center gap-2 text-sm ${emailVerified ? 'text-emerald-400' : 'text-gray-400'}`}>
-                    {emailVerified ? '✅' : '⏳'} Email verified
+                <h3 className="text-xl font-semibold mb-4 text-emerald-400">4. Referral</h3>
+                <div className="space-y-4">
+                  {/* Referral Stats */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="text-center">
+                      <div className="text-white text-sm mb-1">Your Referrals:</div>
+                      <div className="text-2xl font-bold text-emerald-400">23</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-white text-sm mb-1">Your Referral Tokens:</div>
+                      <div className="text-2xl font-bold text-emerald-400">1,150</div>
+                    </div>
                   </div>
-                  <div className={`flex items-center gap-2 text-sm ${allTasksCompleted ? 'text-emerald-400' : 'text-gray-400'}`}>
-                    {allTasksCompleted ? '✅' : '⏳'} All tasks completed
+                  
+                  <p className="text-gray-400 text-sm text-center">
+                    Referral tokens will be claimed slot by slot after coin launching
+                  </p>
+                  
+                  {/* Referral Link */}
+                  <div>
+                    <div className="text-white text-sm mb-2">Your Referral Link:</div>
+                    <div className="flex gap-3">
+                      <input
+                        type="text"
+                        value="https://memestake.com?ref=ABC123"
+                        readOnly
+                        className="flex-1 rounded-xl border border-emerald-400/30 bg-black/30 px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-400"
+                      />
+                      <button 
+                        onClick={() => {
+                          navigator.clipboard.writeText('https://memestake.com?ref=ABC123');
+                          alert('Referral link copied!');
+                        }}
+                        className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 hover:bg-emerald-400/30 transition-all duration-300"
+                      >
+                        <div className="text-emerald-400 font-semibold">Copy</div>
+                      </button>
+                    </div>
                   </div>
                 </div>
-                
-                {/* Claim Button */}
-                <button
-                  onClick={handleClaimAirdrop}
-                  disabled={!isEligible || airdropClaimed}
-                  className={`w-full py-4 rounded-xl font-bold text-lg transition-all duration-300 ${
-                    isEligible && !airdropClaimed
-                      ? 'bg-gradient-to-r from-orange-400 to-red-400 hover:from-orange-500 hover:to-red-500 text-white shadow-lg hover:shadow-orange-400/25'
-                      : airdropClaimed
-                        ? 'bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-emerald-400'
-                        : 'bg-gray-400/20 text-gray-400 cursor-not-allowed'
-                  }`}
-                >
-                  {airdropClaimed ? '✅ Airdrop Claimed!' : isEligible ? '🎁 Claim Your Airdrop' : '🔒 Complete Requirements First'}
-                </button>
-                
-                {airdropClaimed && (
-                  <div className="mt-3 p-3 rounded-xl bg-gradient-to-r from-emerald-400/10 to-green-400/10 border border-emerald-400/30">
-                    <p className="text-emerald-400 text-sm text-center font-medium">
-                      🎉 Congratulations! Your MEMES tokens have been sent to your wallet.
-                    </p>
-                  </div>
-                )}
               </div>
             </div>
           </div>
         </section>
 
-        {/* 5. COMMUNITY STATS */}
+        {/* MemeStake Community */}
         <section className="glass-effect rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5 relative overflow-hidden">
           {/* Background Image */}
           <div 
@@ -338,61 +267,89 @@ export default function Dashboard() {
           />
           
           <div className="relative z-10 p-8">
-            <h2 className="text-2xl font-bold text-center mb-8 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-              📊 Community Stats
-            </h2>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-white mb-4">
+                MemeStake Community
+              </h2>
+              <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                Building the future of decentralized meme culture with innovation, transparency, and community-first principles.
+              </p>
+            </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
               
               {/* Total Live Holders */}
               <div className="glass-effect rounded-xl p-6 text-center border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5">
                 <div className="text-3xl font-bold text-purple-400 mb-2">
                   {airdropTotal.toLocaleString()}
                 </div>
-                <div className="text-gray-300 text-sm">Total Live Holders</div>
-                <div className="mt-2 flex items-center justify-center gap-1">
-                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                  <span className="text-green-400 text-xs">+{Math.floor(Math.random() * 10) + 1} Live</span>
-                </div>
-              </div>
-
-              {/* Total Rewards Distributed */}
-              <div className="glass-effect rounded-xl p-6 text-center border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5">
-                <div className="text-3xl font-bold text-emerald-400 mb-2">
-                  $2.1M
-                </div>
-                <div className="text-gray-300 text-sm">Rewards Distributed</div>
-                <div className="mt-2">
-                  <span className="text-emerald-400 text-xs">+12.5% Today</span>
-                </div>
+                <div className="text-white font-semibold mb-1">Total Live Holders</div>
+                <div className="text-gray-400 text-sm">Growing every second</div>
               </div>
 
               {/* Community Members */}
               <div className="glass-effect rounded-xl p-6 text-center border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5">
                 <div className="text-3xl font-bold text-cyan-400 mb-2">
-                  128.7K
+                  47K+
                 </div>
-                <div className="text-gray-300 text-sm">Community Members</div>
-                <div className="mt-2">
-                  <span className="text-cyan-400 text-xs">Growing Fast! 🚀</span>
+                <div className="text-white font-semibold mb-1">Community Members</div>
+                <div className="text-gray-400 text-sm">Active participants worldwide</div>
+              </div>
+
+              {/* MEMES Distributed */}
+              <div className="glass-effect rounded-xl p-6 text-center border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5">
+                <div className="text-3xl font-bold text-emerald-400 mb-2">
+                  {airdropTotal.toLocaleString()}
                 </div>
+                <div className="text-white font-semibold mb-1">MEMES Distributed</div>
+                <div className="text-gray-400 text-sm">Rewarded to our community</div>
+              </div>
+
+              {/* Premium Support */}
+              <div className="glass-effect rounded-xl p-6 text-center border border-orange-400/20 bg-gradient-to-br from-orange-400/5 to-red-400/5">
+                <div className="text-3xl font-bold text-orange-400 mb-2">
+                  24/7
+                </div>
+                <div className="text-white font-semibold mb-1">Premium Support</div>
+                <div className="text-gray-400 text-sm">Always here to help you succeed</div>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div className="flex justify-center items-center gap-6 mt-8 pt-6 border-t border-gray-400/20">
-              <a href="#" className="text-[#229ED9] hover:text-cyan-400 transition-colors duration-300 text-2xl">
-                <SiTelegram />
-              </a>
-              <a href="#" className="text-white hover:text-gray-300 transition-colors duration-300 text-2xl">
-                <SiX />
-              </a>
-              <a href="#" className="text-[#FF0000] hover:text-red-400 transition-colors duration-300 text-2xl">
-                <SiYoutube />
-              </a>
-              <a href="#" className="text-[#7289DA] hover:text-indigo-400 transition-colors duration-300 text-2xl">
-                <SiDiscord />
-              </a>
+            {/* Ready to Shape the Future */}
+            <div className="text-center mb-8">
+              <h3 className="text-2xl font-bold text-white mb-4">Ready to Shape the Future?</h3>
+              <p className="text-gray-400 text-lg mb-6 max-w-3xl mx-auto">
+                Join thousands of innovators, creators, and meme enthusiasts building the next generation of decentralized culture.
+              </p>
+              
+              {/* Call to Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a 
+                  href="https://t.me/memestake_official"
+                  className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-xl font-semibold hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 shadow-lg hover:shadow-cyan-500/25"
+                >
+                  Join Our Community
+                </a>
+                <button className="px-8 py-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-400/30 text-purple-400 rounded-xl font-semibold hover:bg-purple-500/30 transition-all duration-300">
+                  Share & Earn Rewards
+                </button>
+              </div>
+            </div>
+
+            {/* Security Features */}
+            <div className="flex justify-center items-center gap-8 text-sm text-gray-400">
+              <div className="flex items-center gap-2">
+                <span>🔒</span>
+                <span>Secure</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span>🌍</span>
+                <span>Global</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span>⚡</span>
+                <span>Instant</span>
+              </div>
             </div>
           </div>
         </section>
