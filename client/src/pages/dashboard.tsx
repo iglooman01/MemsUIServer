@@ -589,11 +589,11 @@ export default function Dashboard() {
                   </div>
                   <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
                     <div className="text-gray-400 font-medium">Blockchain</div>
-                    <div className="text-emerald-400 font-semibold">Ethereum</div>
+                    <div className="text-emerald-400 font-semibold">BNB Chain</div>
                   </div>
                   <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
                     <div className="text-gray-400 font-medium">Token Type</div>
-                    <div className="text-purple-400 font-semibold">ERC-20</div>
+                    <div className="text-purple-400 font-semibold">BEP-20</div>
                   </div>
                   <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
                     <div className="text-gray-400 font-medium">Decimals</div>
