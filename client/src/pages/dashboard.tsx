@@ -922,18 +922,35 @@ export default function Dashboard() {
               </div>
               
               <div className="space-y-4 mb-6">
-                <div className="p-4 bg-emerald-500/10 border border-emerald-400/30 rounded-xl">
-                  <p className="text-emerald-400 text-sm font-medium mb-2">Share this message:</p>
-                  <div className="text-gray-300 text-sm leading-relaxed">
-                    👋 Hello! You are invited to join MemeStake - The ultimate opportunity!<br/>
-                    💰 Get 500 FREE MEMES tokens in our exclusive airdrop<br/>
-                    🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!<br/>
-                    🎯 Complete simple social tasks to claim your referral tokens<br/>
-                    📈 Stake, earn, and grow with the future of DeFi<br/>
-                    👥 Join 47K+ community members in our Telegram group<br/>
-                    <br/>
-                    Don't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123<br/>
-                    Join our Telegram group: https://t.me/memestake_group
+                <div className="p-6 bg-gradient-to-br from-emerald-500/10 to-cyan-500/10 border border-emerald-400/30 rounded-xl">
+                  <p className="text-emerald-400 text-sm font-medium mb-4 text-center">✨ Share this exclusive invitation:</p>
+                  <div className="space-y-3 text-center">
+                    <div className="text-cyan-400 text-xl font-bold">
+                      👋 Hello! You are INVITED!
+                    </div>
+                    <div className="text-white text-lg font-semibold">
+                      Join MemeStake - The ULTIMATE Opportunity!
+                    </div>
+                    <div className="text-emerald-300 text-base font-medium">
+                      💰 Get <span className="text-yellow-400 font-bold text-lg">500 FREE</span> MEMES tokens
+                    </div>
+                    <div className="text-orange-300 text-sm font-medium italic">
+                      🚀 Have you missed meme opportunities before?
+                    </div>
+                    <div className="text-red-300 text-base font-bold">
+                      Don't wait - IT'S YOUR OPPORTUNITY!
+                    </div>
+                    <div className="text-gray-300 text-sm">
+                      🎯 Complete simple social tasks to claim your referral tokens<br/>
+                      📈 Stake, earn, and grow with the future of DeFi<br/>
+                      👥 Join 47K+ community members worldwide
+                    </div>
+                    <div className="mt-4 p-3 bg-purple-500/20 border border-purple-400/30 rounded-lg">
+                      <div className="text-purple-300 text-sm font-medium">📎 Your referral link:</div>
+                      <div className="text-cyan-400 text-sm font-mono break-all">https://memestake.com?ref=ABC123</div>
+                      <div className="text-blue-300 text-sm font-medium mt-1">📱 Telegram group:</div>
+                      <div className="text-blue-400 text-sm font-mono break-all">https://t.me/memestake_group</div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -944,9 +961,9 @@ export default function Dashboard() {
                     const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
                     window.open(`https://wa.me/?text=${message}`, '_blank');
                   }}
-                  className="p-3 bg-green-500/20 border border-green-400/30 rounded-xl hover:bg-green-500/30 transition-colors text-center"
+                  className="flex flex-col items-center p-4 bg-green-500/20 border border-green-400/30 rounded-xl hover:bg-green-500/30 transition-all duration-300 hover:scale-105"
                 >
-                  <SiWhatsapp className="text-2xl mb-1 text-green-400 mx-auto" />
+                  <SiWhatsapp className="text-3xl mb-2 text-green-400" />
                   <div className="text-green-400 text-xs font-medium">WhatsApp</div>
                 </button>
 
@@ -955,9 +972,9 @@ export default function Dashboard() {
                     const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
                     window.open(`https://t.me/share/url?url=https://memestake.com?ref=ABC123&text=${message}`, '_blank');
                   }}
-                  className="p-3 bg-blue-500/20 border border-blue-400/30 rounded-xl hover:bg-blue-500/30 transition-colors text-center"
+                  className="flex flex-col items-center p-4 bg-blue-500/20 border border-blue-400/30 rounded-xl hover:bg-blue-500/30 transition-all duration-300 hover:scale-105"
                 >
-                  <SiTelegram className="text-2xl mb-1 text-blue-400 mx-auto" />
+                  <SiTelegram className="text-3xl mb-2 text-blue-400" />
                   <div className="text-blue-400 text-xs font-medium">Telegram</div>
                 </button>
 
@@ -966,9 +983,9 @@ export default function Dashboard() {
                     const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: https://memestake.com?ref=ABC123 Join: https://t.me/memestake_group");
                     window.open(`https://twitter.com/intent/tweet?text=${message}`, '_blank');
                   }}
-                  className="p-3 bg-gray-700/20 border border-gray-600/30 rounded-xl hover:bg-gray-700/30 transition-colors text-center"
+                  className="flex flex-col items-center p-4 bg-gray-700/20 border border-gray-600/30 rounded-xl hover:bg-gray-700/30 transition-all duration-300 hover:scale-105"
                 >
-                  <SiX className="text-2xl mb-1 text-gray-400 mx-auto" />
+                  <SiX className="text-3xl mb-2 text-gray-400" />
                   <div className="text-gray-400 text-xs font-medium">Twitter</div>
                 </button>
 
@@ -977,9 +994,9 @@ export default function Dashboard() {
                     const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: https://memestake.com?ref=ABC123 Join: https://t.me/memestake_group");
                     window.open(`https://www.facebook.com/sharer/sharer.php?u=https://memestake.com?ref=ABC123&quote=${message}`, '_blank');
                   }}
-                  className="p-3 bg-blue-600/20 border border-blue-500/30 rounded-xl hover:bg-blue-600/30 transition-colors text-center"
+                  className="flex flex-col items-center p-4 bg-blue-600/20 border border-blue-500/30 rounded-xl hover:bg-blue-600/30 transition-all duration-300 hover:scale-105"
                 >
-                  <SiFacebook className="text-2xl mb-1 text-blue-500 mx-auto" />
+                  <SiFacebook className="text-3xl mb-2 text-blue-500" />
                   <div className="text-blue-500 text-xs font-medium">Facebook</div>
                 </button>
 
@@ -987,9 +1004,9 @@ export default function Dashboard() {
                   onClick={() => {
                     alert('Instagram sharing requires the mobile app. Copy the message above and share manually on Instagram!');
                   }}
-                  className="p-3 bg-pink-500/20 border border-pink-400/30 rounded-xl hover:bg-pink-500/30 transition-colors text-center"
+                  className="flex flex-col items-center p-4 bg-pink-500/20 border border-pink-400/30 rounded-xl hover:bg-pink-500/30 transition-all duration-300 hover:scale-105"
                 >
-                  <SiInstagram className="text-2xl mb-1 text-pink-400 mx-auto" />
+                  <SiInstagram className="text-3xl mb-2 text-pink-400" />
                   <div className="text-pink-400 text-xs font-medium">Instagram</div>
                 </button>
 
@@ -998,9 +1015,9 @@ export default function Dashboard() {
                     navigator.clipboard.writeText("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
                     alert('Message copied to clipboard!');
                   }}
-                  className="p-3 bg-purple-500/20 border border-purple-400/30 rounded-xl hover:bg-purple-500/30 transition-colors text-center"
+                  className="flex flex-col items-center p-4 bg-purple-500/20 border border-purple-400/30 rounded-xl hover:bg-purple-500/30 transition-all duration-300 hover:scale-105"
                 >
-                  <div className="text-2xl mb-1">📋</div>
+                  <div className="text-3xl mb-2">📋</div>
                   <div className="text-purple-400 text-xs font-medium">Copy</div>
                 </button>
               </div>
