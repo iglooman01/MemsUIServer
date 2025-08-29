@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
-import { SiTelegram, SiX, SiYoutube, SiDiscord } from "react-icons/si";
+import { SiTelegram, SiX, SiYoutube, SiDiscord, SiWhatsapp, SiFacebook, SiInstagram } from "react-icons/si";
 import { apiRequest } from "@/lib/queryClient";
 import communityBg from '@/assets/community-bg.png';
 
@@ -946,7 +946,7 @@ export default function Dashboard() {
                   }}
                   className="p-3 bg-green-500/20 border border-green-400/30 rounded-xl hover:bg-green-500/30 transition-colors text-center"
                 >
-                  <div className="text-2xl mb-1">📱</div>
+                  <SiWhatsapp className="text-2xl mb-1 text-green-400 mx-auto" />
                   <div className="text-green-400 text-xs font-medium">WhatsApp</div>
                 </button>
 
@@ -957,7 +957,7 @@ export default function Dashboard() {
                   }}
                   className="p-3 bg-blue-500/20 border border-blue-400/30 rounded-xl hover:bg-blue-500/30 transition-colors text-center"
                 >
-                  <div className="text-2xl mb-1">📨</div>
+                  <SiTelegram className="text-2xl mb-1 text-blue-400 mx-auto" />
                   <div className="text-blue-400 text-xs font-medium">Telegram</div>
                 </button>
 
@@ -968,7 +968,7 @@ export default function Dashboard() {
                   }}
                   className="p-3 bg-gray-700/20 border border-gray-600/30 rounded-xl hover:bg-gray-700/30 transition-colors text-center"
                 >
-                  <div className="text-2xl mb-1">🐦</div>
+                  <SiX className="text-2xl mb-1 text-gray-400 mx-auto" />
                   <div className="text-gray-400 text-xs font-medium">Twitter</div>
                 </button>
 
@@ -979,7 +979,7 @@ export default function Dashboard() {
                   }}
                   className="p-3 bg-blue-600/20 border border-blue-500/30 rounded-xl hover:bg-blue-600/30 transition-colors text-center"
                 >
-                  <div className="text-2xl mb-1">📘</div>
+                  <SiFacebook className="text-2xl mb-1 text-blue-500 mx-auto" />
                   <div className="text-blue-500 text-xs font-medium">Facebook</div>
                 </button>
 
@@ -989,7 +989,7 @@ export default function Dashboard() {
                   }}
                   className="p-3 bg-pink-500/20 border border-pink-400/30 rounded-xl hover:bg-pink-500/30 transition-colors text-center"
                 >
-                  <div className="text-2xl mb-1">📸</div>
+                  <SiInstagram className="text-2xl mb-1 text-pink-400 mx-auto" />
                   <div className="text-pink-400 text-xs font-medium">Instagram</div>
                 </button>
 
