@@ -64,7 +64,7 @@ export default function Dashboard() {
     setOtpError("");
     
     try {
-      const response = await apiRequest("/api/auth/send-otp", "POST", { email }) as any;
+      const response = await apiRequest("POST", "/api/auth/send-otp", { email }) as any;
       setOtpSent(true);
       setUserId(response.userId);
       alert("OTP sent to your email! Check your inbox.");
@@ -85,7 +85,7 @@ export default function Dashboard() {
     setVerificationError("");
     
     try {
-      await apiRequest("/api/auth/verify-otp", "POST", { email, otp });
+      await apiRequest("POST", "/api/auth/verify-otp", { email, otp });
       setEmailVerified(true);
       setOtpSent(false);
       alert("Email verified successfully!");
@@ -110,7 +110,7 @@ export default function Dashboard() {
     // Try to sync with backend if userId exists
     if (userId) {
       try {
-        apiRequest(`/api/users/${userId}/tasks/${task.id}/complete`, "POST");
+        apiRequest("POST", `/api/users/${userId}/tasks/${task.id}/complete`);
       } catch (error) {
         console.log("Backend sync failed, but task marked as completed locally");
       }
@@ -130,7 +130,7 @@ export default function Dashboard() {
     if (!isEligible || !userId) return;
     
     try {
-      await apiRequest(`/api/users/${userId}/airdrop/claim`, "POST");
+      await apiRequest("POST", `/api/users/${userId}/airdrop/claim`);
       setAirdropClaimed(true);
       alert("🎉 Congratulations! Your MEMES tokens have been claimed!");
     } catch (error) {
