@@ -20,6 +20,7 @@ export default function Dashboard() {
   const [airdropClaimed, setAirdropClaimed] = useState(false);
   const [holdersAnimating, setHoldersAnimating] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
+  const [showInvitationBar, setShowInvitationBar] = useState(true);
   const [tasks, setTasks] = useState([
     { id: 1, name: "Join Telegram Group", icon: SiTelegram, completed: false, url: "https://t.me/memestake_group" },
     { id: 2, name: "Join Telegram Channel", icon: SiTelegram, completed: false, url: "https://t.me/memestake_official" },
@@ -167,13 +168,24 @@ export default function Dashboard() {
         </section>
 
         {/* News Bar */}
-        <section className="glass-effect rounded-2xl p-3 sm:p-4 border border-orange-400/20 bg-gradient-to-r from-orange-400/5 to-red-400/5">
-          <div className="overflow-hidden whitespace-nowrap">
-            <div className="animate-marquee inline-block text-orange-300">
-              🚀 MemeStake <span className="text-yellow-400 font-bold">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-cyan-400 font-bold">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+        {showInvitationBar && (
+          <section className="glass-effect rounded-2xl p-3 sm:p-4 border border-orange-400/20 bg-gradient-to-r from-orange-400/5 to-red-400/5 relative">
+            <div className="overflow-hidden whitespace-nowrap pr-10">
+              <div className="animate-marquee inline-block text-orange-300">
+                🚀 MemeStake <span className="text-yellow-400 font-bold">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-cyan-400 font-bold">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+              </div>
             </div>
-          </div>
-        </section>
+            <button 
+              onClick={() => setShowInvitationBar(false)}
+              className="absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full bg-gray-500/20 hover:bg-red-500/30 border border-gray-400/30 hover:border-red-400/50 text-gray-400 hover:text-red-300 transition-all duration-300"
+              data-testid="button-close-invitation"
+            >
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </section>
+        )}
 
         {/* Main Airdrop Section */}
         <section className="glass-effect rounded-2xl p-8 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-cyan-400/5">
