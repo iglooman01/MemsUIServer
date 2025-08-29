@@ -221,7 +221,11 @@ export default function Dashboard() {
                       </div>
                       
                       {otpSent && (
-                        <div className="flex gap-3">
+                        <div className="space-y-3">
+                          <p className="text-cyan-400 text-xs text-center">
+                            📧 Check your spam folder for OTP
+                          </p>
+                          <div className="flex gap-3">
                           <input
                             type="text"
                             value={otp}
@@ -238,6 +242,7 @@ export default function Dashboard() {
                           >
                             <div className="text-emerald-400 font-semibold">{isLoadingVerification ? "Verifying..." : "✅ Verify"}</div>
                           </button>
+                          </div>
                         </div>
                       )}
                       
