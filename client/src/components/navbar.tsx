@@ -18,7 +18,7 @@ export default function Navbar() {
               alt="MemeStake Logo" 
               className="h-10 w-10 rounded-full object-cover ring-2 ring-yellow-400/30" 
             />
-            <span className="text-2xl font-bold text-white">
+            <span className="text-2xl font-bold text-yellow-400">
               MemeStake
             </span>
           </Link>
@@ -132,7 +132,7 @@ export default function Navbar() {
                   document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
                   setMobileMenuOpen(false);
                 }}
-                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2 cursor-pointer"
+                className="text-gray-300 font-medium hover:text-yellow-400 transition-all duration-200 py-2 cursor-pointer"
               >
                 About
               </a>
@@ -143,7 +143,7 @@ export default function Navbar() {
                   document.querySelector('#tokenomics')?.scrollIntoView({ behavior: 'smooth' });
                   setMobileMenuOpen(false);
                 }}
-                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2 cursor-pointer"
+                className="text-gray-300 font-medium hover:text-yellow-400 transition-all duration-200 py-2 cursor-pointer"
               >
                 Tokenomics
               </a>
@@ -154,7 +154,7 @@ export default function Navbar() {
                   document.querySelector('#community')?.scrollIntoView({ behavior: 'smooth' });
                   setMobileMenuOpen(false);
                 }}
-                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2 cursor-pointer"
+                className="text-gray-300 font-medium hover:text-yellow-400 transition-all duration-200 py-2 cursor-pointer"
               >
                 Community
               </a>
@@ -165,7 +165,7 @@ export default function Navbar() {
                   document.querySelector('#faq')?.scrollIntoView({ behavior: 'smooth' });
                   setMobileMenuOpen(false);
                 }}
-                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2 cursor-pointer"
+                className="text-gray-300 font-medium hover:text-yellow-400 transition-all duration-200 py-2 cursor-pointer"
               >
                 FAQ
               </a>
