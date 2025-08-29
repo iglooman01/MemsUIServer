@@ -232,8 +232,8 @@ Last Updated: ${new Date().toLocaleDateString()}`;
         {showInvitationBar && (
           <section className="modern-card elevation-1 bg-gradient-to-r from-yellow-600 to-amber-600 border border-yellow-500/30 relative">
             <div className="overflow-hidden whitespace-nowrap pr-10">
-              <div className="animate-marquee inline-block text-black font-medium">
-                🚀 MemeStake <span className="text-black font-black">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-black font-black">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+              <div className="animate-marquee inline-block text-white font-medium">
+                🚀 MemeStake <span className="text-white font-black">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-white font-black">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
               </div>
             </div>
             <button 
