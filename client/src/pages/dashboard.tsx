@@ -508,7 +508,9 @@ export default function Dashboard() {
               {/* Call to Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a 
-                  href="https://t.me/memestake_official"
+                  href="https://t.me/memestake_group"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-xl font-semibold hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 shadow-lg hover:shadow-cyan-500/25"
                   data-testid="button-join-community"
                 >
