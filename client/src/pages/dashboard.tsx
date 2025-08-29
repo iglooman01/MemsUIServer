@@ -118,15 +118,10 @@ export default function Dashboard() {
   };
 
   const handleClaimAirdrop = async () => {
-    if (!isEligible || !userId) return;
+    if (!isEligible) return;
     
-    try {
-      await apiRequest("POST", `/api/users/${userId}/airdrop/claim`);
-      setAirdropClaimed(true);
-      alert("🎉 Congratulations! Your MEMES tokens have been claimed!");
-    } catch (error) {
-      alert("Failed to claim airdrop. Please ensure all tasks are completed.");
-    }
+    setAirdropClaimed(true);
+    alert("🎉 Congratulations! Your airdrop tokens have been claimed!");
   };
 
   return (
@@ -336,20 +331,32 @@ export default function Dashboard() {
                 
                 {isEligible ? (
                   <div className="p-6 rounded-xl bg-gradient-to-r from-emerald-400/10 to-green-400/10 border border-emerald-400/30 text-center space-y-4">
-                    <div className="space-y-2">
-                      <h4 className="text-emerald-400 text-xl font-bold">🎉 Congratulations!</h4>
-                      <p className="text-emerald-300 font-medium">
-                        Complete your tasks and you are eligible for claiming airdrop!
-                      </p>
-                    </div>
-                    <button 
-                      onClick={handleClaimAirdrop}
-                      disabled={airdropClaimed}
-                      className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-bold rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                      data-testid="button-claim-airdrop"
-                    >
-                      {airdropClaimed ? "🎁 Airdrop Claimed!" : "🚀 Claim Your Airdrop Tokens"}
-                    </button>
+                    {airdropClaimed ? (
+                      <div className="space-y-3">
+                        <h4 className="text-emerald-400 text-xl font-bold">🎁 Airdrop Claimed!</h4>
+                        <div className="p-4 bg-emerald-500/20 rounded-xl border border-emerald-400/50">
+                          <p className="text-emerald-300 text-lg font-bold">
+                            Your Airdrop Token: 500
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        <h4 className="text-emerald-400 text-xl font-bold">🎉 Congratulations!</h4>
+                        <p className="text-emerald-300 font-medium">
+                          Complete your tasks and you are eligible for claiming airdrop!
+                        </p>
+                      </div>
+                    )}
+                    {!airdropClaimed && (
+                      <button 
+                        onClick={handleClaimAirdrop}
+                        className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-bold rounded-xl transition-all duration-300"
+                        data-testid="button-claim-airdrop"
+                      >
+                        🚀 Claim Your Airdrop Tokens
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center">
