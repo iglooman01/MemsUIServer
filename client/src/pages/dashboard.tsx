@@ -111,13 +111,10 @@ export default function Dashboard() {
   };
 
   const handleTaskClick = (task: any) => {
-    if (!emailVerified) return;
+    if (!emailVerified || task.completed) return;
     
-    if (task.completed) {
-      window.open(task.url, '_blank');
-    } else {
-      handleTaskComplete(task.id);
-    }
+    // Open the social media link
+    window.open(task.url, '_blank');
   };
 
   const handleCopyContract = () => {
@@ -283,18 +280,35 @@ export default function Dashboard() {
                     const IconComponent = task.icon;
                     const isLocked = !emailVerified;
                     return (
-                      <button 
-                        key={task.id} 
-                        onClick={() => handleTaskClick(task)}
-                        disabled={isLocked}
-                        className="w-full flex items-center justify-between p-3 rounded-xl border border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5 hover:bg-gray-400/10 transition-all duration-300 disabled:cursor-not-allowed" 
+                      <div 
+                        key={task.id}
+                        className="w-full flex items-center justify-between p-4 rounded-xl border border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5" 
                         data-testid={`task-${task.id}`}
                       >
                         <div className="flex items-center gap-3">
                           <IconComponent className={`w-5 h-5 ${isLocked ? 'text-gray-500' : 'text-purple-400'}`} />
-                          <span className={`font-medium ${isLocked ? 'text-gray-500' : 'text-white'}`}>{task.name}</span>
+                          <div className="flex flex-col">
+                            <span className={`font-medium ${isLocked ? 'text-gray-500' : 'text-white'}`}>{task.name}</span>
+                            {!isLocked && !task.completed && (
+                              <button 
+                                onClick={() => handleTaskClick(task)}
+                                className="text-cyan-400 text-sm text-left hover:text-cyan-300 transition-colors"
+                              >
+                                Click on link and fulfill task
+                              </button>
+                            )}
+                          </div>
                         </div>
                         <div className="flex items-center gap-3">
+                          {!isLocked && !task.completed && (
+                            <button
+                              onClick={() => handleTaskComplete(task.id)}
+                              className="px-4 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm font-medium hover:bg-purple-500/30 transition-all"
+                              data-testid={`button-complete-${task.id}`}
+                            >
+                              Complete
+                            </button>
+                          )}
                           <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                             isLocked ? 'bg-gray-500/20 text-gray-500' : 
                             task.completed ? 'bg-emerald-400/20 text-emerald-400' : 'bg-orange-400/20 text-orange-400'
@@ -308,7 +322,7 @@ export default function Dashboard() {
                             {isLocked ? '🔒' : task.completed ? '✓' : '○'}
                           </div>
                         </div>
-                      </button>
+                      </div>
                     );
                   })}
                 </div>
