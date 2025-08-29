@@ -18,6 +18,7 @@ export default function Dashboard() {
   const [airdropTotal, setAirdropTotal] = useState(47832);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [airdropClaimed, setAirdropClaimed] = useState(false);
+  const [holdersAnimating, setHoldersAnimating] = useState(false);
   const [tasks, setTasks] = useState([
     { id: 1, name: "Join Telegram Group", icon: SiTelegram, completed: false, url: "https://t.me/memestake_group" },
     { id: 2, name: "Join Telegram Channel", icon: SiTelegram, completed: false, url: "https://t.me/memestake_official" },
@@ -43,6 +44,20 @@ export default function Dashboard() {
     }, 1000);
 
     return () => clearInterval(timer);
+  }, []);
+
+  // Animate holders count increase
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAirdropTotal(prev => {
+        const newTotal = prev + Math.floor(Math.random() * 5) + 1; // Increase by 1-5
+        setHoldersAnimating(true);
+        setTimeout(() => setHoldersAnimating(false), 800);
+        return newTotal;
+      });
+    }, 3000); // Update every 3 seconds
+
+    return () => clearInterval(interval);
   }, []);
 
   // Airdrop total counter
@@ -441,7 +456,14 @@ export default function Dashboard() {
               
               {/* Total Live Holders */}
               <div className="glass-effect rounded-xl p-6 text-center border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5">
-                <div className="text-3xl font-bold text-purple-400 mb-2" data-testid="stat-total-holders">
+                <div 
+                  className={`text-3xl font-bold text-purple-400 mb-2 transition-all duration-500 ${
+                    holdersAnimating 
+                      ? 'scale-110 text-yellow-400 drop-shadow-[0_0_15px_rgba(255,255,0,0.8)] animate-pulse' 
+                      : 'scale-100'
+                  }`} 
+                  data-testid="stat-total-holders"
+                >
                   {airdropTotal.toLocaleString()}
                 </div>
                 <div className="text-white font-semibold mb-1">Total Live Holders</div>
