@@ -4,39 +4,39 @@
 @tailwind utilities;
 
 :root {
-  /* Design System Colors */
-  --primary: #2563EB;
-  --primary-hover: #1D4ED8;
-  --success: #16A34A;
+  /* Design System Colors - Black & Yellow Theme */
+  --primary: #F59E0B;
+  --primary-hover: #D97706;
+  --success: #10B981;
   --warning: #F59E0B;
-  --error: #DC2626;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --border: #E2E8F0;
-  --background: #FFFFFF;
-  --background-subtle: #F8FAFC;
-  --focus-ring: #93C5FD;
+  --error: #EF4444;
+  --text-primary: #FFFFFF;
+  --text-secondary: #D1D5DB;
+  --border: #374151;
+  --background: #000000;
+  --background-subtle: #111827;
+  --focus-ring: #FCD34D;
   
   /* Tailwind CSS Variables */
-  --background-css: 255 255 255;
-  --foreground: 15 23 42;
-  --card: 255 255 255;
-  --card-foreground: 15 23 42;
-  --popover: 255 255 255;
-  --popover-foreground: 15 23 42;
-  --primary-css: 37 99 235;
-  --primary-foreground: 255 255 255;
-  --secondary: 248 250 252;
-  --secondary-foreground: 15 23 42;
-  --muted: 248 250 252;
-  --muted-foreground: 71 85 105;
-  --accent: 248 250 252;
-  --accent-foreground: 15 23 42;
-  --destructive: 220 38 38;
+  --background-css: 0 0 0;
+  --foreground: 255 255 255;
+  --card: 17 24 39;
+  --card-foreground: 255 255 255;
+  --popover: 17 24 39;
+  --popover-foreground: 255 255 255;
+  --primary-css: 245 158 11;
+  --primary-foreground: 0 0 0;
+  --secondary: 31 41 55;
+  --secondary-foreground: 255 255 255;
+  --muted: 31 41 55;
+  --muted-foreground: 156 163 175;
+  --accent: 245 158 11;
+  --accent-foreground: 0 0 0;
+  --destructive: 239 68 68;
   --destructive-foreground: 255 255 255;
-  --border-css: 226 232 240;
-  --input: 226 232 240;
-  --ring: 147 197 253;
+  --border-css: 55 65 81;
+  --input: 55 65 81;
+  --ring: 252 211 77;
   
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
@@ -61,33 +61,33 @@
   }
 
   body {
-    @apply bg-white text-slate-900 font-sans antialiased;
+    @apply bg-black text-white font-sans antialiased;
     background: var(--background);
     color: var(--text-primary);
     font-family: var(--font-sans);
     line-height: 1.5;
   }
   
-  h1 { @apply text-2xl font-semibold text-slate-900; }
-  h2 { @apply text-xl font-semibold text-slate-900; }
-  h3 { @apply text-lg font-semibold text-slate-900; }
-  h4 { @apply text-base font-semibold text-slate-900; }
+  h1 { @apply text-2xl font-semibold text-white; }
+  h2 { @apply text-xl font-semibold text-white; }
+  h3 { @apply text-lg font-semibold text-white; }
+  h4 { @apply text-base font-semibold text-white; }
 }
 
 @layer components {
   /* Modern Card Component */
   .modern-card {
-    background: var(--background);
+    background: var(--background-subtle);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
     padding: var(--spacing-xl);
   }
   
   /* Primary Button */
   .btn-primary {
     background: var(--primary);
-    color: white;
+    color: black;
     border: none;
     border-radius: var(--radius);
     height: 40px;
@@ -107,7 +107,7 @@
   
   /* Secondary Button */
   .btn-secondary {
-    background: white;
+    background: var(--background-subtle);
     color: var(--text-primary);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -118,7 +118,7 @@
   }
   
   .btn-secondary:hover {
-    background: var(--background-subtle);
+    background: var(--border);
   }
   
   /* Input Field */
@@ -127,7 +127,7 @@
     padding: 0 var(--spacing-md);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: white;
+    background: var(--background-subtle);
     color: var(--text-primary);
     transition: all 0.2s ease;
   }
@@ -150,18 +150,18 @@
 @layer utilities {
   /* Glass Effect for Modern UI */
   .glass-effect {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(17, 24, 39, 0.8);
     backdrop-filter: blur(8px);
     border: 1px solid var(--border);
   }
   
   /* Subtle Elevation */
   .elevation-1 {
-    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    box-shadow: 0 2px 4px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
   }
   
   .elevation-2 {
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
   }
   
   /* Modern Gradients */
