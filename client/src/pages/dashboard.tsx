@@ -1016,7 +1016,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   <div className="w-8 h-8 bg-gradient-to-r from-yellow-400 to-amber-400 rounded-full flex items-center justify-center">
                     <span className="text-black font-bold text-sm">M</span>
                   </div>
-                  <h3 className="text-xl font-bold text-white">MemeStake</h3>
+                  <h3 className="text-xl font-bold text-yellow-400">MemeStake</h3>
                 </div>
                 <p className="text-gray-400 text-sm leading-relaxed mb-4">
                   The ultimate meme coin staking platform combining DeFi innovation with community-driven rewards. 
