@@ -983,7 +983,7 @@ export default function Dashboard() {
                     className="w-10 h-10 bg-gradient-to-r from-yellow-600 to-amber-600 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300"
                     data-testid="footer-medium"
                   >
-                    <span className="text-white font-bold text-sm">M</span>
+                    <span className="text-black font-bold text-sm">M</span>
                   </a>
                 </div>
               </div>
