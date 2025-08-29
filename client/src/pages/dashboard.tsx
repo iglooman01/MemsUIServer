@@ -575,7 +575,43 @@ export default function Dashboard() {
             <div className="glass-effect rounded-xl p-8 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5 mb-8">
               <div className="text-center mb-6">
                 <h4 className="text-2xl font-bold text-cyan-400 mb-2">MEMES Token</h4>
-                <p className="text-gray-400 mb-6">The ultimate memes token for airdrops, staking, and community rewards</p>
+                <p className="text-gray-400 mb-4">The ultimate memes token for airdrops, staking, and community rewards</p>
+                
+                {/* Token Details */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-xs">
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                    <div className="text-gray-400 font-medium">Token Name</div>
+                    <div className="text-cyan-400 font-semibold">MemeStake</div>
+                  </div>
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                    <div className="text-gray-400 font-medium">Token Ticker</div>
+                    <div className="text-yellow-400 font-semibold">MEMES</div>
+                  </div>
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                    <div className="text-gray-400 font-medium">Blockchain</div>
+                    <div className="text-emerald-400 font-semibold">Ethereum</div>
+                  </div>
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                    <div className="text-gray-400 font-medium">Token Type</div>
+                    <div className="text-purple-400 font-semibold">ERC-20</div>
+                  </div>
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                    <div className="text-gray-400 font-medium">Decimals</div>
+                    <div className="text-orange-400 font-semibold">18</div>
+                  </div>
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                    <div className="text-gray-400 font-medium">Initial Price</div>
+                    <div className="text-green-400 font-semibold">$0.001</div>
+                  </div>
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                    <div className="text-gray-400 font-medium">Market Cap</div>
+                    <div className="text-blue-400 font-semibold">$1M</div>
+                  </div>
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                    <div className="text-gray-400 font-medium">Launch Date</div>
+                    <div className="text-pink-400 font-semibold">Q1 2025</div>
+                  </div>
+                </div>
                 
                 <div className="text-6xl font-bold text-emerald-400 mb-2">1,000,000,000</div>
                 <div className="text-white font-semibold text-lg">Total Supply</div>
