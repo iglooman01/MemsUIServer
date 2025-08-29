@@ -333,11 +333,31 @@ export default function Dashboard() {
               {/* 3. Your Airdrop Status */}
               <div>
                 <h3 className="text-xl font-semibold mb-4 text-orange-400">3. Your Airdrop Status</h3>
-                <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center">
-                  <p className="text-orange-400 font-medium">
-                    Complete your social media tasks to claim your airdrop tokens
-                  </p>
-                </div>
+                
+                {isEligible ? (
+                  <div className="p-6 rounded-xl bg-gradient-to-r from-emerald-400/10 to-green-400/10 border border-emerald-400/30 text-center space-y-4">
+                    <div className="space-y-2">
+                      <h4 className="text-emerald-400 text-xl font-bold">🎉 Congratulations!</h4>
+                      <p className="text-emerald-300 font-medium">
+                        Complete your tasks and you are eligible for claiming airdrop!
+                      </p>
+                    </div>
+                    <button 
+                      onClick={handleClaimAirdrop}
+                      disabled={airdropClaimed}
+                      className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-bold rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                      data-testid="button-claim-airdrop"
+                    >
+                      {airdropClaimed ? "🎁 Airdrop Claimed!" : "🚀 Claim Your Airdrop Tokens"}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center">
+                    <p className="text-orange-400 font-medium">
+                      Complete your social media tasks to claim your airdrop tokens
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* 4. Referral */}
