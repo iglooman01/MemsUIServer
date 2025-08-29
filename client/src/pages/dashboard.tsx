@@ -948,11 +948,33 @@ export default function Dashboard() {
                       📈 Stake, earn, and grow with the future of DeFi<br/>
                       👥 Join 47K+ community members worldwide
                     </div>
-                    <div className="mt-4 p-3 bg-purple-500/20 border border-purple-400/30 rounded-lg">
-                      <div className="text-purple-300 text-sm font-medium">📎 Your referral link:</div>
-                      <div className="text-cyan-400 text-sm font-mono break-all">https://memestake.com?ref=ABC123</div>
-                      <div className="text-blue-300 text-sm font-medium mt-1">📱 Telegram group:</div>
-                      <div className="text-blue-400 text-sm font-mono break-all">https://t.me/memestake_group</div>
+                    <div className="mt-4 p-4 bg-purple-500/20 border border-purple-400/30 rounded-lg space-y-3">
+                      <div>
+                        <div className="text-purple-300 text-sm font-medium mb-2">📎 Your referral link:</div>
+                        <div className="flex gap-2">
+                          <div className="flex-1 text-cyan-400 text-sm font-mono break-all bg-black/30 p-2 rounded border border-cyan-400/30">https://memestake.com?ref=ABC123</div>
+                          <button 
+                            onClick={() => window.open('https://memestake.com?ref=ABC123', '_blank')}
+                            className="px-3 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white text-xs font-bold rounded transition-all duration-300"
+                            data-testid="button-join-referral"
+                          >
+                            Join Now
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-blue-300 text-sm font-medium mb-2">📱 Telegram group:</div>
+                        <div className="flex gap-2">
+                          <div className="flex-1 text-blue-400 text-sm font-mono break-all bg-black/30 p-2 rounded border border-blue-400/30">https://t.me/memestake_group</div>
+                          <button 
+                            onClick={() => window.open('https://t.me/memestake_group', '_blank')}
+                            className="px-3 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white text-xs font-bold rounded transition-all duration-300"
+                            data-testid="button-join-telegram"
+                          >
+                            Join Now
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
