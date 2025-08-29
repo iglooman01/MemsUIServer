@@ -28,8 +28,45 @@ export default function Navbar() {
             <Link href="/" className="text-white font-semibold hover:text-cyan-400 transition-all duration-200">
               Dashboard
             </Link>
-            <a href="#about" className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200">
+            <a 
+              href="#about" 
+              onClick={(e) => {
+                e.preventDefault();
+                document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 cursor-pointer"
+            >
               About
+            </a>
+            <a 
+              href="#tokenomics" 
+              onClick={(e) => {
+                e.preventDefault();
+                document.querySelector('#tokenomics')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 cursor-pointer"
+            >
+              Tokenomics
+            </a>
+            <a 
+              href="#community" 
+              onClick={(e) => {
+                e.preventDefault();
+                document.querySelector('#community')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 cursor-pointer"
+            >
+              Community
+            </a>
+            <a 
+              href="#faq" 
+              onClick={(e) => {
+                e.preventDefault();
+                document.querySelector('#faq')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 cursor-pointer"
+            >
+              FAQ
             </a>
           </div>
           
@@ -90,10 +127,47 @@ export default function Navbar() {
               </Link>
               <a 
                 href="#about" 
-                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
+                  setMobileMenuOpen(false);
+                }}
+                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2 cursor-pointer"
               >
                 About
+              </a>
+              <a 
+                href="#tokenomics" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#tokenomics')?.scrollIntoView({ behavior: 'smooth' });
+                  setMobileMenuOpen(false);
+                }}
+                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2 cursor-pointer"
+              >
+                Tokenomics
+              </a>
+              <a 
+                href="#community" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#community')?.scrollIntoView({ behavior: 'smooth' });
+                  setMobileMenuOpen(false);
+                }}
+                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2 cursor-pointer"
+              >
+                Community
+              </a>
+              <a 
+                href="#faq" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#faq')?.scrollIntoView({ behavior: 'smooth' });
+                  setMobileMenuOpen(false);
+                }}
+                className="text-gray-300 font-medium hover:text-cyan-400 transition-all duration-200 py-2 cursor-pointer"
+              >
+                FAQ
               </a>
               <a 
                 href="https://t.me/memestake_official" 

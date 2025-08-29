@@ -564,7 +564,7 @@ export default function Dashboard() {
         </section>
 
         {/* Complete Platform Details */}
-        <section className="glass-effect rounded-2xl p-8 border border-gray-400/20 bg-gradient-to-br from-gray-400/5 to-slate-400/5">
+        <section id="tokenomics" className="glass-effect rounded-2xl p-8 border border-gray-400/20 bg-gradient-to-br from-gray-400/5 to-slate-400/5">
           <h2 className="text-2xl font-bold text-center mb-8 text-white">Complete Platform Details</h2>
           
           {/* Tokenomics */}
@@ -661,7 +661,7 @@ export default function Dashboard() {
           </div>
 
           {/* Staking Features */}
-          <div className="mb-12">
+          <div id="staking" className="mb-12">
             <h3 className="text-xl font-bold text-purple-400 mb-6">Staking Features</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="glass-effect rounded-xl p-6 text-center border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5">
@@ -763,7 +763,7 @@ export default function Dashboard() {
         </section>
 
         {/* FAQ */}
-        <section className="glass-effect rounded-2xl p-8 border border-gray-400/20 bg-gradient-to-br from-gray-400/5 to-slate-400/5">
+        <section id="faq" className="glass-effect rounded-2xl p-8 border border-gray-400/20 bg-gradient-to-br from-gray-400/5 to-slate-400/5">
           <h2 className="text-2xl font-bold text-center mb-8 text-white">Frequently Asked Questions</h2>
           <p className="text-gray-400 text-center mb-8">Everything you need to know about MemeStake</p>
           
@@ -825,6 +825,70 @@ export default function Dashboard() {
             >
               💬 Join Telegram Group
             </a>
+          </div>
+        </section>
+
+        {/* About & Community Section */}
+        <section id="about" className="glass-effect rounded-2xl p-8 border border-gray-400/20 bg-slate-800/30">
+          <h2 className="text-3xl font-bold text-white mb-6 text-center">About MemeStake</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold text-cyan-400">🚀 Our Mission</h3>
+              <p className="text-gray-300 leading-relaxed">
+                MemeStake is revolutionizing the meme coin ecosystem by combining <span className="text-yellow-400 font-semibold">decentralized airdrops</span> with innovative staking mechanisms. We deliver tokens <span className="text-cyan-400 font-semibold">direct in your wallet</span> while building the strongest meme community in crypto.
+              </p>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold text-emerald-400">💎 Why Choose Us?</h3>
+              <ul className="text-gray-300 space-y-2">
+                <li className="flex items-center gap-2">✅ True decentralized rewards system</li>
+                <li className="flex items-center gap-2">✅ Community-driven governance</li>
+                <li className="flex items-center gap-2">✅ High-yield staking opportunities</li>
+                <li className="flex items-center gap-2">✅ Transparent tokenomics</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Community Section */}
+        <section id="community" className="glass-effect rounded-2xl p-8 border border-gray-400/20 bg-slate-800/30">
+          <h2 className="text-3xl font-bold text-white mb-6 text-center">Join Our Community</h2>
+          <div className="text-center space-y-6">
+            <p className="text-gray-300 text-lg max-w-3xl mx-auto">
+              Connect with <span className="text-yellow-400 font-bold">47,000+ members</span> in our vibrant community! Get real-time updates, share strategies, and never miss an opportunity.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+              <a 
+                href="https://t.me/memestake_group"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center p-6 bg-blue-500/20 border border-blue-400/30 rounded-xl hover:bg-blue-500/30 transition-all duration-300"
+              >
+                <SiTelegram className="w-8 h-8 text-blue-400 mb-2" />
+                <span className="text-white font-semibold">Telegram Group</span>
+                <span className="text-gray-400 text-sm">Chat & Discussion</span>
+              </a>
+              <a 
+                href="https://t.me/memestake_official"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center p-6 bg-cyan-500/20 border border-cyan-400/30 rounded-xl hover:bg-cyan-500/30 transition-all duration-300"
+              >
+                <SiTelegram className="w-8 h-8 text-cyan-400 mb-2" />
+                <span className="text-white font-semibold">Official Channel</span>
+                <span className="text-gray-400 text-sm">News & Updates</span>
+              </a>
+              <a 
+                href="https://twitter.com/memestake_official"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center p-6 bg-gray-500/20 border border-gray-400/30 rounded-xl hover:bg-gray-500/30 transition-all duration-300"
+              >
+                <SiX className="w-8 h-8 text-gray-400 mb-2" />
+                <span className="text-white font-semibold">Twitter/X</span>
+                <span className="text-gray-400 text-sm">Follow Updates</span>
+              </a>
+            </div>
           </div>
         </section>
 
