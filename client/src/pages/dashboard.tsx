@@ -517,13 +517,19 @@ export default function Dashboard() {
                 >
                   Join Our Community
                 </a>
-                <button 
-                  onClick={() => setShowShareModal(true)}
-                  className="px-8 py-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-400/30 text-purple-400 rounded-xl font-semibold hover:bg-purple-500/30 transition-all duration-300" 
-                  data-testid="button-share-earn"
-                >
-                  Share & Earn Rewards
-                </button>
+                <div className="text-center space-y-3">
+                  <p className="text-gray-300 text-sm leading-relaxed">
+                    💡 <span className="text-yellow-400 font-semibold">Want to share your referral link to friends and relatives on social media?</span><br/>
+                    Just click the button below - it's <span className="text-cyan-400 font-semibold">easy for sharing</span> and you earn rewards for every successful referral!
+                  </p>
+                  <button 
+                    onClick={() => setShowShareModal(true)}
+                    className="px-8 py-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-400/30 text-purple-400 rounded-xl font-semibold hover:bg-purple-500/30 transition-all duration-300" 
+                    data-testid="button-share-earn"
+                  >
+                    Share & Earn Rewards
+                  </button>
+                </div>
               </div>
             </div>
 
