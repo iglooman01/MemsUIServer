@@ -19,6 +19,7 @@ export default function Dashboard() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [airdropClaimed, setAirdropClaimed] = useState(false);
   const [holdersAnimating, setHoldersAnimating] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
   const [tasks, setTasks] = useState([
     { id: 1, name: "Join Telegram Group", icon: SiTelegram, completed: false, url: "https://t.me/memestake_group" },
     { id: 2, name: "Join Telegram Channel", icon: SiTelegram, completed: false, url: "https://t.me/memestake_official" },
@@ -516,7 +517,11 @@ export default function Dashboard() {
                 >
                   Join Our Community
                 </a>
-                <button className="px-8 py-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-400/30 text-purple-400 rounded-xl font-semibold hover:bg-purple-500/30 transition-all duration-300" data-testid="button-share-earn">
+                <button 
+                  onClick={() => setShowShareModal(true)}
+                  className="px-8 py-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-400/30 text-purple-400 rounded-xl font-semibold hover:bg-purple-500/30 transition-all duration-300" 
+                  data-testid="button-share-earn"
+                >
                   Share & Earn Rewards
                 </button>
               </div>
@@ -901,6 +906,111 @@ export default function Dashboard() {
             </div>
           </div>
         </footer>
+
+        {/* Share Modal */}
+        {showShareModal && (
+          <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+            <div className="bg-gradient-to-br from-[#0B1020] to-[#1B0F3F] border border-purple-400/20 rounded-2xl p-6 w-full max-w-lg">
+              <div className="flex justify-between items-center mb-6">
+                <h3 className="text-xl font-bold text-white">Share & Earn Rewards</h3>
+                <button 
+                  onClick={() => setShowShareModal(false)}
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  ✕
+                </button>
+              </div>
+              
+              <div className="space-y-4 mb-6">
+                <div className="p-4 bg-emerald-500/10 border border-emerald-400/30 rounded-xl">
+                  <p className="text-emerald-400 text-sm font-medium mb-2">Share this message:</p>
+                  <div className="text-gray-300 text-sm leading-relaxed">
+                    🚀 Join MemeStake - The ultimate meme coin staking platform!<br/>
+                    💰 Get 500 FREE MEMES tokens in our exclusive airdrop<br/>
+                    🎯 Complete simple social tasks to claim your rewards<br/>
+                    📈 Stake, earn, and grow with the future of DeFi<br/>
+                    👥 Join 47K+ community members worldwide<br/>
+                    <br/>
+                    Use my referral link: https://memestake.com?ref=ABC123
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <button 
+                  onClick={() => {
+                    const message = encodeURIComponent("🚀 Join MemeStake - The ultimate meme coin staking platform!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🎯 Complete simple social tasks to claim your rewards\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members worldwide\n\nUse my referral link: https://memestake.com?ref=ABC123");
+                    window.open(`https://wa.me/?text=${message}`, '_blank');
+                  }}
+                  className="p-3 bg-green-500/20 border border-green-400/30 rounded-xl hover:bg-green-500/30 transition-colors text-center"
+                >
+                  <div className="text-2xl mb-1">📱</div>
+                  <div className="text-green-400 text-xs font-medium">WhatsApp</div>
+                </button>
+
+                <button 
+                  onClick={() => {
+                    const message = encodeURIComponent("🚀 Join MemeStake - The ultimate meme coin staking platform!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🎯 Complete simple social tasks to claim your rewards\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members worldwide\n\nUse my referral link: https://memestake.com?ref=ABC123");
+                    window.open(`https://t.me/share/url?url=https://memestake.com?ref=ABC123&text=${message}`, '_blank');
+                  }}
+                  className="p-3 bg-blue-500/20 border border-blue-400/30 rounded-xl hover:bg-blue-500/30 transition-colors text-center"
+                >
+                  <div className="text-2xl mb-1">📨</div>
+                  <div className="text-blue-400 text-xs font-medium">Telegram</div>
+                </button>
+
+                <button 
+                  onClick={() => {
+                    const message = encodeURIComponent("🚀 Join MemeStake - The ultimate meme coin staking platform! 💰 Get 500 FREE MEMES tokens in our exclusive airdrop. Use my referral link: https://memestake.com?ref=ABC123");
+                    window.open(`https://twitter.com/intent/tweet?text=${message}`, '_blank');
+                  }}
+                  className="p-3 bg-gray-700/20 border border-gray-600/30 rounded-xl hover:bg-gray-700/30 transition-colors text-center"
+                >
+                  <div className="text-2xl mb-1">🐦</div>
+                  <div className="text-gray-400 text-xs font-medium">Twitter</div>
+                </button>
+
+                <button 
+                  onClick={() => {
+                    const message = encodeURIComponent("🚀 Join MemeStake - The ultimate meme coin staking platform! 💰 Get 500 FREE MEMES tokens in our exclusive airdrop. Use my referral link: https://memestake.com?ref=ABC123");
+                    window.open(`https://www.facebook.com/sharer/sharer.php?u=https://memestake.com?ref=ABC123&quote=${message}`, '_blank');
+                  }}
+                  className="p-3 bg-blue-600/20 border border-blue-500/30 rounded-xl hover:bg-blue-600/30 transition-colors text-center"
+                >
+                  <div className="text-2xl mb-1">📘</div>
+                  <div className="text-blue-500 text-xs font-medium">Facebook</div>
+                </button>
+
+                <button 
+                  onClick={() => {
+                    alert('Instagram sharing requires the mobile app. Copy the message above and share manually on Instagram!');
+                  }}
+                  className="p-3 bg-pink-500/20 border border-pink-400/30 rounded-xl hover:bg-pink-500/30 transition-colors text-center"
+                >
+                  <div className="text-2xl mb-1">📸</div>
+                  <div className="text-pink-400 text-xs font-medium">Instagram</div>
+                </button>
+
+                <button 
+                  onClick={() => {
+                    navigator.clipboard.writeText("🚀 Join MemeStake - The ultimate meme coin staking platform!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🎯 Complete simple social tasks to claim your rewards\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members worldwide\n\nUse my referral link: https://memestake.com?ref=ABC123");
+                    alert('Message copied to clipboard!');
+                  }}
+                  className="p-3 bg-purple-500/20 border border-purple-400/30 rounded-xl hover:bg-purple-500/30 transition-colors text-center"
+                >
+                  <div className="text-2xl mb-1">📋</div>
+                  <div className="text-purple-400 text-xs font-medium">Copy</div>
+                </button>
+              </div>
+
+              <div className="mt-6 p-3 bg-yellow-500/10 border border-yellow-400/30 rounded-xl">
+                <p className="text-yellow-400 text-xs text-center">
+                  💰 Earn bonus rewards for every friend who joins using your referral link!
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
