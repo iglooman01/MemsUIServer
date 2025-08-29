@@ -170,7 +170,7 @@ export default function Dashboard() {
         <section className="glass-effect rounded-2xl p-4 border border-orange-400/20 bg-gradient-to-r from-orange-400/5 to-red-400/5">
           <div className="overflow-hidden whitespace-nowrap">
             <div className="animate-marquee inline-block text-orange-300">
-              🚀 MemeStake airdrop is LIVE! Complete social tasks to claim exclusive MEMES tokens • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+              🚀 MemeStake <span class="text-yellow-400 font-bold">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span class="text-cyan-400 font-bold">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
             </div>
           </div>
         </section>
@@ -182,7 +182,7 @@ export default function Dashboard() {
               Claim Your MEMES Airdrop
             </h1>
             <p className="text-gray-400">
-              Complete the verification steps below to claim your exclusive MEMES tokens and join our growing community.
+              Complete the verification steps below to claim your exclusive MEMES tokens from our <span className="text-yellow-400 font-semibold">decentralized airdrop</span> <span className="text-cyan-400 font-semibold">direct in your wallet</span> and join our growing community.
             </p>
           </div>
 
@@ -935,7 +935,10 @@ export default function Dashboard() {
                       Join MemeStake - The ULTIMATE Opportunity!
                     </div>
                     <div className="text-emerald-300 text-base font-medium">
-                      💰 Get <span className="text-yellow-400 font-bold text-lg">500 FREE</span> MEMES tokens
+                      💰 Get <span className="text-yellow-400 font-bold text-lg">500 FREE</span> MEMES tokens from our <span className="text-cyan-400 font-bold">DECENTRALIZED AIRDROP</span>
+                    </div>
+                    <div className="text-purple-300 text-sm font-medium">
+                      🔒 Tokens sent <span className="text-yellow-400 font-bold">DIRECT IN YOUR WALLET</span>
                     </div>
                     <div className="text-orange-300 text-sm font-medium italic">
                       🚀 Have you missed meme opportunities before?
