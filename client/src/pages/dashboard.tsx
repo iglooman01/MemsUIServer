@@ -524,7 +524,7 @@ export default function Dashboard() {
                   href="https://t.me/memestake_group"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-xl font-semibold hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 shadow-lg hover:shadow-cyan-500/25"
+                  className="px-8 py-4 bg-gradient-to-r from-yellow-500 to-amber-500 text-black rounded-xl font-semibold hover:from-yellow-600 hover:to-amber-600 transition-all duration-300 shadow-lg hover:shadow-yellow-500/25"
                   data-testid="button-join-community"
                 >
                   Join Our Community
@@ -532,11 +532,11 @@ export default function Dashboard() {
                 <div className="text-center space-y-3">
                   <p className="text-gray-300 text-sm leading-relaxed">
                     💡 <span className="text-yellow-400 font-semibold">Want to share your referral link to friends and relatives on social media?</span><br/>
-                    Just click the button below - it's <span className="text-cyan-400 font-semibold">easy for sharing</span> and you earn rewards for every successful referral!
+                    Just click the button below - it's <span className="text-yellow-400 font-semibold">easy for sharing</span> and you earn rewards for every successful referral!
                   </p>
                   <button 
                     onClick={() => setShowShareModal(true)}
-                    className="px-8 py-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-400/30 text-purple-400 rounded-xl font-semibold hover:bg-purple-500/30 transition-all duration-300" 
+                    className="px-8 py-4 bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-400/30 text-yellow-400 rounded-xl font-semibold hover:bg-yellow-500/30 transition-all duration-300" 
                     data-testid="button-share-earn"
                   >
                     Share & Earn Rewards
