@@ -817,11 +817,13 @@ export default function Dashboard() {
             <h4 className="text-lg font-bold text-white mb-2">💬 Still need help?</h4>
             <p className="text-gray-400 mb-4">Our community team is here to help you get started with MemeStake</p>
             <a 
-              href="https://t.me/memestake_official"
+              href="https://t.me/memestake_group"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-xl font-semibold hover:from-cyan-600 hover:to-blue-600 transition-all duration-300"
               data-testid="button-contact-support"
             >
-              Contact Support
+              💬 Join Telegram Group
             </a>
           </div>
         </section>
