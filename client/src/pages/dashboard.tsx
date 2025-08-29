@@ -141,12 +141,12 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0B1020] to-[#1B0F3F] text-white font-sans">
-      <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <div className="min-h-screen bg-gradient-to-b from-[#0B1020] to-[#1B0F3F] text-white font-sans overflow-x-hidden">
+      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
         
         {/* Airdrop Countdown */}
-        <section className="glass-effect rounded-2xl p-6 text-center border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5">
-          <div className="grid grid-cols-4 gap-4 text-center">
+        <section className="glass-effect rounded-2xl p-4 sm:p-6 text-center border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 text-center">
             <div>
               <div className="text-4xl font-bold text-cyan-400">{countdown.days}</div>
               <div className="text-gray-300">Days</div>
@@ -167,10 +167,10 @@ export default function Dashboard() {
         </section>
 
         {/* News Bar */}
-        <section className="glass-effect rounded-2xl p-4 border border-orange-400/20 bg-gradient-to-r from-orange-400/5 to-red-400/5">
+        <section className="glass-effect rounded-2xl p-3 sm:p-4 border border-orange-400/20 bg-gradient-to-r from-orange-400/5 to-red-400/5">
           <div className="overflow-hidden whitespace-nowrap">
             <div className="animate-marquee inline-block text-orange-300">
-              🚀 MemeStake <span class="text-yellow-400 font-bold">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span class="text-cyan-400 font-bold">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+              🚀 MemeStake <span className="text-yellow-400 font-bold">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-cyan-400 font-bold">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
             </div>
           </div>
         </section>
@@ -186,7 +186,7 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8">
+          <div className="grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
             
             {/* LEFT COLUMN */}
             <div className="space-y-8">
@@ -388,7 +388,7 @@ export default function Dashboard() {
                 <h3 className="text-xl font-semibold mb-4 text-emerald-400">4. Referral</h3>
                 <div className="space-y-4">
                   {/* Referral Stats */}
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div className="text-center">
                       <div className="text-white text-sm mb-1">Your Referrals:</div>
                       <div className="text-2xl font-bold text-emerald-400">23</div>
