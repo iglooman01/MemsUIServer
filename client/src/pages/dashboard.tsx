@@ -96,34 +96,29 @@ export default function Dashboard() {
     }
   };
 
-  const handleTaskComplete = async (taskId: number) => {
-    if (!emailVerified) return;
-    
-    // Update task status immediately
-    setTasks(prev => prev.map(task => 
-      task.id === taskId ? { ...task, completed: true } : task
-    ));
-    
-    // Try to sync with backend if userId exists
-    if (userId) {
-      try {
-        await apiRequest(`/api/users/${userId}/tasks/${taskId}/complete`, "POST");
-        alert("Task completed successfully!");
-      } catch (error) {
-        // Keep task marked as completed even if backend fails
-        console.log("Backend sync failed, but task marked as completed locally");
-        alert("Task completed successfully!");
-      }
-    } else {
-      alert("Task completed successfully!");
-    }
-  };
-
   const handleTaskClick = (task: any) => {
     if (!emailVerified || task.completed) return;
     
     // Open the social media link
     window.open(task.url, '_blank');
+    
+    // Update task status to completed immediately after clicking link
+    setTasks(prev => prev.map(t => 
+      t.id === task.id ? { ...t, completed: true } : t
+    ));
+    
+    // Try to sync with backend if userId exists
+    if (userId) {
+      try {
+        apiRequest(`/api/users/${userId}/tasks/${task.id}/complete`, "POST");
+      } catch (error) {
+        console.log("Backend sync failed, but task marked as completed locally");
+      }
+    }
+  };
+
+  const handleTaskComplete = async (taskId: number) => {
+    // This function is no longer needed since tasks complete automatically on click
   };
 
   const handleCopyContract = () => {
@@ -309,15 +304,6 @@ export default function Dashboard() {
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          {!isLocked && !task.completed && (
-                            <button
-                              onClick={() => handleTaskComplete(task.id)}
-                              className="px-4 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm font-medium hover:bg-purple-500/30 transition-all"
-                              data-testid={`button-complete-${task.id}`}
-                            >
-                              Complete
-                            </button>
-                          )}
                           <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                             isLocked ? 'bg-gray-500/20 text-gray-500' : 
                             task.completed ? 'bg-emerald-400/20 text-emerald-400' : 'bg-orange-400/20 text-orange-400'
