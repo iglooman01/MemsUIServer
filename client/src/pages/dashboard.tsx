@@ -1,21 +1,28 @@
 import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 import { SiTelegram, SiX, SiYoutube, SiDiscord } from "react-icons/si";
+import { apiRequest } from "@/lib/queryClient";
 import communityBg from '@/assets/community-bg.png';
 
 export default function Dashboard() {
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [emailVerified, setEmailVerified] = useState(false);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [otpSent, setOtpSent] = useState(false);
+  const [isLoadingOtp, setIsLoadingOtp] = useState(false);
+  const [isLoadingVerification, setIsLoadingVerification] = useState(false);
+  const [otpError, setOtpError] = useState("");
+  const [verificationError, setVerificationError] = useState("");
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
   const [airdropTotal, setAirdropTotal] = useState(47832);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [airdropClaimed, setAirdropClaimed] = useState(false);
   const [tasks, setTasks] = useState([
-    { id: 1, name: "Join Telegram Group", icon: SiTelegram, completed: false, url: "#" },
-    { id: 2, name: "Join Telegram Channel", icon: SiTelegram, completed: false, url: "#" },
-    { id: 3, name: "Follow on Twitter/X", icon: SiX, completed: false, url: "#" },
-    { id: 4, name: "Subscribe YouTube", icon: SiYoutube, completed: false, url: "#" }
+    { id: 1, name: "Join Telegram Group", icon: SiTelegram, completed: false, url: "https://t.me/memestake_group" },
+    { id: 2, name: "Join Telegram Channel", icon: SiTelegram, completed: false, url: "https://t.me/memestake_official" },
+    { id: 3, name: "Follow on Twitter/X", icon: SiX, completed: false, url: "https://twitter.com/memestake_official" },
+    { id: 4, name: "Subscribe YouTube", icon: SiYoutube, completed: false, url: "https://youtube.com/@memestake_official" }
   ]);
 
   // Check eligibility for airdrop claim
@@ -47,18 +54,70 @@ export default function Dashboard() {
     return () => clearInterval(counter);
   }, []);
 
-  const handleGetOtp = () => {
-    alert("OTP sent to your email!");
+  const handleGetOtp = async () => {
+    if (!email || !/\S+@\S+\.\S+/.test(email)) {
+      setOtpError("Please enter a valid email address");
+      return;
+    }
+
+    setIsLoadingOtp(true);
+    setOtpError("");
+    
+    try {
+      const response = await apiRequest("/api/auth/send-otp", "POST", { email }) as any;
+      setOtpSent(true);
+      setUserId(response.userId);
+      alert("OTP sent to your email! Check your inbox.");
+    } catch (error) {
+      setOtpError("Failed to send OTP. Please try again.");
+    } finally {
+      setIsLoadingOtp(false);
+    }
   };
 
-  const handleSubmitOtp = () => {
-    setEmailVerified(true);
+  const handleVerifyOtp = async () => {
+    if (!otp || otp.length !== 6) {
+      setVerificationError("Please enter a valid 6-digit OTP");
+      return;
+    }
+
+    setIsLoadingVerification(true);
+    setVerificationError("");
+    
+    try {
+      await apiRequest("/api/auth/verify-otp", "POST", { email, otp });
+      setEmailVerified(true);
+      setOtpSent(false);
+      alert("Email verified successfully!");
+    } catch (error) {
+      setVerificationError("Invalid OTP. Please try again.");
+    } finally {
+      setIsLoadingVerification(false);
+    }
   };
 
-  const handleTaskComplete = (taskId: number) => {
-    setTasks(prev => prev.map(task => 
-      task.id === taskId ? { ...task, completed: true } : task
-    ));
+  const handleTaskComplete = async (taskId: number) => {
+    if (!userId || !emailVerified) return;
+    
+    try {
+      await apiRequest(`/api/users/${userId}/tasks/${taskId}/complete`, "POST");
+      setTasks(prev => prev.map(task => 
+        task.id === taskId ? { ...task, completed: true } : task
+      ));
+      alert("Task completed successfully!");
+    } catch (error) {
+      alert("Failed to complete task. Please try again.");
+    }
+  };
+
+  const handleTaskClick = (task: any) => {
+    if (!emailVerified) return;
+    
+    if (task.completed) {
+      window.open(task.url, '_blank');
+    } else {
+      handleTaskComplete(task.id);
+    }
   };
 
   const handleCopyContract = () => {
@@ -66,9 +125,15 @@ export default function Dashboard() {
     alert("Contract address copied!");
   };
 
-  const handleClaimAirdrop = () => {
-    if (isEligible) {
+  const handleClaimAirdrop = async () => {
+    if (!isEligible || !userId) return;
+    
+    try {
+      await apiRequest(`/api/users/${userId}/airdrop/claim`, "POST");
       setAirdropClaimed(true);
+      alert("🎉 Congratulations! Your MEMES tokens have been claimed!");
+    } catch (error) {
+      alert("Failed to claim airdrop. Please ensure all tasks are completed.");
     }
   };
 
@@ -127,30 +192,65 @@ export default function Dashboard() {
               <div>
                 <h3 className="text-xl font-semibold mb-4 text-cyan-400">Email Verification</h3>
                 <div className="space-y-3">
-                  <div className="flex gap-3">
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
-                      placeholder="Enter your email"
-                      data-testid="input-email"
-                    />
-                    <button 
-                      onClick={handleGetOtp}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-center hover:bg-cyan-400/30 transition-all duration-300"
-                      data-testid="button-send-otp"
-                    >
-                      <div className="text-cyan-400 font-semibold">📧 Send OTP</div>
-                    </button>
-                    <button 
-                      onClick={() => setEmailVerified(true)}
-                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-center hover:bg-emerald-400/30 transition-all duration-300"
-                      data-testid="button-skip-testing"
-                    >
-                      <div className="text-emerald-400 font-semibold">🚀 Skip for Testing</div>
-                    </button>
-                  </div>
+                  {!emailVerified ? (
+                    <>
+                      <div className="flex gap-3">
+                        <input
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
+                          placeholder="Enter your email"
+                          data-testid="input-email"
+                        />
+                        <button 
+                          onClick={handleGetOtp}
+                          disabled={isLoadingOtp || !email}
+                          className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 border border-cyan-400/30 text-center hover:bg-cyan-400/30 transition-all duration-300 disabled:opacity-50"
+                          data-testid="button-send-otp"
+                        >
+                          <div className="text-cyan-400 font-semibold">{isLoadingOtp ? "Sending..." : "📧 Send OTP"}</div>
+                        </button>
+                        <button 
+                          onClick={() => { setEmailVerified(true); setUserId('test-user-123'); }}
+                          className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-center hover:bg-emerald-400/30 transition-all duration-300"
+                          data-testid="button-skip-testing"
+                        >
+                          <div className="text-emerald-400 font-semibold">🚀 Skip for Testing</div>
+                        </button>
+                      </div>
+                      
+                      {otpSent && (
+                        <div className="flex gap-3">
+                          <input
+                            type="text"
+                            value={otp}
+                            onChange={(e) => setOtp(e.target.value)}
+                            className="flex-1 rounded-xl border border-cyan-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-cyan-400"
+                            placeholder="Enter 6-digit OTP"
+                            data-testid="input-otp"
+                          />
+                          <button 
+                            onClick={handleVerifyOtp}
+                            disabled={isLoadingVerification || !otp}
+                            className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 text-center hover:bg-emerald-400/30 transition-all duration-300 disabled:opacity-50"
+                            data-testid="button-verify-otp"
+                          >
+                            <div className="text-emerald-400 font-semibold">{isLoadingVerification ? "Verifying..." : "✅ Verify"}</div>
+                          </button>
+                        </div>
+                      )}
+                      
+                      {otpError && <p className="text-red-400 text-sm">{otpError}</p>}
+                      {verificationError && <p className="text-red-400 text-sm">{verificationError}</p>}
+                    </>
+                  ) : (
+                    <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-400/10 to-green-400/10 border border-emerald-400/30 text-center">
+                      <p className="text-emerald-400 flex items-center justify-center gap-2">
+                        ✅ Your email is verified successfully.
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -164,7 +264,13 @@ export default function Dashboard() {
                       🔒 Verify your email first to unlock tasks
                     </p>
                   </div>
-                ) : null}
+                ) : (
+                  <div className="mb-4 p-6 rounded-xl bg-gradient-to-r from-emerald-400/10 to-green-400/10 border border-emerald-400/30 text-center">
+                    <p className="text-emerald-400 text-lg font-medium flex items-center justify-center gap-2">
+                      ✅ Email verified! Complete tasks below to claim your airdrop
+                    </p>
+                  </div>
+                )}
                 
                 {/* Tasks */}
                 <div className="space-y-3">
@@ -172,7 +278,13 @@ export default function Dashboard() {
                     const IconComponent = task.icon;
                     const isLocked = !emailVerified;
                     return (
-                      <div key={task.id} className="flex items-center justify-between p-3 rounded-xl border border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5" data-testid={`task-${task.id}`}>
+                      <button 
+                        key={task.id} 
+                        onClick={() => handleTaskClick(task)}
+                        disabled={isLocked}
+                        className="w-full flex items-center justify-between p-3 rounded-xl border border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5 hover:bg-gray-400/10 transition-all duration-300 disabled:cursor-not-allowed" 
+                        data-testid={`task-${task.id}`}
+                      >
                         <div className="flex items-center gap-3">
                           <IconComponent className={`w-5 h-5 ${isLocked ? 'text-gray-500' : 'text-purple-400'}`} />
                           <span className={`font-medium ${isLocked ? 'text-gray-500' : 'text-white'}`}>{task.name}</span>
@@ -191,7 +303,7 @@ export default function Dashboard() {
                             {isLocked ? '🔒' : task.completed ? '✓' : '○'}
                           </div>
                         </div>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
