@@ -20,6 +20,7 @@ export default function Dashboard() {
   const [airdropClaimed, setAirdropClaimed] = useState(false);
   const [holdersAnimating, setHoldersAnimating] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
+  const [referralCopied, setReferralCopied] = useState(false);
 
   const downloadPrivacyPolicy = () => {
     const content = `MEMESTAKE PRIVACY POLICY
@@ -490,11 +491,24 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       <button 
                         onClick={() => {
                           navigator.clipboard.writeText('https://memestake.com?ref=ABC123');
+                          setReferralCopied(true);
+                          setTimeout(() => setReferralCopied(false), 2000);
                         }}
-                        className="px-6 py-3 rounded-xl bg-gradient-to-r from-yellow-400/20 to-amber-400/20 border border-yellow-400/30 hover:bg-yellow-400/30 transition-all duration-300"
+                        className={`px-6 py-3 rounded-xl ${referralCopied ? 'bg-gradient-to-r from-green-400/20 to-emerald-400/20 border border-green-400/30' : 'bg-gradient-to-r from-yellow-400/20 to-amber-400/20 border border-yellow-400/30 hover:bg-yellow-400/30'} transition-all duration-300`}
                         data-testid="button-copy-referral"
                       >
-                        <div className="text-yellow-400 font-semibold">Copy</div>
+                        <div className={`font-semibold flex items-center gap-2 ${referralCopied ? 'text-green-400' : 'text-yellow-400'}`}>
+                          {referralCopied ? (
+                            <>
+                              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                              Copied
+                            </>
+                          ) : (
+                            'Copy'
+                          )}
+                        </div>
                       </button>
                     </div>
                   </div>
