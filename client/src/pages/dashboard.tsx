@@ -925,13 +925,15 @@ export default function Dashboard() {
                 <div className="p-4 bg-emerald-500/10 border border-emerald-400/30 rounded-xl">
                   <p className="text-emerald-400 text-sm font-medium mb-2">Share this message:</p>
                   <div className="text-gray-300 text-sm leading-relaxed">
-                    🚀 Join MemeStake - The ultimate meme coin staking platform!<br/>
+                    👋 Hello! You are invited to join MemeStake - The ultimate opportunity!<br/>
                     💰 Get 500 FREE MEMES tokens in our exclusive airdrop<br/>
-                    🎯 Complete simple social tasks to claim your rewards<br/>
+                    🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!<br/>
+                    🎯 Complete simple social tasks to claim your referral tokens<br/>
                     📈 Stake, earn, and grow with the future of DeFi<br/>
-                    👥 Join 47K+ community members worldwide<br/>
+                    👥 Join 47K+ community members in our Telegram group<br/>
                     <br/>
-                    Use my referral link: https://memestake.com?ref=ABC123
+                    Don't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123<br/>
+                    Join our Telegram group: https://t.me/memestake_group
                   </div>
                 </div>
               </div>
@@ -939,7 +941,7 @@ export default function Dashboard() {
               <div className="grid grid-cols-3 gap-3">
                 <button 
                   onClick={() => {
-                    const message = encodeURIComponent("🚀 Join MemeStake - The ultimate meme coin staking platform!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🎯 Complete simple social tasks to claim your rewards\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members worldwide\n\nUse my referral link: https://memestake.com?ref=ABC123");
+                    const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
                     window.open(`https://wa.me/?text=${message}`, '_blank');
                   }}
                   className="p-3 bg-green-500/20 border border-green-400/30 rounded-xl hover:bg-green-500/30 transition-colors text-center"
@@ -950,7 +952,7 @@ export default function Dashboard() {
 
                 <button 
                   onClick={() => {
-                    const message = encodeURIComponent("🚀 Join MemeStake - The ultimate meme coin staking platform!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🎯 Complete simple social tasks to claim your rewards\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members worldwide\n\nUse my referral link: https://memestake.com?ref=ABC123");
+                    const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
                     window.open(`https://t.me/share/url?url=https://memestake.com?ref=ABC123&text=${message}`, '_blank');
                   }}
                   className="p-3 bg-blue-500/20 border border-blue-400/30 rounded-xl hover:bg-blue-500/30 transition-colors text-center"
@@ -961,7 +963,7 @@ export default function Dashboard() {
 
                 <button 
                   onClick={() => {
-                    const message = encodeURIComponent("🚀 Join MemeStake - The ultimate meme coin staking platform! 💰 Get 500 FREE MEMES tokens in our exclusive airdrop. Use my referral link: https://memestake.com?ref=ABC123");
+                    const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: https://memestake.com?ref=ABC123 Join: https://t.me/memestake_group");
                     window.open(`https://twitter.com/intent/tweet?text=${message}`, '_blank');
                   }}
                   className="p-3 bg-gray-700/20 border border-gray-600/30 rounded-xl hover:bg-gray-700/30 transition-colors text-center"
@@ -972,7 +974,7 @@ export default function Dashboard() {
 
                 <button 
                   onClick={() => {
-                    const message = encodeURIComponent("🚀 Join MemeStake - The ultimate meme coin staking platform! 💰 Get 500 FREE MEMES tokens in our exclusive airdrop. Use my referral link: https://memestake.com?ref=ABC123");
+                    const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: https://memestake.com?ref=ABC123 Join: https://t.me/memestake_group");
                     window.open(`https://www.facebook.com/sharer/sharer.php?u=https://memestake.com?ref=ABC123&quote=${message}`, '_blank');
                   }}
                   className="p-3 bg-blue-600/20 border border-blue-500/30 rounded-xl hover:bg-blue-600/30 transition-colors text-center"
@@ -993,7 +995,7 @@ export default function Dashboard() {
 
                 <button 
                   onClick={() => {
-                    navigator.clipboard.writeText("🚀 Join MemeStake - The ultimate meme coin staking platform!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🎯 Complete simple social tasks to claim your rewards\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members worldwide\n\nUse my referral link: https://memestake.com?ref=ABC123");
+                    navigator.clipboard.writeText("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
                     alert('Message copied to clipboard!');
                   }}
                   className="p-3 bg-purple-500/20 border border-purple-400/30 rounded-xl hover:bg-purple-500/30 transition-colors text-center"
