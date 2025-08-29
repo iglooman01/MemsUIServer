@@ -106,15 +106,6 @@ export default function Dashboard() {
     setTasks(prev => prev.map(t => 
       t.id === task.id ? { ...t, completed: true } : t
     ));
-    
-    // Try to sync with backend if userId exists
-    if (userId) {
-      try {
-        apiRequest("POST", `/api/users/${userId}/tasks/${task.id}/complete`);
-      } catch (error) {
-        console.log("Backend sync failed, but task marked as completed locally");
-      }
-    }
   };
 
   const handleTaskComplete = async (taskId: number) => {
