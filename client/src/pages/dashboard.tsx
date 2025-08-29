@@ -20,6 +20,67 @@ export default function Dashboard() {
   const [airdropClaimed, setAirdropClaimed] = useState(false);
   const [holdersAnimating, setHoldersAnimating] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
+
+  const downloadPrivacyPolicy = () => {
+    const content = `MEMESTAKE PRIVACY POLICY
+
+Information We Collect:
+We collect email addresses for account creation, wallet addresses for token distribution, and social media activity for task verification. All data is encrypted and securely stored.
+
+How We Use Your Data:
+Your information is used to manage your MemeStake account, distribute MEMES tokens, track referral rewards, and verify completion of social media tasks. We never sell your personal data.
+
+Token & Wallet Security:
+We only require your wallet address to send tokens directly to your wallet. We never request private keys or seed phrases. All MEMES token distributions are processed on BNB Chain.
+
+Data Protection:
+We implement industry-standard security measures to protect your data. You can request data deletion by contacting our support team via Telegram.
+
+Contact: https://t.me/memestake_official
+Last Updated: ${new Date().toLocaleDateString()}`;
+
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'MemeStake-Privacy-Policy.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+  };
+
+  const downloadTermsOfService = () => {
+    const content = `MEMESTAKE TERMS OF SERVICE
+
+Platform Usage:
+MemeStake is a decentralized meme coin staking platform. By using our services, you agree to complete social media tasks honestly and maintain only one account per person.
+
+Token Distribution:
+MEMES tokens are distributed through our decentralized airdrop system directly to your wallet. Token amounts and distribution schedules may vary based on platform participation and referral activity.
+
+Staking & Rewards:
+Staking rewards are calculated based on pool participation and are subject to market conditions. All staking activities occur on BNB Chain with BEP-20 compatible tokens.
+
+Community Guidelines:
+Users must follow community guidelines in our Telegram groups and social platforms. Spam, fake task completion, or multiple accounts will result in account suspension.
+
+Risk Disclaimer:
+Cryptocurrency investments carry risk. MEMES tokens are experimental digital assets. Only participate with funds you can afford to lose. We are not responsible for market volatility or token value changes.
+
+Contact: https://t.me/memestake_official
+Last Updated: ${new Date().toLocaleDateString()}`;
+
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'MemeStake-Terms-of-Service.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+  };
   const [showInvitationBar, setShowInvitationBar] = useState(true);
   const [tasks, setTasks] = useState([
     { id: 1, name: "Join Telegram Group", icon: SiTelegram, completed: false, url: "https://t.me/memestake_group" },
@@ -928,63 +989,6 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* Privacy Policy */}
-        <section id="privacy" className="mt-12">
-          <div className="glass-effect rounded-2xl p-8 border border-yellow-400/20 bg-gradient-to-br from-yellow-400/5 to-amber-400/5">
-            <h2 className="text-3xl font-bold text-white mb-6 text-center">
-              <span className="bg-gradient-to-r from-yellow-400 to-amber-400 bg-clip-text text-transparent">Privacy Policy</span>
-            </h2>
-            <div className="max-w-4xl mx-auto space-y-4 text-gray-300">
-              <div>
-                <h3 className="text-yellow-400 font-semibold mb-2">Information We Collect</h3>
-                <p className="text-sm">We collect email addresses for account creation, wallet addresses for token distribution, and social media activity for task verification. All data is encrypted and securely stored.</p>
-              </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold mb-2">How We Use Your Data</h3>
-                <p className="text-sm">Your information is used to manage your MemeStake account, distribute MEMES tokens, track referral rewards, and verify completion of social media tasks. We never sell your personal data.</p>
-              </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold mb-2">Token & Wallet Security</h3>
-                <p className="text-sm">We only require your wallet address to send tokens directly to your wallet. We never request private keys or seed phrases. All MEMES token distributions are processed on BNB Chain.</p>
-              </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold mb-2">Data Protection</h3>
-                <p className="text-sm">We implement industry-standard security measures to protect your data. You can request data deletion by contacting our support team via Telegram.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Terms of Service */}
-        <section id="terms" className="mt-8">
-          <div className="glass-effect rounded-2xl p-8 border border-yellow-400/20 bg-gradient-to-br from-yellow-400/5 to-amber-400/5">
-            <h2 className="text-3xl font-bold text-white mb-6 text-center">
-              <span className="bg-gradient-to-r from-yellow-400 to-amber-400 bg-clip-text text-transparent">Terms of Service</span>
-            </h2>
-            <div className="max-w-4xl mx-auto space-y-4 text-gray-300">
-              <div>
-                <h3 className="text-yellow-400 font-semibold mb-2">Platform Usage</h3>
-                <p className="text-sm">MemeStake is a decentralized meme coin staking platform. By using our services, you agree to complete social media tasks honestly and maintain only one account per person.</p>
-              </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold mb-2">Token Distribution</h3>
-                <p className="text-sm">MEMES tokens are distributed through our decentralized airdrop system directly to your wallet. Token amounts and distribution schedules may vary based on platform participation and referral activity.</p>
-              </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold mb-2">Staking & Rewards</h3>
-                <p className="text-sm">Staking rewards are calculated based on pool participation and are subject to market conditions. All staking activities occur on BNB Chain with BEP-20 compatible tokens.</p>
-              </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold mb-2">Community Guidelines</h3>
-                <p className="text-sm">Users must follow community guidelines in our Telegram groups and social platforms. Spam, fake task completion, or multiple accounts will result in account suspension.</p>
-              </div>
-              <div>
-                <h3 className="text-yellow-400 font-semibold mb-2">Risk Disclaimer</h3>
-                <p className="text-sm">Cryptocurrency investments carry risk. MEMES tokens are experimental digital assets. Only participate with funds you can afford to lose. We are not responsible for market volatility or token value changes.</p>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* Footer */}
         <footer className="glass-effect rounded-2xl p-8 border border-yellow-400/20 bg-gradient-to-br from-yellow-400/5 to-amber-400/5 mt-12">
@@ -1078,8 +1082,8 @@ export default function Dashboard() {
             <div className="border-t border-gray-700/30 pt-6 flex flex-col md:flex-row justify-between items-center">
               <p className="text-gray-400 text-sm">© 2025 MemeStake. All rights reserved.</p>
               <div className="flex items-center gap-6 mt-4 md:mt-0">
-                <a href="#privacy" className="text-gray-400 hover:text-yellow-400 transition-colors text-sm">Privacy Policy</a>
-                <a href="#terms" className="text-gray-400 hover:text-yellow-400 transition-colors text-sm">Terms of Service</a>
+                <button onClick={downloadPrivacyPolicy} className="text-gray-400 hover:text-yellow-400 transition-colors text-sm text-left">Privacy Policy</button>
+                <button onClick={downloadTermsOfService} className="text-gray-400 hover:text-yellow-400 transition-colors text-sm text-left">Terms of Service</button>
               </div>
             </div>
           </div>
