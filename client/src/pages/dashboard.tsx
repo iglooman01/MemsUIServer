@@ -747,6 +747,105 @@ export default function Dashboard() {
             </a>
           </div>
         </section>
+
+        {/* Footer */}
+        <footer className="glass-effect rounded-2xl p-8 border border-gray-400/20 bg-gradient-to-br from-gray-400/5 to-slate-400/5 mt-12">
+          <div className="max-w-6xl mx-auto">
+            {/* Main Footer Content */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+              
+              {/* MemeStake Info */}
+              <div className="col-span-1 md:col-span-2">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-8 h-8 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold text-sm">M</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">MemeStake</h3>
+                </div>
+                <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                  The ultimate meme coin staking platform combining DeFi innovation with community-driven rewards. 
+                  Stake, earn, and grow with the future of decentralized meme culture.
+                </p>
+                
+                {/* Social Media Icons */}
+                <div className="flex items-center gap-4">
+                  <a 
+                    href="https://t.me/memestake_official" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300"
+                    data-testid="footer-telegram"
+                  >
+                    <SiTelegram className="w-5 h-5 text-white" />
+                  </a>
+                  <a 
+                    href="https://twitter.com/memestake_official" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 bg-gradient-to-r from-gray-700 to-black rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300"
+                    data-testid="footer-twitter"
+                  >
+                    <SiX className="w-5 h-5 text-white" />
+                  </a>
+                  <a 
+                    href="https://youtube.com/@memestake_official" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300"
+                    data-testid="footer-youtube"
+                  >
+                    <SiYoutube className="w-5 h-5 text-white" />
+                  </a>
+                  <a 
+                    href="https://medium.com/@memestake" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 bg-gradient-to-r from-gray-600 to-gray-800 rounded-full flex items-center justify-center hover:scale-110 transition-all duration-300"
+                    data-testid="footer-medium"
+                  >
+                    <span className="text-white font-bold text-sm">M</span>
+                  </a>
+                </div>
+              </div>
+              
+              {/* Quick Links */}
+              <div>
+                <h4 className="text-white font-semibold mb-4">Platform</h4>
+                <div className="space-y-2">
+                  <a href="#about" className="block text-gray-400 hover:text-cyan-400 transition-colors text-sm">About</a>
+                  <a href="#staking" className="block text-gray-400 hover:text-cyan-400 transition-colors text-sm">Staking</a>
+                  <a href="#roadmap" className="block text-gray-400 hover:text-cyan-400 transition-colors text-sm">Roadmap</a>
+                  <button 
+                    onClick={() => alert('Whitepaper download will be available soon!')}
+                    className="block text-gray-400 hover:text-cyan-400 transition-colors text-sm text-left"
+                  >
+                    Whitepaper
+                  </button>
+                </div>
+              </div>
+              
+              {/* Resources */}
+              <div>
+                <h4 className="text-white font-semibold mb-4">Resources</h4>
+                <div className="space-y-2">
+                  <a href="#faq" className="block text-gray-400 hover:text-cyan-400 transition-colors text-sm">FAQ</a>
+                  <a href="https://t.me/memestake_official" className="block text-gray-400 hover:text-cyan-400 transition-colors text-sm">Support</a>
+                  <a href="#tokenomics" className="block text-gray-400 hover:text-cyan-400 transition-colors text-sm">Tokenomics</a>
+                  <a href="#community" className="block text-gray-400 hover:text-cyan-400 transition-colors text-sm">Community</a>
+                </div>
+              </div>
+            </div>
+            
+            {/* Bottom Bar */}
+            <div className="border-t border-gray-700/30 pt-6 flex flex-col md:flex-row justify-between items-center">
+              <p className="text-gray-400 text-sm">© 2025 MemeStake. All rights reserved.</p>
+              <div className="flex items-center gap-6 mt-4 md:mt-0">
+                <a href="#privacy" className="text-gray-400 hover:text-cyan-400 transition-colors text-sm">Privacy Policy</a>
+                <a href="#terms" className="text-gray-400 hover:text-cyan-400 transition-colors text-sm">Terms of Service</a>
+              </div>
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   );
