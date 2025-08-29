@@ -1105,8 +1105,15 @@ Last Updated: ${new Date().toLocaleDateString()}`;
 
         {/* Share Modal */}
         {showShareModal && (
-          <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-gradient-to-br from-black to-gray-900 border border-yellow-400/20 rounded-2xl p-6 w-full max-w-lg">
+          <div 
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 overflow-y-auto"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) {
+                setShowShareModal(false);
+              }
+            }}
+          >
+            <div className="bg-gradient-to-br from-black to-gray-900 border border-yellow-400/20 rounded-2xl p-4 sm:p-6 w-full max-w-md sm:max-w-lg max-h-[90vh] overflow-y-auto my-4">
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-xl font-bold text-white">Share & Earn Rewards</h3>
                 <button 
@@ -1179,15 +1186,15 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
                 <button 
                   onClick={() => {
                     const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
                     window.open(`https://wa.me/?text=${message}`, '_blank');
                   }}
-                  className="flex flex-col items-center p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300 hover:scale-105"
+                  className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
                 >
-                  <SiWhatsapp className="text-3xl mb-2 text-yellow-400" />
+                  <SiWhatsapp className="text-2xl sm:text-3xl mb-1 sm:mb-2 text-yellow-400" />
                   <div className="text-yellow-400 text-xs font-medium">WhatsApp</div>
                 </button>
 
@@ -1196,9 +1203,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
                     window.open(`https://t.me/share/url?url=https://memestake.com?ref=ABC123&text=${message}`, '_blank');
                   }}
-                  className="flex flex-col items-center p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300 hover:scale-105"
+                  className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
                 >
-                  <SiTelegram className="text-3xl mb-2 text-yellow-400" />
+                  <SiTelegram className="text-2xl sm:text-3xl mb-1 sm:mb-2 text-yellow-400" />
                   <div className="text-yellow-400 text-xs font-medium">Telegram</div>
                 </button>
 
@@ -1207,9 +1214,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: https://memestake.com?ref=ABC123 Join: https://t.me/memestake_group");
                     window.open(`https://twitter.com/intent/tweet?text=${message}`, '_blank');
                   }}
-                  className="flex flex-col items-center p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300 hover:scale-105"
+                  className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
                 >
-                  <SiX className="text-3xl mb-2 text-yellow-400" />
+                  <SiX className="text-2xl sm:text-3xl mb-1 sm:mb-2 text-yellow-400" />
                   <div className="text-yellow-400 text-xs font-medium">Twitter</div>
                 </button>
 
@@ -1218,20 +1225,10 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: https://memestake.com?ref=ABC123 Join: https://t.me/memestake_group");
                     window.open(`https://www.facebook.com/sharer/sharer.php?u=https://memestake.com?ref=ABC123&quote=${message}`, '_blank');
                   }}
-                  className="flex flex-col items-center p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300 hover:scale-105"
+                  className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
                 >
-                  <SiFacebook className="text-3xl mb-2 text-yellow-400" />
+                  <SiFacebook className="text-2xl sm:text-3xl mb-1 sm:mb-2 text-yellow-400" />
                   <div className="text-yellow-400 text-xs font-medium">Facebook</div>
-                </button>
-
-                <button 
-                  onClick={() => {
-                    alert('Instagram sharing requires the mobile app. Copy the message above and share manually on Instagram!');
-                  }}
-                  className="flex flex-col items-center p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300 hover:scale-105"
-                >
-                  <SiInstagram className="text-3xl mb-2 text-yellow-400" />
-                  <div className="text-yellow-400 text-xs font-medium">Instagram</div>
                 </button>
 
                 <button 
@@ -1239,10 +1236,20 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     navigator.clipboard.writeText("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
                     alert('Message copied to clipboard!');
                   }}
-                  className="flex flex-col items-center p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300 hover:scale-105"
+                  className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
                 >
-                  <div className="text-3xl mb-2">📋</div>
+                  <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">📋</div>
                   <div className="text-yellow-400 text-xs font-medium">Copy</div>
+                </button>
+
+                <button 
+                  onClick={() => {
+                    alert('Instagram sharing requires the mobile app. Copy the message above and share manually on Instagram!');
+                  }}
+                  className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
+                >
+                  <SiInstagram className="text-2xl sm:text-3xl mb-1 sm:mb-2 text-yellow-400" />
+                  <div className="text-yellow-400 text-xs font-medium">Instagram</div>
                 </button>
               </div>
 
