@@ -139,6 +139,50 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0B1020] to-[#1B0F3F] text-white font-sans">
+      {/* Top Navigation Bar */}
+      <nav className="sticky top-0 z-50 backdrop-blur-sm bg-[#0B1020]/90 border-b border-gray-700/30">
+        <div className="max-w-7xl mx-auto px-4 py-3">
+          <div className="flex items-center justify-between">
+            {/* Left - Logo */}
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-sm">M</span>
+              </div>
+              <span className="text-xl font-bold text-white">MemeStake</span>
+            </div>
+            
+            {/* Center - Navigation Tabs */}
+            <div className="flex items-center gap-1">
+              <button className="px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full text-white font-semibold">
+                Dashboard
+              </button>
+              <button className="px-6 py-2 text-gray-400 hover:text-white transition-colors">
+                About
+              </button>
+            </div>
+            
+            {/* Right - Actions */}
+            <div className="flex items-center gap-3">
+              <button 
+                onClick={() => window.open('https://t.me/memestake_official', '_blank')}
+                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full text-white font-semibold hover:from-cyan-600 hover:to-blue-600 transition-all"
+                data-testid="nav-join-telegram"
+              >
+                <span>📞</span>
+                Join Telegram
+              </button>
+              <div className="flex items-center gap-2 text-gray-400">
+                <div className="w-2 h-2 bg-green-400 rounded-full"></div>
+                <span className="font-mono text-sm">0x1234...abcd</span>
+              </div>
+              <button className="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-full text-white font-semibold transition-colors">
+                Disconnect
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+      
       <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
         
         {/* Airdrop Countdown */}
@@ -494,55 +538,91 @@ export default function Dashboard() {
             <h3 className="text-xl font-bold text-cyan-400 mb-6">Tokenomics</h3>
             
             {/* MEMES Token Overview */}
-            <div className="glass-effect rounded-xl p-6 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5 mb-6">
-              <h4 className="text-lg font-bold text-white mb-2">MEMES Token</h4>
-              <p className="text-gray-400 mb-4">The ultimate memes token for airdrops, staking, and community rewards</p>
+            <div className="glass-effect rounded-xl p-8 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5 mb-8">
+              <div className="text-center mb-6">
+                <h4 className="text-2xl font-bold text-cyan-400 mb-2">MEMES Token</h4>
+                <p className="text-gray-400 mb-6">The ultimate memes token for airdrops, staking, and community rewards</p>
+                
+                <div className="text-6xl font-bold text-emerald-400 mb-2">1,000,000,000</div>
+                <div className="text-white font-semibold text-lg">Total Supply</div>
+                <div className="text-gray-400">Fixed supply - no inflation</div>
+              </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-cyan-400 mb-1">1,000,000,000</div>
-                  <div className="text-white font-semibold">Total Supply</div>
-                  <div className="text-gray-400 text-sm">Fixed supply - no inflation</div>
-                </div>
-                <div className="space-y-3">
-                  <h5 className="text-white font-semibold">Token Distribution</h5>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Public Sale & Airdrops</span>
-                      <span className="text-emerald-400 font-medium">50% (500M)</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Staking Rewards</span>
-                      <span className="text-purple-400 font-medium">30% (300M)</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Team & Development</span>
-                      <span className="text-orange-400 font-medium">20% (200M)</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Marketing</span>
-                      <span className="text-cyan-400 font-medium">10% (100M)</span>
-                    </div>
+              {/* Token Distribution */}
+              <div className="mb-6">
+                <h5 className="text-white font-semibold text-center mb-4">Token Distribution</h5>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="glass-effect rounded-xl p-4 border border-emerald-400/20 bg-gradient-to-br from-emerald-400/5 to-green-400/5 text-center">
+                    <div className="text-2xl font-bold text-emerald-400 mb-1">50%</div>
+                    <div className="text-white text-sm font-medium mb-1">Public Sale & Airdrops</div>
+                    <div className="text-gray-400 text-xs">500M tokens</div>
                   </div>
+                  <div className="glass-effect rounded-xl p-4 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-pink-400/5 text-center">
+                    <div className="text-2xl font-bold text-purple-400 mb-1">30%</div>
+                    <div className="text-white text-sm font-medium mb-1">Staking Rewards</div>
+                    <div className="text-gray-400 text-xs">300M tokens</div>
+                  </div>
+                  <div className="glass-effect rounded-xl p-4 border border-orange-400/20 bg-gradient-to-br from-orange-400/5 to-red-400/5 text-center">
+                    <div className="text-2xl font-bold text-orange-400 mb-1">20%</div>
+                    <div className="text-white text-sm font-medium mb-1">Team & Development</div>
+                    <div className="text-gray-400 text-xs">200M tokens</div>
+                  </div>
+                  <div className="glass-effect rounded-xl p-4 border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5 text-center">
+                    <div className="text-2xl font-bold text-cyan-400 mb-1">10%</div>
+                    <div className="text-white text-sm font-medium mb-1">Marketing & Partnerships</div>
+                    <div className="text-gray-400 text-xs">100M tokens</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Token Utility */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <h6 className="text-emerald-400 font-semibold mb-2">Token Utility</h6>
+                  <ul className="text-gray-300 text-sm space-y-1">
+                    <li>• Airdrop rewards for task completion</li>
+                    <li>• Referral bonus multipliers</li>
+                  </ul>
+                </div>
+                <div>
+                  <div className="mb-2"></div>
+                  <ul className="text-gray-300 text-sm space-y-1">
+                    <li>• Staking for additional rewards</li>
+                    <li>• Governance voting rights</li>
+                  </ul>
                 </div>
               </div>
             </div>
 
             {/* Contract Address */}
-            <div className="text-center">
-              <div className="text-white font-semibold mb-2">Contract Address</div>
-              <div className="flex gap-3 justify-center max-w-md mx-auto">
-                <div className="px-4 py-2 bg-slate-800/50 rounded-xl border border-gray-500/30 text-gray-300 text-sm font-mono">
+            <div className="text-center mb-8">
+              <div className="text-white font-semibold mb-3">Contract Address</div>
+              <div className="flex gap-3 justify-center max-w-2xl mx-auto">
+                <div className="flex-1 px-4 py-3 bg-slate-800/50 rounded-xl border border-gray-500/30 text-gray-300 text-sm font-mono text-center">
                   0xAbCdEf1234567890AbCdEf1234567890AbCdEf12
                 </div>
                 <button 
                   onClick={handleCopyContract}
-                  className="px-4 py-2 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border border-blue-400/30 rounded-xl hover:bg-blue-500/30 transition-all duration-300"
+                  className="px-6 py-3 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border border-blue-400/30 rounded-xl hover:bg-blue-500/30 transition-all duration-300"
                   data-testid="button-copy-contract"
                 >
                   <span className="text-blue-400 font-semibold">📋 Copy</span>
                 </button>
               </div>
+            </div>
+            
+            {/* Documentation */}
+            <div className="text-center">
+              <div className="mb-4">
+                <span className="text-gray-400">📄 Documentation</span>
+              </div>
+              <button 
+                onClick={() => alert('Whitepaper download will be available soon!')}
+                className="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl font-semibold hover:from-pink-600 hover:to-purple-600 transition-all duration-300 shadow-lg"
+                data-testid="button-download-whitepaper"
+              >
+                📄 Download Whitepaper
+              </button>
             </div>
           </div>
 
