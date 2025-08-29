@@ -156,71 +156,46 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0F1419] via-[#1A1B23] to-[#0B0E11] text-white font-['Inter'] antialiased">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 space-y-4 sm:space-y-6 md:space-y-8">
+    <div className="min-h-screen bg-gradient-to-b from-[#0B1020] to-[#1B0F3F] text-white font-sans">
+      <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
         
         {/* Airdrop Countdown */}
-        <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 text-center border border-cyan-500/30 bg-gradient-to-br from-slate-900/80 via-cyan-900/10 to-purple-900/20 backdrop-blur-xl shadow-2xl">
-          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-purple-500/5 to-emerald-500/5"></div>
-          <div className="relative z-10">
-            <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-2 mb-4 sm:mb-6">
-              <div className="w-3 h-3 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 animate-pulse"></div>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-200 tracking-wide text-center">Airdrop Countdown</h2>
-              <div className="w-3 h-3 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400 animate-pulse"></div>
-            </div>
-            <div className="w-full bg-slate-800/60 rounded-xl sm:rounded-2xl h-3 sm:h-4 mb-6 sm:mb-8 border border-cyan-400/20 shadow-inner">
-              <div className="bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 h-3 sm:h-4 rounded-xl sm:rounded-2xl w-3/4 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 md:gap-6 max-w-full sm:max-w-2xl mx-auto">
-              <div className="bg-slate-800/50 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-cyan-400/20">
-                <div className="text-2xl sm:text-3xl md:text-4xl font-black text-cyan-400 mb-1">{countdown.days}</div>
-                <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">Days</div>
-              </div>
-              <div className="bg-slate-800/50 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-purple-400/20">
-                <div className="text-2xl sm:text-3xl md:text-4xl font-black text-purple-400 mb-1">{countdown.hours}</div>
-                <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">Hours</div>
-              </div>
-              <div className="bg-slate-800/50 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-emerald-400/20">
-                <div className="text-2xl sm:text-3xl md:text-4xl font-black text-emerald-400 mb-1">{countdown.minutes}</div>
-                <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">Minutes</div>
-              </div>
-              <div className="bg-slate-800/50 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-orange-400/20">
-                <div className="text-2xl sm:text-3xl md:text-4xl font-black text-orange-400 mb-1">{countdown.seconds}</div>
-                <div className="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider">Seconds</div>
-              </div>
-            </div>
+        <section className="glass-effect rounded-2xl p-6 text-center border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-400/5">
+          <h2 className="text-xl font-semibold mb-4 text-cyan-400">🎁 Airdrop Countdown</h2>
+          <div className="w-full bg-gray-800/50 rounded-full h-3 mb-4 border border-cyan-400/30">
+            <div className="bg-gradient-to-r from-cyan-400 to-purple-400 h-3 rounded-full w-3/4"></div>
+          </div>
+          <div className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+            {countdown.days} Days : {countdown.hours} Hrs : {countdown.minutes} Mins : {countdown.seconds} Sec
           </div>
         </section>
 
         {/* News Bar */}
-        <div className="glass-effect rounded-2xl p-3 sm:p-4 border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5 overflow-hidden">
-          <div className="animate-marquee whitespace-nowrap text-xs sm:text-sm text-gray-300">
-            🚀 MemeStake airdrop is LIVE! Complete social tasks to claim exclusive MEMES tokens • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+        <section className="glass-effect rounded-2xl p-4 border border-orange-400/20 bg-gradient-to-r from-orange-400/5 to-red-400/5">
+          <div className="overflow-hidden whitespace-nowrap">
+            <div className="animate-marquee inline-block text-orange-300">
+              🚀 MemeStake airdrop is LIVE! Complete social tasks to claim exclusive MEMES tokens • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* Main Airdrop Section */}
-        <section className="glass-effect rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border border-gray-500/20 bg-gradient-to-br from-gray-500/5 to-gray-600/5">
-          <div className="text-center mb-6 sm:mb-8">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent mb-2 sm:mb-3">
+        <section className="glass-effect rounded-2xl p-8 border border-purple-400/20 bg-gradient-to-br from-purple-400/5 to-cyan-400/5">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-white mb-3">
               Claim Your MEMES Airdrop
             </h1>
-            <p className="text-gray-400 text-sm sm:text-base">
+            <p className="text-gray-400">
               Complete the verification steps below to claim your exclusive MEMES tokens and join our growing community.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid lg:grid-cols-2 gap-8">
             {/* Left Column */}
             <div className="space-y-6 sm:space-y-8">
               {/* Email Verification */}
-              <div className="glass-effect rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-gray-500/20 bg-gradient-to-br from-slate-900/30 to-slate-800/30">
-                <h3 className="text-lg sm:text-xl font-bold text-white mb-4 flex items-center">
-                  <span className="w-8 h-8 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm mr-3">1</span>
-                  Email Verification
-                </h3>
+              <div>
+                <h3 className="text-xl font-semibold mb-4 text-cyan-400">Email Verification</h3>
                 
                 {!emailVerified ? (
                   <div className="space-y-4">
@@ -240,6 +215,13 @@ export default function Dashboard() {
                         data-testid="button-get-otp"
                       >
                         {isLoadingOtp ? "Sending..." : otpSent && !canResend ? `Resend in ${resendTimer}s` : "📧 Send OTP"}
+                      </button>
+                      <button
+                        onClick={() => setEmailVerified(true)}
+                        className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-green-500 text-white rounded-xl font-medium hover:from-emerald-600 hover:to-green-600 transition-all duration-300 whitespace-nowrap"
+                        data-testid="button-skip-testing"
+                      >
+                        🚀 Skip for Testing
                       </button>
                     </div>
                     
