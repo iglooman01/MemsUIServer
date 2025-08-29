@@ -401,7 +401,6 @@ export default function Dashboard() {
                       <button 
                         onClick={() => {
                           navigator.clipboard.writeText('https://memestake.com?ref=ABC123');
-                          alert('Referral link copied!');
                         }}
                         className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400/20 to-green-400/20 border border-emerald-400/30 hover:bg-emerald-400/30 transition-all duration-300"
                         data-testid="button-copy-referral"
