@@ -384,7 +384,7 @@ export default function Dashboard() {
                   </div>
                   
                   <p className="text-gray-400 text-sm text-center">
-                    Referral tokens will be claimed slot by slot after coin launching
+                    Referral tokens will be claimed slot by slot after tokens launching
                   </p>
                   
                   {/* Referral Link */}
