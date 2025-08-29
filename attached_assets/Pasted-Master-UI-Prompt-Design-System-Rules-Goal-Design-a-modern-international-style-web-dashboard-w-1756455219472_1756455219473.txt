@@ -1,0 +1,107 @@
+Master UI Prompt (Design System + Rules)
+
+Goal: Design a modern, international-style web dashboard with a consistent visual system across all pages and components.
+
+Overall style
+
+Clean, minimal, high-contrast, plenty of white space.
+
+Neutral base colors with one primary accent; subtle shadows; rounded corners.
+
+Accessible, WCAG AA contrast.
+
+Design tokens (use exactly these)
+
+Primary: #2563EB (brand blue)
+
+Primary Hover: #1D4ED8
+
+Success: #16A34A | Warning: #F59E0B | Error: #DC2626
+
+Text Primary: #0F172A | Text Secondary: #475569
+
+Border / Divider: #E2E8F0
+
+Background: #FFFFFF | Background Subtle: #F8FAFC
+
+Focus Ring: #93C5FD (2px outer glow)
+
+Typography
+
+Font family: Inter (fallback: system-ui, -apple-system, Segoe UI, Roboto)
+
+Scale (REM): 32 / 24 / 20 / 16 / 14 / 12
+
+Display: 2.0rem, H1: 1.5rem, H2: 1.25rem, Body: 1.0rem, Small: 0.875rem, Micro: 0.75rem
+
+Use Body (16px) as default. Use Small (14px) for dense UI; avoid anything smaller than 12px.
+
+Line-height: 1.4–1.6; letter-spacing normal.
+
+Spacing & layout
+
+8-pt spacing system: 4, 8, 12, 16, 24, 32, 48, 64.
+
+Card padding: 16–24; section padding: 24–32.
+
+Grid: 12-column, 24px gutters, max content width 1200–1440px.
+
+Alignment: left-align text; center only for empty states or metrics.
+
+Elevation: 0 / 1 / 2 with soft shadows; never more than level 2.
+
+Components (acceptance criteria)
+
+Buttons: 40px height, 8px radius, medium weight text. Primary uses brand blue; secondary = white w/ border. Disabled = 60% opacity + no hover.
+
+Inputs: 40px height, 8px radius, 1px border #E2E8F0, focus ring visible (2px, #93C5FD).
+
+Cards: white background, 8–12px radius, 1px border #E2E8F0, subtle shadow.
+
+Tables: 14px text, 48px row height, zebra with #F8FAFC, sticky header, sortable columns.
+
+Charts: minimal gridlines, label 12–14px, use primary as accent; success/warn/error for semantic series only.
+
+Icons: 20–24px, stroke style, consistent set (e.g., Lucide).
+
+Responsive rules
+
+Breakpoints: 375 / 768 / 1024 / 1280.
+
+Mobile first. Collapse side nav to bottom or hamburger; content single column; tap targets ≥ 44px.
+
+Font sizes remain from the scale; never go below 12px on mobile.
+
+Tables become cards or horizontally scrollable with visible scroll cue.
+
+Internationalization
+
+Support LTR/RTL; avoid text in images; date/time and number formats locale-aware.
+
+Keep strings concise; allow 30% text expansion without layout breaking.
+
+Accessibility
+
+All interactive elements keyboard-navigable.
+
+Visible focus states (2px ring).
+
+Color alone never conveys status; include icons/labels.
+
+Tooltips and alt text for icons where needed.
+
+Do & Don’t checklist
+
+✅ Use only the provided tokens, spacing, and scale.
+
+✅ Keep layouts airy; one clear primary action per view.
+
+❌ No extra color shades, gradients, or heavy shadows.
+
+❌ Don’t center long text; don’t use tiny fonts (<12px).
+
+Deliverables
+
+Apply the same rules to: header, sidebar, cards, tables, forms, charts, modals, empty states, toasts.
+
+Provide mobile (375px), tablet (768px), desktop (1440px) mockups for each screen.
