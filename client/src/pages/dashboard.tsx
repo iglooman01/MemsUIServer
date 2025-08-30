@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { ChevronDown } from "lucide-react";
 import { SiTelegram, SiX, SiYoutube, SiDiscord, SiWhatsapp, SiFacebook, SiInstagram } from "react-icons/si";
 import { apiRequest } from "@/lib/queryClient";
@@ -90,9 +90,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     { id: 4, name: "Subscribe YouTube", icon: SiYoutube, completed: false, url: "https://youtube.com/@memestake_official" }
   ]);
 
-  // Check eligibility for airdrop claim
-  const allTasksCompleted = tasks.every(task => task.completed);
-  const isEligible = emailVerified && allTasksCompleted;
+  // Memoized calculations for better performance
+  const allTasksCompleted = useMemo(() => tasks.every(task => task.completed), [tasks]);
+  const isEligible = useMemo(() => emailVerified && allTasksCompleted, [emailVerified, allTasksCompleted]);
 
   // Countdown timer
   useEffect(() => {
@@ -110,30 +110,21 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     return () => clearInterval(timer);
   }, []);
 
-  // Animate holders count increase
+  // Optimized: Single interval for airdrop total updates
   useEffect(() => {
     const interval = setInterval(() => {
       setAirdropTotal(prev => {
-        const newTotal = prev + Math.floor(Math.random() * 5) + 1; // Increase by 1-5
+        const newTotal = prev + Math.floor(Math.random() * 3) + 1;
         setHoldersAnimating(true);
-        setTimeout(() => setHoldersAnimating(false), 800);
+        setTimeout(() => setHoldersAnimating(false), 500);
         return newTotal;
       });
-    }, 3000); // Update every 3 seconds
+    }, 4000); // Single optimized interval
 
     return () => clearInterval(interval);
   }, []);
 
-  // Airdrop total counter
-  useEffect(() => {
-    const counter = setInterval(() => {
-      setAirdropTotal(prev => prev + Math.floor(Math.random() * 3) + 1);
-    }, 5000);
-
-    return () => clearInterval(counter);
-  }, []);
-
-  const handleGetOtp = async () => {
+  const handleGetOtp = useCallback(async () => {
     if (!email || !/\S+@\S+\.\S+/.test(email)) {
       setOtpError("Please enter a valid email address");
       return;
@@ -152,9 +143,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     } finally {
       setIsLoadingOtp(false);
     }
-  };
+  }, [email]);
 
-  const handleVerifyOtp = async () => {
+  const handleVerifyOtp = useCallback(async () => {
     if (!otp || otp.length !== 6) {
       setVerificationError("Please enter a valid 6-digit OTP");
       return;
@@ -173,9 +164,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     } finally {
       setIsLoadingVerification(false);
     }
-  };
+  }, [email, otp]);
 
-  const handleTaskClick = (task: any) => {
+  const handleTaskClick = useCallback((task: any) => {
     if (!emailVerified || task.completed) return;
     
     // Open the social media link
@@ -185,61 +176,61 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     setTasks(prev => prev.map(t => 
       t.id === task.id ? { ...t, completed: true } : t
     ));
-  };
+  }, [emailVerified]);
 
   const handleTaskComplete = async (taskId: number) => {
     // This function is no longer needed since tasks complete automatically on click
   };
 
-  const handleCopyContract = () => {
+  const handleCopyContract = useCallback(() => {
     navigator.clipboard.writeText("0xAbCdEf1234567890AbCdEf1234567890AbCdEf12");
     alert("Contract address copied!");
-  };
+  }, []);
 
-  const handleClaimAirdrop = async () => {
+  const handleClaimAirdrop = useCallback(async () => {
     if (!isEligible) return;
     
     setAirdropClaimed(true);
     alert("🎉 Congratulations! Your airdrop tokens have been claimed!");
-  };
+  }, [isEligible]);
 
   return (
     <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
         
-        {/* Airdrop Countdown - Compact & Attractive */}
+        {/* Airdrop Countdown - Mobile Responsive */}
         <section className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-500/40 backdrop-blur-sm">
-            <span className="text-yellow-400 text-sm font-medium">⏰ Airdrop ends in:</span>
-            <div className="flex items-center gap-2">
-              <div className="text-center">
-                <div className="text-xl font-bold text-yellow-400">{countdown.days}</div>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 rounded-2xl sm:rounded-full bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-500/40 backdrop-blur-sm max-w-full">
+            <span className="text-yellow-400 text-xs sm:text-sm font-medium whitespace-nowrap">⏰ Airdrop ends in:</span>
+            <div className="flex items-center gap-1 sm:gap-2">
+              <div className="text-center min-w-0">
+                <div className="text-lg sm:text-xl font-bold text-yellow-400">{countdown.days}</div>
                 <div className="text-xs text-gray-300">Days</div>
               </div>
-              <span className="text-yellow-400 text-lg">:</span>
-              <div className="text-center">
-                <div className="text-xl font-bold text-yellow-400">{countdown.hours}</div>
+              <span className="text-yellow-400 text-sm sm:text-lg">:</span>
+              <div className="text-center min-w-0">
+                <div className="text-lg sm:text-xl font-bold text-yellow-400">{countdown.hours}</div>
                 <div className="text-xs text-gray-300">Hours</div>
               </div>
-              <span className="text-yellow-400 text-lg">:</span>
-              <div className="text-center">
-                <div className="text-xl font-bold text-yellow-400">{countdown.minutes}</div>
+              <span className="text-yellow-400 text-sm sm:text-lg">:</span>
+              <div className="text-center min-w-0">
+                <div className="text-lg sm:text-xl font-bold text-yellow-400">{countdown.minutes}</div>
                 <div className="text-xs text-gray-300">Min</div>
               </div>
-              <span className="text-yellow-400 text-lg">:</span>
-              <div className="text-center">
-                <div className="text-xl font-bold text-yellow-400">{countdown.seconds}</div>
+              <span className="text-yellow-400 text-sm sm:text-lg">:</span>
+              <div className="text-center min-w-0">
+                <div className="text-lg sm:text-xl font-bold text-yellow-400">{countdown.seconds}</div>
                 <div className="text-xs text-gray-300">Sec</div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* News Bar */}
+        {/* News Bar - Mobile Responsive */}
         {showInvitationBar && (
           <section className="modern-card elevation-1 bg-gradient-to-r from-yellow-600 to-amber-600 border border-yellow-500/30 relative">
-            <div className="overflow-hidden whitespace-nowrap pr-10">
-              <div className="animate-marquee inline-block text-white font-medium">
+            <div className="overflow-hidden whitespace-nowrap pr-10 sm:pr-12">
+              <div className="animate-marquee inline-block text-white font-medium text-sm sm:text-base">
                 🚀 MemeStake <span className="text-white font-black">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-white font-black">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
               </div>
             </div>
@@ -266,7 +257,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             
             {/* LEFT COLUMN */}
             <div className="space-y-8">
@@ -277,30 +268,32 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                 <div className="space-y-3">
                   {!emailVerified ? (
                     <>
-                      <div className="flex gap-3">
+                      <div className="flex flex-col sm:flex-row gap-3">
                         <input
                           type="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="input-field flex-1"
+                          className="input-field flex-1 w-full"
                           placeholder="Enter your email"
                           data-testid="input-email"
                         />
-                        <button 
-                          onClick={handleGetOtp}
-                          disabled={isLoadingOtp || !email}
-                          className="btn-primary disabled:opacity-50"
-                          data-testid="button-send-otp"
-                        >
-                          <div className="text-black font-medium">{isLoadingOtp ? "Sending..." : "📧 Send OTP"}</div>
-                        </button>
-                        <button 
-                          onClick={() => { setEmailVerified(true); setUserId('test-user-123'); }}
-                          className="px-6 py-3 rounded-xl bg-gradient-to-r from-yellow-400/20 to-amber-400/20 border border-yellow-400/30 text-center hover:bg-yellow-400/30 transition-all duration-300"
-                          data-testid="button-skip-testing"
-                        >
-                          <div className="text-yellow-400 font-semibold">🚀 Skip for Testing</div>
-                        </button>
+                        <div className="flex gap-2 sm:gap-3">
+                          <button 
+                            onClick={handleGetOtp}
+                            disabled={isLoadingOtp || !email}
+                            className="btn-primary disabled:opacity-50 flex-1 sm:flex-none px-4 sm:px-6"
+                            data-testid="button-send-otp"
+                          >
+                            <div className="text-black font-medium text-sm sm:text-base">{isLoadingOtp ? "Sending..." : "📧 Send OTP"}</div>
+                          </button>
+                          <button 
+                            onClick={() => { setEmailVerified(true); setUserId('test-user-123'); }}
+                            className="px-3 sm:px-6 py-3 rounded-xl bg-gradient-to-r from-yellow-400/20 to-amber-400/20 border border-yellow-400/30 text-center hover:bg-yellow-400/30 transition-all duration-300 flex-1 sm:flex-none"
+                            data-testid="button-skip-testing"
+                          >
+                            <div className="text-yellow-400 font-semibold text-sm sm:text-base">🚀 Skip</div>
+                          </button>
+                        </div>
                       </div>
                       
                       {otpSent && (
@@ -308,19 +301,19 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                           <p className="text-yellow-400 text-xs text-center">
                             📧 Check your spam folder for OTP
                           </p>
-                          <div className="flex gap-3">
+                          <div className="flex flex-col sm:flex-row gap-3">
                           <input
                             type="text"
                             value={otp}
                             onChange={(e) => setOtp(e.target.value)}
-                            className="flex-1 rounded-xl border border-yellow-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-yellow-400"
+                            className="flex-1 rounded-xl border border-yellow-400/30 bg-black/30 px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:border-yellow-400 w-full"
                             placeholder="Enter 6-digit OTP"
                             data-testid="input-otp"
                           />
                           <button 
                             onClick={handleVerifyOtp}
                             disabled={isLoadingVerification || !otp}
-                            className="px-6 py-3 rounded-xl bg-gradient-to-r from-yellow-400/20 to-amber-400/20 border border-yellow-400/30 text-center hover:bg-yellow-400/30 transition-all duration-300 disabled:opacity-50"
+                            className="px-6 py-3 rounded-xl bg-gradient-to-r from-yellow-400/20 to-amber-400/20 border border-yellow-400/30 text-center hover:bg-yellow-400/30 transition-all duration-300 disabled:opacity-50 w-full sm:w-auto"
                             data-testid="button-verify-otp"
                           >
                             <div className="text-yellow-400 font-semibold">{isLoadingVerification ? "Verifying..." : "✅ Verify"}</div>
@@ -368,31 +361,31 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     return (
                       <div 
                         key={task.id}
-                        className="w-full flex items-center justify-between p-4 rounded-xl border border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5" 
+                        className="w-full flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-gray-400/30 bg-gradient-to-r from-gray-400/5 to-slate-400/5 gap-3 sm:gap-0" 
                         data-testid={`task-${task.id}`}
                       >
-                        <div className="flex items-center gap-3">
-                          <IconComponent className={`w-5 h-5 ${isLocked ? 'text-gray-500' : 'text-yellow-400'}`} />
-                          <div className="flex flex-col">
-                            <span className={`font-medium ${isLocked ? 'text-gray-500' : 'text-white'}`}>{task.name}</span>
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                          <IconComponent className={`w-5 h-5 flex-shrink-0 ${isLocked ? 'text-gray-500' : 'text-yellow-400'}`} />
+                          <div className="flex flex-col min-w-0 flex-1">
+                            <span className={`font-medium truncate ${isLocked ? 'text-gray-500' : 'text-white'}`}>{task.name}</span>
                             {!isLocked && !task.completed && (
                               <button 
                                 onClick={() => handleTaskClick(task)}
-                                className="text-yellow-400 text-sm text-left hover:text-yellow-300 transition-colors"
+                                className="text-yellow-400 text-xs sm:text-sm text-left hover:text-yellow-300 transition-colors truncate"
                               >
                                 Click on link and fulfill task
                               </button>
                             )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-3">
-                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                          <span className={`px-2 sm:px-3 py-1 rounded-full text-xs font-medium ${
                             isLocked ? 'bg-gray-500/20 text-gray-500' : 
                             task.completed ? 'bg-yellow-400/20 text-yellow-400' : 'bg-orange-400/20 text-orange-400'
                           }`}>
                             {isLocked ? 'Locked' : task.completed ? 'Done' : 'Pending'}
                           </span>
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${
+                          <div className={`w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${
                             isLocked ? 'bg-gray-500/30 text-gray-500' :
                             task.completed ? 'bg-yellow-400 text-black' : 'bg-gray-400/30 text-gray-400'
                           }`}>
@@ -486,12 +479,12 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   {/* Referral Link */}
                   <div>
                     <div className="text-white text-sm mb-2">Your Referral Link:</div>
-                    <div className="flex gap-3">
+                    <div className="flex flex-col sm:flex-row gap-3">
                       <input
                         type="text"
                         value="https://memestake.com?ref=ABC123"
                         readOnly
-                        className="flex-1 rounded-xl border border-yellow-400/30 bg-black/30 px-4 py-3 text-white text-sm focus:outline-none focus:border-yellow-400"
+                        className="flex-1 rounded-xl border border-yellow-400/30 bg-black/30 px-4 py-3 text-white text-sm focus:outline-none focus:border-yellow-400 w-full sm:min-w-0"
                         data-testid="input-referral-link"
                       />
                       <button 
@@ -500,10 +493,10 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                           setReferralCopied(true);
                           setTimeout(() => setReferralCopied(false), 2000);
                         }}
-                        className={`px-6 py-3 rounded-xl ${referralCopied ? 'bg-gradient-to-r from-green-400/20 to-emerald-400/20 border border-green-400/30' : 'bg-gradient-to-r from-yellow-400/20 to-amber-400/20 border border-yellow-400/30 hover:bg-yellow-400/30'} transition-all duration-300`}
+                        className={`px-4 sm:px-6 py-3 rounded-xl ${referralCopied ? 'bg-gradient-to-r from-green-400/20 to-emerald-400/20 border border-green-400/30' : 'bg-gradient-to-r from-yellow-400/20 to-amber-400/20 border border-yellow-400/30 hover:bg-yellow-400/30'} transition-all duration-300 w-full sm:w-auto`}
                         data-testid="button-copy-referral"
                       >
-                        <div className={`font-semibold flex items-center gap-2 ${referralCopied ? 'text-green-400' : 'text-yellow-400'}`}>
+                        <div className={`font-semibold flex items-center justify-center gap-2 ${referralCopied ? 'text-green-400' : 'text-yellow-400'}`}>
                           {referralCopied ? (
                             <>
                               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -546,7 +539,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
               </p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
               
               {/* Total Live Holders */}
               <div className="glass-effect rounded-xl p-6 text-center border border-yellow-400/20 bg-gradient-to-br from-yellow-400/5 to-amber-400/5">
@@ -658,51 +651,51 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                 <h4 className="text-2xl font-bold text-yellow-400 mb-2">MEMES Token</h4>
                 <p className="text-gray-400 mb-4">The ultimate memes token for airdrops, staking, and community rewards</p>
                 
-                {/* Token Details */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-xs">
-                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                {/* Token Details - Mobile Responsive */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-6 text-xs">
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-3">
                     <div className="text-gray-400 font-medium">Token Name</div>
                     <div className="text-yellow-400 font-semibold">MemeStake</div>
                   </div>
-                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-3">
                     <div className="text-gray-400 font-medium">Token Ticker</div>
                     <div className="text-yellow-400 font-semibold">MEMES</div>
                   </div>
-                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-3">
                     <div className="text-gray-400 font-medium">Blockchain</div>
                     <div className="text-yellow-400 font-semibold">BNB Chain</div>
                   </div>
-                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-3">
                     <div className="text-gray-400 font-medium">Token Type</div>
                     <div className="text-yellow-400 font-semibold">BEP-20</div>
                   </div>
-                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-3">
                     <div className="text-gray-400 font-medium">Decimals</div>
                     <div className="text-yellow-400 font-semibold">18</div>
                   </div>
-                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-3">
                     <div className="text-gray-400 font-medium">Initial Price</div>
                     <div className="text-yellow-400 font-semibold">$0.001</div>
                   </div>
-                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-3">
                     <div className="text-gray-400 font-medium">Market Cap</div>
                     <div className="text-yellow-400 font-semibold">$1M</div>
                   </div>
-                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-2">
+                  <div className="bg-black/30 border border-gray-600/30 rounded-lg p-3">
                     <div className="text-gray-400 font-medium">Launch Date</div>
                     <div className="text-yellow-400 font-semibold">Q1 2025</div>
                   </div>
                 </div>
                 
-                <div className="text-6xl font-bold text-yellow-400 mb-2">1,000,000,000</div>
-                <div className="text-white font-semibold text-lg">Total Supply</div>
-                <div className="text-gray-400">Fixed supply - no inflation</div>
+                <div className="text-4xl sm:text-6xl font-bold text-yellow-400 mb-2">1,000,000,000</div>
+                <div className="text-white font-semibold text-base sm:text-lg">Total Supply</div>
+                <div className="text-gray-400 text-sm sm:text-base">Fixed supply - no inflation</div>
               </div>
               
               {/* Token Distribution */}
               <div className="mb-6">
                 <h5 className="text-white font-semibold text-center mb-4">Token Distribution</h5>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                   <div className="glass-effect rounded-xl p-4 border border-yellow-400/20 bg-gradient-to-br from-yellow-400/5 to-amber-400/5 text-center">
                     <div className="text-2xl font-bold text-yellow-400 mb-1">50%</div>
                     <div className="text-white text-sm font-medium mb-1">Public Sale & Airdrops</div>
@@ -745,16 +738,16 @@ Last Updated: ${new Date().toLocaleDateString()}`;
               </div>
             </div>
 
-            {/* Contract Address */}
+            {/* Contract Address - Mobile Responsive */}
             <div className="text-center mb-8">
               <div className="text-white font-semibold mb-3">Contract Address</div>
-              <div className="flex gap-3 justify-center max-w-2xl mx-auto">
-                <div className="flex-1 px-4 py-3 bg-slate-800/50 rounded-xl border border-gray-500/30 text-gray-300 text-sm font-mono text-center">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-2xl mx-auto">
+                <div className="flex-1 px-3 sm:px-4 py-3 bg-slate-800/50 rounded-xl border border-gray-500/30 text-gray-300 text-xs sm:text-sm font-mono text-center break-all">
                   0xAbCdEf1234567890AbCdEf1234567890AbCdEf12
                 </div>
                 <button 
                   onClick={handleCopyContract}
-                  className="px-6 py-3 bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
+                  className="px-4 sm:px-6 py-3 bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300 w-full sm:w-auto"
                   data-testid="button-copy-contract"
                 >
                   <span className="text-yellow-400 font-semibold">📋 Copy</span>
@@ -814,7 +807,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     <span className="text-yellow-400 text-sm font-medium">✅ COMPLETED</span>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm">
                   <div className="text-gray-300">🎁 Airdrop system launch</div>
                   <div className="text-gray-300">📱 Social media integration</div>
                   <div className="text-gray-300">📧 Email verification</div>
@@ -833,7 +826,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     <span className="text-yellow-400 text-sm font-medium">🔄 IN PROGRESS</span>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm">
                   <div className="text-gray-300">🎯 Advanced staking pools</div>
                   <div className="text-gray-300">🏆 Multi-tier rewards</div>
                   <div className="text-gray-300">📱 Mobile app</div>
@@ -852,7 +845,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     <span className="text-yellow-400 text-sm font-medium">🔮 UPCOMING</span>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-sm">
                   <div className="text-gray-300">🎨 NFT marketplace</div>
                   <div className="text-gray-300">🎮 Play-to-earn games</div>
                   <div className="text-gray-300">🌐 Cross-chain integration</div>
@@ -1014,7 +1007,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
         <footer className="glass-effect rounded-2xl p-8 border border-yellow-400/20 bg-gradient-to-br from-yellow-400/5 to-amber-400/5 mt-12">
           <div className="max-w-6xl mx-auto">
             {/* Main Footer Content */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-8">
               
               {/* MemeStake Info */}
               <div className="col-span-1 md:col-span-2">
