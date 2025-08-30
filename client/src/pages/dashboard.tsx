@@ -207,24 +207,30 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
         
-        {/* Airdrop Countdown */}
-        <section className="modern-card elevation-1 text-center bg-gradient-to-br from-yellow-500/10 to-amber-500/10 border border-yellow-500/30">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 text-center">
-            <div>
-              <div className="text-4xl font-bold text-yellow-400">{countdown.days}</div>
-              <div className="text-gray-300">Days</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-yellow-400">{countdown.hours}</div>
-              <div className="text-gray-300">Hours</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-yellow-400">{countdown.minutes}</div>
-              <div className="text-gray-300">Minutes</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-yellow-400">{countdown.seconds}</div>
-              <div className="text-gray-300">Seconds</div>
+        {/* Airdrop Countdown - Compact & Attractive */}
+        <section className="flex justify-center mb-6">
+          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-500/40 backdrop-blur-sm">
+            <span className="text-yellow-400 text-sm font-medium">⏰ Airdrop ends in:</span>
+            <div className="flex items-center gap-2">
+              <div className="text-center">
+                <div className="text-xl font-bold text-yellow-400">{countdown.days}</div>
+                <div className="text-xs text-gray-300">Days</div>
+              </div>
+              <span className="text-yellow-400 text-lg">:</span>
+              <div className="text-center">
+                <div className="text-xl font-bold text-yellow-400">{countdown.hours}</div>
+                <div className="text-xs text-gray-300">Hours</div>
+              </div>
+              <span className="text-yellow-400 text-lg">:</span>
+              <div className="text-center">
+                <div className="text-xl font-bold text-yellow-400">{countdown.minutes}</div>
+                <div className="text-xs text-gray-300">Min</div>
+              </div>
+              <span className="text-yellow-400 text-lg">:</span>
+              <div className="text-center">
+                <div className="text-xl font-bold text-yellow-400">{countdown.seconds}</div>
+                <div className="text-xs text-gray-300">Sec</div>
+              </div>
             </div>
           </div>
         </section>
