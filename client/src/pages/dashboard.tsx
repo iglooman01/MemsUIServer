@@ -201,48 +201,50 @@ Last Updated: ${new Date().toLocaleDateString()}`;
         {/* Airdrop Countdown - Mobile Responsive */}
         <section className="flex justify-center mb-6">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 rounded-2xl sm:rounded-full bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-500/40 backdrop-blur-sm max-w-full">
-            <span className="text-yellow-400 text-xs sm:text-sm font-medium whitespace-nowrap">⏰ Airdrop ends in:</span>
-            <div className="flex items-center gap-1 sm:gap-2">
+            <span className="text-yellow-400 text-base sm:text-lg font-medium whitespace-nowrap">⏰ Airdrop ends in:</span>
+            <div className="flex items-center gap-2 sm:gap-3">
               <div className="text-center min-w-0">
-                <div className="text-lg sm:text-xl font-bold text-yellow-400">{countdown.days}</div>
-                <div className="text-xs text-gray-300">Days</div>
+                <div className="text-2xl sm:text-3xl font-bold text-yellow-400">{countdown.days}</div>
+                <div className="text-sm sm:text-base text-gray-300">Days</div>
               </div>
-              <span className="text-yellow-400 text-sm sm:text-lg">:</span>
+              <span className="text-yellow-400 text-xl sm:text-2xl">:</span>
               <div className="text-center min-w-0">
-                <div className="text-lg sm:text-xl font-bold text-yellow-400">{countdown.hours}</div>
-                <div className="text-xs text-gray-300">Hours</div>
+                <div className="text-2xl sm:text-3xl font-bold text-yellow-400">{countdown.hours}</div>
+                <div className="text-sm sm:text-base text-gray-300">Hours</div>
               </div>
-              <span className="text-yellow-400 text-sm sm:text-lg">:</span>
+              <span className="text-yellow-400 text-xl sm:text-2xl">:</span>
               <div className="text-center min-w-0">
-                <div className="text-lg sm:text-xl font-bold text-yellow-400">{countdown.minutes}</div>
-                <div className="text-xs text-gray-300">Min</div>
+                <div className="text-2xl sm:text-3xl font-bold text-yellow-400">{countdown.minutes}</div>
+                <div className="text-sm sm:text-base text-gray-300">Min</div>
               </div>
-              <span className="text-yellow-400 text-sm sm:text-lg">:</span>
+              <span className="text-yellow-400 text-xl sm:text-2xl">:</span>
               <div className="text-center min-w-0">
-                <div className="text-lg sm:text-xl font-bold text-yellow-400">{countdown.seconds}</div>
-                <div className="text-xs text-gray-300">Sec</div>
+                <div className="text-2xl sm:text-3xl font-bold text-yellow-400">{countdown.seconds}</div>
+                <div className="text-sm sm:text-base text-gray-300">Sec</div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* News Bar - Mobile Responsive */}
+        {/* News Bar - Theme Styled */}
         {showInvitationBar && (
-          <section className="modern-card elevation-1 bg-gradient-to-r from-yellow-600 to-amber-600 border border-yellow-500/30 relative">
-            <div className="overflow-hidden whitespace-nowrap pr-10 sm:pr-12">
-              <div className="animate-marquee inline-block text-white font-medium text-sm sm:text-base">
-                🚀 MemeStake <span className="text-white font-black">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-white font-black">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+          <section className="flex justify-center mb-6">
+            <div className="w-full max-w-4xl bg-gradient-to-r from-black to-gray-900 border border-yellow-500/30 rounded-2xl p-4 relative overflow-hidden">
+              <div className="overflow-hidden whitespace-nowrap pr-10 sm:pr-12">
+                <div className="animate-marquee inline-block text-yellow-400 font-medium text-sm sm:text-base">
+                  🚀 MemeStake <span className="text-yellow-400 font-black">DECENTRALIZED AIRDROP</span> is LIVE! Complete social tasks to claim exclusive MEMES tokens <span className="text-yellow-400 font-black">DIRECT IN YOUR WALLET</span> • Invite friends for bonus rewards • Join our Telegram community for real-time updates
+                </div>
               </div>
+              <button 
+                onClick={() => setShowInvitationBar(false)}
+                className="absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full bg-yellow-500/20 hover:bg-red-600/20 border border-yellow-500/30 hover:border-red-500 text-yellow-400 hover:text-red-600 transition-all duration-300"
+                data-testid="button-close-invitation"
+              >
+                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
             </div>
-            <button 
-              onClick={() => setShowInvitationBar(false)}
-              className="absolute top-2 right-2 w-6 h-6 flex items-center justify-center rounded-full bg-black/20 hover:bg-red-600/20 border border-black/30 hover:border-red-500 text-black hover:text-red-600 transition-all duration-300"
-              data-testid="button-close-invitation"
-            >
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
           </section>
         )}
 
@@ -257,14 +259,12 @@ Last Updated: ${new Date().toLocaleDateString()}`;
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {/* Sequential Steps Layout */}
+          <div className="space-y-8">
             
-            {/* LEFT COLUMN */}
-            <div className="space-y-8">
-              
-              {/* Email Verification */}
-              <div>
-                <h3 className="text-h2 text-white mb-4">Email Verification</h3>
+            {/* 1. Email Verification */}
+            <div>
+              <h3 className="text-h2 text-white mb-4">1. Email Verification</h3>
                 <div className="space-y-3">
                   {!emailVerified ? (
                     <>
@@ -335,9 +335,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                 </div>
               </div>
 
-              {/* 2. Social Media Tasks */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4 text-yellow-400">2. Social Media Tasks</h3>
+            {/* 2. Social Media Tasks */}
+            <div>
+              <h3 className="text-xl font-semibold mb-4 text-yellow-400">2. Social Media Tasks</h3>
                 
                 {!emailVerified ? (
                   <div className="mb-4 p-6 rounded-xl bg-gradient-to-r from-yellow-400/10 to-orange-400/10 border border-yellow-400/30 text-center">
@@ -397,26 +397,22 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   })}
                 </div>
                 
-                {/* Progress Summary */}
-                <div className="mt-4 flex items-center justify-between text-sm">
-                  <span className="text-gray-400">Progress:</span>
-                  <div className={`px-3 py-1 rounded-full text-xs font-medium ${
-                    allTasksCompleted 
-                      ? 'bg-yellow-400/20 text-yellow-400' 
-                      : 'bg-orange-400/20 text-orange-400'
-                  }`}>
-                    {emailVerified ? tasks.filter(t => t.completed).length : 0}/{tasks.length} Tasks
-                  </div>
+              {/* Progress Summary */}
+              <div className="mt-4 flex items-center justify-between text-sm">
+                <span className="text-gray-400">Progress:</span>
+                <div className={`px-3 py-1 rounded-full text-xs font-medium ${
+                  allTasksCompleted 
+                    ? 'bg-yellow-400/20 text-yellow-400' 
+                    : 'bg-orange-400/20 text-orange-400'
+                }`}>
+                  {emailVerified ? tasks.filter(t => t.completed).length : 0}/{tasks.length} Tasks
                 </div>
               </div>
             </div>
 
-            {/* RIGHT COLUMN */}
-            <div className="space-y-8">
-              
-              {/* 3. Your Airdrop Status */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4 text-yellow-400">3. Your Airdrop Status</h3>
+            {/* 3. Your Airdrop Status */}
+            <div>
+              <h3 className="text-xl font-semibold mb-4 text-yellow-400">3. Your Airdrop Status</h3>
                 
                 {isEligible ? (
                   <div className="p-6 rounded-xl bg-gradient-to-r from-yellow-400/10 to-amber-400/10 border border-yellow-400/30 text-center space-y-4">
@@ -447,18 +443,21 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       </button>
                     )}
                   </div>
-                ) : (
-                  <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center">
-                    <p className="text-orange-400 font-medium">
-                      Complete your social media tasks to claim your airdrop tokens
-                    </p>
-                  </div>
-                )}
-              </div>
+              ) : (
+                <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center">
+                  <p className="text-orange-400 font-medium">
+                    Complete your social media tasks to claim your airdrop tokens
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
 
-              {/* 4. Referral */}
-              <div>
-                <h3 className="text-xl font-semibold mb-4 text-yellow-400">4. Referral</h3>
+        {/* 4. Referral Section */}
+        <section className="modern-card elevation-2 bg-gradient-to-br from-yellow-500/10 to-amber-500/10 border border-yellow-500/30">
+          <div>
+            <h3 className="text-xl font-semibold mb-4 text-yellow-400">4. Referral</h3>
                 <div className="space-y-4">
                   {/* Referral Stats */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -511,8 +510,6 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       </button>
                     </div>
                   </div>
-                </div>
-              </div>
             </div>
           </div>
         </section>
