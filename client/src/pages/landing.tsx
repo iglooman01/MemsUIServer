@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useWallet } from "@/contexts/WalletContext";
 
 export default function Landing() {
-  const [showWalletModal, setShowWalletModal] = useState(false);
   const { connectWallet, isConnected, isConnecting } = useWallet();
   
   const stats = [
@@ -14,23 +13,6 @@ export default function Landing() {
     { label: "Supported Tokens", value: "8", color: "text-amber-400" },
   ];
 
-  const wallets = [
-    { name: "MetaMask", logo: "🦊", popular: true },
-    { name: "WalletConnect", logo: "🔗", popular: true },
-    { name: "Coinbase Wallet", logo: "🔵", popular: true },
-    { name: "Trust Wallet", logo: "🛡️", popular: false },
-    { name: "Rainbow", logo: "🌈", popular: false },
-    { name: "Phantom", logo: "👻", popular: false },
-  ];
-
-  const handleWalletConnect = async (walletName: string) => {
-    const address = await connectWallet(walletName);
-    if (address) {
-      setShowWalletModal(false);
-      // Redirect to dashboard after successful connection
-      window.location.href = "/dashboard";
-    }
-  };
 
   return (
     <div className="min-h-screen">
@@ -67,7 +49,7 @@ export default function Landing() {
               </Link>
             ) : (
               <button 
-                onClick={() => setShowWalletModal(true)}
+                onClick={connectWallet}
                 disabled={isConnecting}
                 className="px-8 py-4 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 disabled:opacity-50 disabled:cursor-not-allowed text-black font-semibold text-lg rounded-xl transition-all duration-200 flex items-center gap-2 hover:scale-105"
                 data-testid="button-connect-wallet"
@@ -100,55 +82,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Wallet Selection Modal */}
-      {showWalletModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-effect rounded-2xl p-6 w-full max-w-md border border-yellow-400/20 bg-gradient-to-br from-yellow-400/5 to-amber-400/5">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-white">Connect Wallet</h3>
-              <button 
-                onClick={() => setShowWalletModal(false)}
-                className="text-gray-400 hover:text-white transition-colors"
-                data-testid="button-close-modal"
-              >
-                ✕
-              </button>
-            </div>
-            
-            <p className="text-gray-300 mb-6 text-sm">
-              Choose your preferred wallet to connect and access your MemeStake dashboard.
-            </p>
-            
-            <div className="space-y-3">
-              {wallets.map((wallet, index) => (
-                <button
-                  key={index}
-                  onClick={() => handleWalletConnect(wallet.name)}
-                  className="w-full flex items-center justify-between p-4 rounded-xl border border-white/10 hover:border-yellow-400/40 bg-white/5 hover:bg-yellow-400/10 transition-all duration-200 group"
-                  data-testid={`button-wallet-${wallet.name.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-2xl">{wallet.logo}</span>
-                    <span className="text-white font-medium">{wallet.name}</span>
-                    {wallet.popular && (
-                      <span className="text-xs bg-yellow-400/20 text-yellow-300 px-2 py-1 rounded-full">
-                        Popular
-                      </span>
-                    )}
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-yellow-400 transition-colors" />
-                </button>
-              ))}
-            </div>
-            
-            <div className="mt-6 text-center">
-              <p className="text-xs text-gray-400">
-                By connecting your wallet, you agree to our Terms of Service and Privacy Policy.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Footer */}
       <footer className="border-t border-white/10 mt-20">
