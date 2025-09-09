@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { ethers, BrowserProvider } from "ethers";
 import { ArrowRight } from "lucide-react";
+import { bscScanService, BSCNetwork, BSC_NETWORKS, TokenBalance, Transaction } from "@/lib/bscscan";
 
 interface WalletContextType {
   walletAddress: string | null;
@@ -11,6 +12,17 @@ interface WalletContextType {
   provider: BrowserProvider | null;
   showWalletModal: boolean;
   setShowWalletModal: (show: boolean) => void;
+  // Network management
+  currentNetwork: BSCNetwork;
+  setCurrentNetwork: (network: BSCNetwork) => void;
+  switchNetwork: (network: BSCNetwork) => Promise<void>;
+  // BSCScan integration
+  bnbBalance: string | null;
+  tokenBalances: TokenBalance[];
+  isLoadingBalances: boolean;
+  refreshBalances: () => Promise<void>;
+  getTransactions: (limit?: number) => Promise<Transaction[]>;
+  isApiKeyConfigured: boolean;
 }
 
 const WalletContext = createContext<WalletContextType | undefined>(undefined);
@@ -32,8 +44,17 @@ export function WalletProvider({ children }: WalletProviderProps) {
   const [isConnecting, setIsConnecting] = useState(false);
   const [provider, setProvider] = useState<BrowserProvider | null>(null);
   const [showWalletModal, setShowWalletModal] = useState(false);
+  
+  // Network state
+  const [currentNetwork, setCurrentNetwork] = useState<BSCNetwork>(BSCNetwork.MAINNET);
+  
+  // BSCScan state
+  const [bnbBalance, setBnbBalance] = useState<string | null>(null);
+  const [tokenBalances, setTokenBalances] = useState<TokenBalance[]>([]);
+  const [isLoadingBalances, setIsLoadingBalances] = useState(false);
 
   const isConnected = !!walletAddress;
+  const isApiKeyConfigured = bscScanService.isApiKeyConfigured();
 
   // Wallet types
   const wallets = [
@@ -82,6 +103,92 @@ export function WalletProvider({ children }: WalletProviderProps) {
       };
     }
   }, []);
+
+  // Auto-refresh balances when wallet connects or network changes
+  useEffect(() => {
+    if (isConnected && isApiKeyConfigured) {
+      refreshBalances();
+    }
+  }, [walletAddress, currentNetwork, isConnected, isApiKeyConfigured]);
+
+  // Network switching function
+  const switchNetwork = async (network: BSCNetwork) => {
+    if (!provider) {
+      console.error('No provider available for network switching');
+      return;
+    }
+
+    const networkConfig = BSC_NETWORKS[network];
+    
+    try {
+      // Try to switch to the network
+      await provider.send('wallet_switchEthereumChain', [{
+        chainId: `0x${networkConfig.chainId.toString(16)}`
+      }]);
+      setCurrentNetwork(network);
+    } catch (error: any) {
+      // If network doesn't exist, add it
+      if (error.code === 4902) {
+        try {
+          await provider.send('wallet_addEthereumChain', [{
+            chainId: `0x${networkConfig.chainId.toString(16)}`,
+            chainName: networkConfig.name,
+            nativeCurrency: {
+              name: networkConfig.symbol,
+              symbol: networkConfig.symbol,
+              decimals: 18
+            },
+            rpcUrls: [networkConfig.rpcUrl],
+            blockExplorerUrls: [networkConfig.explorerUrl]
+          }]);
+          setCurrentNetwork(network);
+        } catch (addError) {
+          console.error('Error adding network:', addError);
+        }
+      } else {
+        console.error('Error switching network:', error);
+      }
+    }
+  };
+
+  // Refresh balances from BSCScan
+  const refreshBalances = async () => {
+    if (!walletAddress || !isApiKeyConfigured) return;
+    
+    setIsLoadingBalances(true);
+    
+    try {
+      // Get BNB balance
+      const bnbBalance = await bscScanService.getBNBBalance(walletAddress, currentNetwork);
+      setBnbBalance(bnbBalance);
+      
+      // Get token balances
+      const tokenBalances = await bscScanService.getTokenBalances(walletAddress, currentNetwork);
+      setTokenBalances(tokenBalances);
+    } catch (error) {
+      console.error('Error fetching balances:', error);
+    } finally {
+      setIsLoadingBalances(false);
+    }
+  };
+
+  // Get transactions from BSCScan
+  const getTransactions = async (limit: number = 100): Promise<Transaction[]> => {
+    if (!walletAddress || !isApiKeyConfigured) return [];
+    
+    try {
+      const transactions = await bscScanService.getTokenTransactions(
+        walletAddress,
+        undefined, // Get all token transactions
+        currentNetwork,
+        limit
+      );
+      return transactions;
+    } catch (error) {
+      console.error('Error fetching transactions:', error);
+      return [];
+    }
+  };
 
   const connectWallet = () => {
     setShowWalletModal(true);
@@ -154,6 +261,17 @@ export function WalletProvider({ children }: WalletProviderProps) {
     provider,
     showWalletModal,
     setShowWalletModal,
+    // Network management
+    currentNetwork,
+    setCurrentNetwork,
+    switchNetwork,
+    // BSCScan integration
+    bnbBalance,
+    tokenBalances,
+    isLoadingBalances,
+    refreshBalances,
+    getTransactions,
+    isApiKeyConfigured,
   };
 
   return (
