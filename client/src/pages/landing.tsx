@@ -6,10 +6,10 @@ export default function Landing() {
   const [showWalletModal, setShowWalletModal] = useState(false);
   
   const stats = [
-    { label: "Total Value Locked", value: "$2.1M", color: "text-cyan-400" },
-    { label: "Active Stakers", value: "15,420", color: "text-emerald-400" },
-    { label: "Average APY", value: "47%", color: "text-cyan-400" },
-    { label: "Supported Tokens", value: "8", color: "text-emerald-400" },
+    { label: "Total Value Locked", value: "$2.1M", color: "text-yellow-400" },
+    { label: "Active Stakers", value: "15,420", color: "text-amber-400" },
+    { label: "Average APY", value: "47%", color: "text-yellow-400" },
+    { label: "Supported Tokens", value: "8", color: "text-amber-400" },
   ];
 
   const wallets = [
@@ -35,13 +35,13 @@ export default function Landing() {
       <section className="relative overflow-hidden py-20 lg:py-32">
         {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-32 w-80 h-80 rounded-full bg-cyan-400/10 blur-3xl"></div>
-          <div className="absolute -bottom-40 -left-32 w-80 h-80 rounded-full bg-emerald-400/10 blur-3xl"></div>
+          <div className="absolute -top-40 -right-32 w-80 h-80 rounded-full bg-yellow-400/10 blur-3xl"></div>
+          <div className="absolute -bottom-40 -left-32 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl"></div>
         </div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-400 bg-clip-text text-transparent">
               Stake Memes,
             </span>
             <br />
@@ -55,14 +55,14 @@ export default function Landing() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
             <button 
               onClick={() => setShowWalletModal(true)}
-              className="px-8 py-4 bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-700 hover:to-emerald-700 text-white font-semibold text-lg rounded-xl transition-all duration-200 flex items-center gap-2 hover:scale-105"
+              className="px-8 py-4 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-black font-semibold text-lg rounded-xl transition-all duration-200 flex items-center gap-2 hover:scale-105"
               data-testid="button-connect-wallet"
             >
               <Wallet className="w-5 h-5" />
               Connect Wallet
             </button>
             <button 
-              className="px-8 py-4 rounded-xl border border-cyan-400/40 text-cyan-300 font-semibold text-lg hover:bg-cyan-400/10 transition-colors"
+              className="px-8 py-4 rounded-xl border border-yellow-400/40 text-yellow-300 font-semibold text-lg hover:bg-yellow-400/10 transition-colors"
               data-testid="button-whitepaper"
             >
               View Whitepaper
@@ -88,7 +88,7 @@ export default function Landing() {
       {/* Wallet Selection Modal */}
       {showWalletModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-effect rounded-2xl p-6 w-full max-w-md border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-blue-400/5">
+          <div className="glass-effect rounded-2xl p-6 w-full max-w-md border border-yellow-400/20 bg-gradient-to-br from-yellow-400/5 to-amber-400/5">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-white">Connect Wallet</h3>
               <button 
@@ -109,19 +109,19 @@ export default function Landing() {
                 <button
                   key={index}
                   onClick={() => handleWalletConnect(wallet.name)}
-                  className="w-full flex items-center justify-between p-4 rounded-xl border border-white/10 hover:border-cyan-400/40 bg-white/5 hover:bg-cyan-400/10 transition-all duration-200 group"
+                  className="w-full flex items-center justify-between p-4 rounded-xl border border-white/10 hover:border-yellow-400/40 bg-white/5 hover:bg-yellow-400/10 transition-all duration-200 group"
                   data-testid={`button-wallet-${wallet.name.toLowerCase().replace(/\s+/g, '-')}`}
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">{wallet.logo}</span>
                     <span className="text-white font-medium">{wallet.name}</span>
                     {wallet.popular && (
-                      <span className="text-xs bg-cyan-400/20 text-cyan-300 px-2 py-1 rounded-full">
+                      <span className="text-xs bg-yellow-400/20 text-yellow-300 px-2 py-1 rounded-full">
                         Popular
                       </span>
                     )}
                   </div>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-cyan-400 transition-colors" />
+                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-yellow-400 transition-colors" />
                 </button>
               ))}
             </div>
@@ -141,10 +141,10 @@ export default function Landing() {
           <div className="grid gap-8 md:grid-cols-4">
             <div className="md:col-span-2">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 to-amber-400 flex items-center justify-center">
                   <span className="text-xl font-bold text-black">M</span>
                 </div>
-                <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+                <span className="text-xl font-bold bg-gradient-to-r from-yellow-400 to-amber-400 bg-clip-text text-transparent">
                   MemeStake
                 </span>
               </div>

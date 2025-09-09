@@ -26,6 +26,9 @@ export default function Navbar() {
           {/* Desktop Navigation - Center */}
           <div className="hidden lg:flex items-center gap-8">
             <Link href="/" className="text-white font-semibold hover:text-yellow-400 transition-all duration-200">
+              Home
+            </Link>
+            <Link href="/dashboard" className="text-gray-300 font-medium hover:text-yellow-400 transition-all duration-200">
               Dashboard
             </Link>
             <a 
@@ -121,6 +124,13 @@ export default function Navbar() {
               <Link 
                 href="/" 
                 className="text-white font-semibold hover:text-yellow-400 transition-all duration-200 py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Home
+              </Link>
+              <Link 
+                href="/dashboard" 
+                className="text-gray-300 font-medium hover:text-yellow-400 transition-all duration-200 py-2"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Dashboard
