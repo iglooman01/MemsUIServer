@@ -452,10 +452,15 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     {airdropClaimed ? (
                       <div className="space-y-3">
                         <h4 className="text-yellow-400 text-xl font-bold">🎁 Airdrop Claimed!</h4>
-                        <div className="p-4 bg-emerald-500/20 rounded-xl border border-emerald-400/50">
+                        <div className="p-4 bg-emerald-500/20 rounded-xl border border-emerald-400/50 space-y-2">
                           <p className="text-yellow-300 text-lg font-bold">
-                            Your Airdrop Token: 500
+                            Your Airdrop Token: 500 MEMES
                           </p>
+                          {walletAddress && (
+                            <p className="text-gray-300 text-sm">
+                              Tokens will be sent to: <span className="font-mono text-yellow-400">{walletAddress.slice(0, 6)}...{walletAddress.slice(-4)}</span>
+                            </p>
+                          )}
                         </div>
                       </div>
                     ) : (
@@ -477,10 +482,15 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     )}
                   </div>
               ) : (
-                <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center">
+                <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center space-y-2">
                   <p className="text-orange-400 font-medium">
-                    Complete your social media tasks to claim your airdrop tokens
+                    Complete your social media tasks{!isConnected && " and connect your wallet"} to claim your airdrop tokens
                   </p>
+                  {!isConnected && (
+                    <p className="text-gray-400 text-sm">
+                      🔗 Wallet connection required for token distribution
+                    </p>
+                  )}
                 </div>
               )}
             </div>
