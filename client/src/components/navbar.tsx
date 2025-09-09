@@ -4,6 +4,7 @@ import { Menu, X, Bell } from "lucide-react";
 import { SiTelegram } from "react-icons/si";
 import logoImage from "@/assets/logo.png";
 import { useWallet } from "@/contexts/WalletContext";
+import { NetworkSwitcher } from "@/components/network-switcher";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -98,6 +99,7 @@ export default function Navbar() {
             
             {isConnected && walletAddress && (
               <div className="flex items-center gap-3">
+                <NetworkSwitcher />
                 <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-1 rounded-lg" data-testid="text-wallet-address">
                   {formatAddress(walletAddress)}
                 </div>
@@ -199,7 +201,8 @@ export default function Navbar() {
                 Join Telegram
               </a>
               {isConnected && walletAddress && (
-                <>
+                <div className="space-y-3 pt-4 border-t border-white/10">
+                  <NetworkSwitcher />
                   <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-2 rounded-lg" data-testid="text-mobile-wallet-address">
                     {formatAddress(walletAddress)}
                   </div>
@@ -208,12 +211,12 @@ export default function Navbar() {
                       disconnectWallet();
                       setMobileMenuOpen(false);
                     }}
-                    className="mt-2 px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white font-medium rounded-lg w-full transition-all duration-200 text-center"
+                    className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white font-medium rounded-lg w-full transition-all duration-200 text-center"
                     data-testid="button-mobile-disconnect"
                   >
                     Disconnect
                   </button>
-                </>
+                </div>
               )}
             </div>
           </div>

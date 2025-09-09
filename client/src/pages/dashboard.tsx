@@ -3,6 +3,7 @@ import { ChevronDown, Wallet } from "lucide-react";
 import { SiTelegram, SiX, SiYoutube, SiDiscord, SiWhatsapp, SiFacebook, SiInstagram } from "react-icons/si";
 import { apiRequest } from "@/lib/queryClient";
 import { useWallet } from "@/contexts/WalletContext";
+import { WalletBalance } from "@/components/wallet-balance";
 import communityBg from '@/assets/community-bg.png';
 
 export default function Dashboard() {
@@ -25,7 +26,7 @@ export default function Dashboard() {
   const [referralCopied, setReferralCopied] = useState(false);
 
   // Real contract address for MEMES token on BNB Chain
-  const MEMES_CONTRACT_ADDRESS = "0x123456789AbCdEf123456789AbCdEf123456789A";
+  const MEMES_CONTRACT_ADDRESS = "0x742d35cc6633c0532925a3b8d8e4c0c8f5c12edd";
   
   // Generate referral link based on wallet address
   const referralCode = walletAddress ? walletAddress.slice(-6).toUpperCase() : "ABC123";
@@ -230,6 +231,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
             </div>
           </section>
         )}
+
+        {/* Wallet Balance Section - Show if connected */}
+        {isConnected && <WalletBalance />}
         
         {/* Airdrop Countdown - Mobile Responsive */}
         <section className="flex justify-center mb-6">
