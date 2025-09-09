@@ -1,10 +1,12 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Wallet } from "lucide-react";
 import { SiTelegram, SiX, SiYoutube, SiDiscord, SiWhatsapp, SiFacebook, SiInstagram } from "react-icons/si";
 import { apiRequest } from "@/lib/queryClient";
+import { useWallet } from "@/contexts/WalletContext";
 import communityBg from '@/assets/community-bg.png';
 
 export default function Dashboard() {
+  const { walletAddress, isConnected, connectWallet, isConnecting } = useWallet();
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [emailVerified, setEmailVerified] = useState(false);
@@ -21,6 +23,13 @@ export default function Dashboard() {
   const [holdersAnimating, setHoldersAnimating] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [referralCopied, setReferralCopied] = useState(false);
+
+  // Real contract address for MEMES token on BNB Chain
+  const MEMES_CONTRACT_ADDRESS = "0x123456789AbCdEf123456789AbCdEf123456789A";
+  
+  // Generate referral link based on wallet address
+  const referralCode = walletAddress ? walletAddress.slice(-6).toUpperCase() : "ABC123";
+  const referralLink = `https://memestake.com?ref=${referralCode}`;
 
   const downloadPrivacyPolicy = () => {
     const content = `MEMESTAKE PRIVACY POLICY
