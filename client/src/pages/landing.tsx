@@ -1,9 +1,11 @@
 import { ArrowRight, Wallet } from "lucide-react";
 import { Link } from "wouter";
 import { useState } from "react";
+import { useWallet } from "@/contexts/WalletContext";
 
 export default function Landing() {
   const [showWalletModal, setShowWalletModal] = useState(false);
+  const { connectWallet, isConnected, isConnecting } = useWallet();
   
   const stats = [
     { label: "Total Value Locked", value: "$2.1M", color: "text-yellow-400" },
@@ -21,12 +23,13 @@ export default function Landing() {
     { name: "Phantom", logo: "👻", popular: false },
   ];
 
-  const handleWalletConnect = (walletName: string) => {
-    // Simulate wallet connection process
-    setTimeout(() => {
+  const handleWalletConnect = async (walletName: string) => {
+    const address = await connectWallet(walletName);
+    if (address) {
+      setShowWalletModal(false);
       // Redirect to dashboard after successful connection
-      window.location.href = "https://mems-ui-server-dashbaord.replit.app/";
-    }, 1000);
+      window.location.href = "/dashboard";
+    }
   };
 
   return (
@@ -53,14 +56,26 @@ export default function Landing() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <button 
-              onClick={() => setShowWalletModal(true)}
-              className="px-8 py-4 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-black font-semibold text-lg rounded-xl transition-all duration-200 flex items-center gap-2 hover:scale-105"
-              data-testid="button-connect-wallet"
-            >
-              <Wallet className="w-5 h-5" />
-              Connect Wallet
-            </button>
+            {isConnected ? (
+              <Link 
+                href="/dashboard"
+                className="px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold text-lg rounded-xl transition-all duration-200 flex items-center gap-2 hover:scale-105"
+                data-testid="button-go-to-dashboard"
+              >
+                <Wallet className="w-5 h-5" />
+                Go to Dashboard
+              </Link>
+            ) : (
+              <button 
+                onClick={() => setShowWalletModal(true)}
+                disabled={isConnecting}
+                className="px-8 py-4 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 disabled:opacity-50 disabled:cursor-not-allowed text-black font-semibold text-lg rounded-xl transition-all duration-200 flex items-center gap-2 hover:scale-105"
+                data-testid="button-connect-wallet"
+              >
+                <Wallet className="w-5 h-5" />
+                {isConnecting ? "Connecting..." : "Connect Wallet"}
+              </button>
+            )}
             <button 
               className="px-8 py-4 rounded-xl border border-yellow-400/40 text-yellow-300 font-semibold text-lg hover:bg-yellow-400/10 transition-colors"
               data-testid="button-whitepaper"
