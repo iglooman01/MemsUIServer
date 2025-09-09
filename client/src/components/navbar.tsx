@@ -3,9 +3,16 @@ import { Link } from "wouter";
 import { Menu, X, Bell } from "lucide-react";
 import { SiTelegram } from "react-icons/si";
 import logoImage from "@/assets/logo.png";
+import { useWallet } from "@/contexts/WalletContext";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { walletAddress, isConnected, disconnectWallet } = useWallet();
+
+  // Helper function to format wallet address
+  const formatAddress = (address: string) => {
+    return `${address.slice(0, 6)}...${address.slice(-4)}`;
+  };
 
   return (
     <nav className="sticky top-0 z-50 glass-effect border-b border-white/10">
@@ -89,18 +96,20 @@ export default function Navbar() {
               <Bell className="w-5 h-5 text-gray-300 hover:text-white" />
             </button>
             
-            <div className="flex items-center gap-3">
-              <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-1 rounded-lg">
-                0x1234...abcd
+            {isConnected && walletAddress && (
+              <div className="flex items-center gap-3">
+                <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-1 rounded-lg" data-testid="text-wallet-address">
+                  {formatAddress(walletAddress)}
+                </div>
+                <button 
+                  onClick={disconnectWallet}
+                  className="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-black font-medium rounded-lg transition-all duration-200 text-center"
+                  data-testid="button-disconnect"
+                >
+                  Disconnect
+                </button>
               </div>
-              <a 
-                href="https://meme-stake-ui-demo.replit.app/"
-                className="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-black font-medium rounded-lg transition-all duration-200 text-center"
-                data-testid="button-disconnect"
-              >
-                Disconnect
-              </a>
-            </div>
+            )}
           </div>
           
           {/* Mobile menu button */}
@@ -189,17 +198,23 @@ export default function Navbar() {
                 <SiTelegram className="w-4 h-4" />
                 Join Telegram
               </a>
-              <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-2 rounded-lg">
-                0x1234...abcd
-              </div>
-              <a 
-                href="https://meme-stake-ui-demo.replit.app/"
-                className="mt-2 px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white font-medium rounded-lg w-full transition-all duration-200 text-center block"
-                data-testid="button-mobile-disconnect"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Disconnect
-              </a>
+              {isConnected && walletAddress && (
+                <>
+                  <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-2 rounded-lg" data-testid="text-mobile-wallet-address">
+                    {formatAddress(walletAddress)}
+                  </div>
+                  <button 
+                    onClick={() => {
+                      disconnectWallet();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="mt-2 px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white font-medium rounded-lg w-full transition-all duration-200 text-center"
+                    data-testid="button-mobile-disconnect"
+                  >
+                    Disconnect
+                  </button>
+                </>
+              )}
             </div>
           </div>
         )}
