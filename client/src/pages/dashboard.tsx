@@ -101,7 +101,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
 
   // Memoized calculations for better performance
   const allTasksCompleted = useMemo(() => tasks.every(task => task.completed), [tasks]);
-  const isEligible = useMemo(() => emailVerified && allTasksCompleted, [emailVerified, allTasksCompleted]);
+  const isEligible = useMemo(() => emailVerified && allTasksCompleted && isConnected, [emailVerified, allTasksCompleted, isConnected]);
 
   // Countdown timer
   useEffect(() => {
@@ -192,20 +192,44 @@ Last Updated: ${new Date().toLocaleDateString()}`;
   };
 
   const handleCopyContract = useCallback(() => {
-    navigator.clipboard.writeText("0xAbCdEf1234567890AbCdEf1234567890AbCdEf12");
+    navigator.clipboard.writeText(MEMES_CONTRACT_ADDRESS);
     alert("Contract address copied!");
   }, []);
 
   const handleClaimAirdrop = useCallback(async () => {
-    if (!isEligible) return;
+    if (!isEligible || !walletAddress) return;
     
     setAirdropClaimed(true);
-    alert("🎉 Congratulations! Your airdrop tokens have been claimed!");
-  }, [isEligible]);
+    alert(`🎉 Congratulations! Your airdrop tokens will be sent to: ${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`);
+  }, [isEligible, walletAddress]);
 
   return (
     <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+        
+        {/* Wallet Connection Section - Show if not connected */}
+        {!isConnected && (
+          <section className="modern-card elevation-2 bg-gradient-to-br from-red-500/10 to-orange-500/10 border border-red-500/30">
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto">
+                <Wallet className="w-8 h-8 text-white" />
+              </div>
+              <h2 className="text-2xl font-bold text-white">Connect Your Wallet</h2>
+              <p className="text-gray-300 max-w-md mx-auto">
+                Connect your wallet to access the MemeStake airdrop dashboard and claim your tokens.
+              </p>
+              <button 
+                onClick={() => connectWallet()}
+                disabled={isConnecting}
+                className="px-8 py-4 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 disabled:opacity-50 disabled:cursor-not-allowed text-black font-semibold text-lg rounded-xl transition-all duration-200 flex items-center gap-2 mx-auto"
+                data-testid="button-connect-wallet-dashboard"
+              >
+                <Wallet className="w-5 h-5" />
+                {isConnecting ? "Connecting..." : "Connect Wallet"}
+              </button>
+            </div>
+          </section>
+        )}
         
         {/* Airdrop Countdown - Mobile Responsive */}
         <section className="flex justify-center mb-6">
@@ -490,14 +514,14 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     <div className="flex flex-col sm:flex-row gap-3">
                       <input
                         type="text"
-                        value="https://memestake.com?ref=ABC123"
+                        value={referralLink}
                         readOnly
                         className="flex-1 rounded-xl border border-yellow-400/30 bg-black/30 px-4 py-3 text-white text-sm focus:outline-none focus:border-yellow-400 w-full sm:min-w-0"
                         data-testid="input-referral-link"
                       />
                       <button 
                         onClick={() => {
-                          navigator.clipboard.writeText('https://memestake.com?ref=ABC123');
+                          navigator.clipboard.writeText(referralLink);
                           setReferralCopied(true);
                           setTimeout(() => setReferralCopied(false), 2000);
                         }}
@@ -1163,9 +1187,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       <div>
                         <div className="text-yellow-300 text-sm font-medium mb-2">📎 Your referral link:</div>
                         <div className="flex gap-2">
-                          <div className="flex-1 text-yellow-400 text-sm font-mono break-all bg-black/30 p-2 rounded border border-yellow-400/30">https://memestake.com?ref=ABC123</div>
+                          <div className="flex-1 text-yellow-400 text-sm font-mono break-all bg-black/30 p-2 rounded border border-yellow-400/30">{referralLink}</div>
                           <button 
-                            onClick={() => window.open('https://memestake.com?ref=ABC123', '_blank')}
+                            onClick={() => window.open(referralLink, '_blank')}
                             className="px-3 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-black text-xs font-bold rounded transition-all duration-300"
                             data-testid="button-join-referral"
                           >
@@ -1194,7 +1218,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
                 <button 
                   onClick={() => {
-                    const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
+                    const message = encodeURIComponent(`👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: ${referralLink}\nJoin our Telegram group: https://t.me/memestake_group`);
                     window.open(`https://wa.me/?text=${message}`, '_blank');
                   }}
                   className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
@@ -1205,8 +1229,8 @@ Last Updated: ${new Date().toLocaleDateString()}`;
 
                 <button 
                   onClick={() => {
-                    const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
-                    window.open(`https://t.me/share/url?url=https://memestake.com?ref=ABC123&text=${message}`, '_blank');
+                    const message = encodeURIComponent(`👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: ${referralLink}\nJoin our Telegram group: https://t.me/memestake_group`);
+                    window.open(`https://t.me/share/url?url=${referralLink}&text=${message}`, '_blank');
                   }}
                   className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
                 >
@@ -1216,7 +1240,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
 
                 <button 
                   onClick={() => {
-                    const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: https://memestake.com?ref=ABC123 Join: https://t.me/memestake_group");
+                    const message = encodeURIComponent(`👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: ${referralLink} Join: https://t.me/memestake_group`);
                     window.open(`https://twitter.com/intent/tweet?text=${message}`, '_blank');
                   }}
                   className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
@@ -1227,8 +1251,8 @@ Last Updated: ${new Date().toLocaleDateString()}`;
 
                 <button 
                   onClick={() => {
-                    const message = encodeURIComponent("👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: https://memestake.com?ref=ABC123 Join: https://t.me/memestake_group");
-                    window.open(`https://www.facebook.com/sharer/sharer.php?u=https://memestake.com?ref=ABC123&quote=${message}`, '_blank');
+                    const message = encodeURIComponent(`👋 Hello! You are invited to join MemeStake - The ultimate opportunity! 💰 Get 500 FREE MEMES tokens! 🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity! Use my referral link: ${referralLink} Join: https://t.me/memestake_group`);
+                    window.open(`https://www.facebook.com/sharer/sharer.php?u=${referralLink}&quote=${message}`, '_blank');
                   }}
                   className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
                 >
@@ -1238,7 +1262,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
 
                 <button 
                   onClick={() => {
-                    navigator.clipboard.writeText("👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: https://memestake.com?ref=ABC123\nJoin our Telegram group: https://t.me/memestake_group");
+                    navigator.clipboard.writeText(`👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens in our exclusive airdrop\n🚀 Have you missed meme opportunities before? Don't wait - it's your opportunity!\n🎯 Complete simple social tasks to claim your referral tokens\n📈 Stake, earn, and grow with the future of DeFi\n👥 Join 47K+ community members in our Telegram group\n\nDon't miss this opportunity! Use my referral link: ${referralLink}\nJoin our Telegram group: https://t.me/memestake_group`);
                     alert('Message copied to clipboard!');
                   }}
                   className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
@@ -1249,7 +1273,8 @@ Last Updated: ${new Date().toLocaleDateString()}`;
 
                 <button 
                   onClick={() => {
-                    alert('Instagram sharing requires the mobile app. Copy the message above and share manually on Instagram!');
+                    navigator.clipboard.writeText(`👋 Hello! You are invited to join MemeStake - The ultimate opportunity!\n💰 Get 500 FREE MEMES tokens! Use my referral link: ${referralLink}\nJoin: https://t.me/memestake_group`);
+                    alert('Message copied for Instagram! Paste it in your Instagram story or post.');
                   }}
                   className="flex flex-col items-center p-3 sm:p-4 bg-yellow-500/20 border border-yellow-400/30 rounded-xl hover:bg-yellow-500/30 transition-all duration-300"
                 >
