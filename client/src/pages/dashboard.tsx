@@ -208,8 +208,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
   };
 
   const handleCopyContract = useCallback(() => {
-    navigator.clipboard.writeText(MEMES_CONTRACT_ADDRESS);
-    alert("Contract address copied!");
+    const REFERRAL_CONTRACT_ADDRESS = "0x90950A338595dD5438F71839f01a882632a54587";
+    navigator.clipboard.writeText(REFERRAL_CONTRACT_ADDRESS);
+    alert("Smart contract address copied!");
   }, []);
 
   const handleClaimAirdrop = useCallback(async () => {
@@ -889,7 +890,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
               <div className="text-white font-semibold mb-3">Contract Address</div>
               <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-2xl mx-auto">
                 <div className="flex-1 px-3 sm:px-4 py-3 bg-slate-800/50 rounded-xl border border-gray-500/30 text-gray-300 text-xs sm:text-sm font-mono text-center break-all">
-                  0xAbCdEf1234567890AbCdEf1234567890AbCdEf12
+                  0x90950A338595dD5438F71839f01a882632a54587
                 </div>
                 <button 
                   onClick={handleCopyContract}
