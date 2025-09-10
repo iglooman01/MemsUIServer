@@ -543,7 +543,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                         className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-black font-bold rounded-xl transition-all duration-300"
                         data-testid="button-claim-airdrop"
                       >
-                        🚀 Claim Airdrop
+                        🚀 Claim Your Airdrop Tokens
                       </button>
                     )}
                   </div>
