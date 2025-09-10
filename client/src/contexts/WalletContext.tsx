@@ -51,8 +51,8 @@ export function WalletProvider({ children }: WalletProviderProps) {
   const [provider, setProvider] = useState<BrowserProvider | null>(null);
   const [showWalletModal, setShowWalletModal] = useState(false);
   
-  // Network state
-  const [currentNetwork, setCurrentNetwork] = useState<BSCNetwork>(BSCNetwork.MAINNET);
+  // Network state - Default to testnet since contract is deployed there
+  const [currentNetwork, setCurrentNetwork] = useState<BSCNetwork>(BSCNetwork.TESTNET);
   
   // BSCScan state
   const [bnbBalance, setBnbBalance] = useState<string | null>(null);
