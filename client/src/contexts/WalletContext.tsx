@@ -107,7 +107,9 @@ export function WalletProvider({ children }: WalletProviderProps) {
   // Listen for account and network changes
   useEffect(() => {
     if (typeof window !== 'undefined' && window.ethereum) {
-      const handleAccountsChanged = (accounts: string[]) => {
+      const handleAccountsChanged = async (accounts: string[]) => {
+        console.log('accountsChanged event triggered with accounts:', accounts);
+        
         if (accounts.length === 0) {
           console.log('Wallet disconnected');
           disconnectWallet();
@@ -116,8 +118,18 @@ export function WalletProvider({ children }: WalletProviderProps) {
           setWalletAddress(accounts[0]);
           
           // Update provider with new account
-          const newProvider = new ethers.BrowserProvider(window.ethereum);
-          setProvider(newProvider);
+          try {
+            const newProvider = new ethers.BrowserProvider(window.ethereum);
+            setProvider(newProvider);
+            
+            // Clear previous data
+            setBnbBalance(null);
+            setTokenBalances([]);
+            setReferralData(null);
+            setIsContractInitialized(false);
+          } catch (error) {
+            console.error('Error updating provider after account change:', error);
+          }
         }
       };
 
@@ -132,20 +144,59 @@ export function WalletProvider({ children }: WalletProviderProps) {
         }
         // Refresh provider after network change
         if (window.ethereum) {
-          const newProvider = new ethers.BrowserProvider(window.ethereum);
-          setProvider(newProvider);
+          try {
+            const newProvider = new ethers.BrowserProvider(window.ethereum);
+            setProvider(newProvider);
+          } catch (error) {
+            console.error('Error updating provider after network change:', error);
+          }
         }
       };
 
+      // Add event listeners
       window.ethereum.on('accountsChanged', handleAccountsChanged);
       window.ethereum.on('chainChanged', handleChainChanged);
 
+      console.log('Event listeners registered for accountsChanged and chainChanged');
+
       return () => {
-        window.ethereum.removeListener('accountsChanged', handleAccountsChanged);
-        window.ethereum.removeListener('chainChanged', handleChainChanged);
+        if (window.ethereum) {
+          window.ethereum.removeListener('accountsChanged', handleAccountsChanged);
+          window.ethereum.removeListener('chainChanged', handleChainChanged);
+          console.log('Event listeners removed');
+        }
       };
     }
   }, []);
+
+  // Manual refresh current accounts (fallback for when events don't fire)
+  const refreshCurrentAccount = async () => {
+    if (typeof window !== 'undefined' && window.ethereum) {
+      try {
+        const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+        console.log('Manual account refresh - current accounts:', accounts);
+        
+        if (accounts.length > 0 && accounts[0] !== walletAddress) {
+          console.log('Account changed detected during manual refresh:', accounts[0]);
+          setWalletAddress(accounts[0]);
+          
+          const newProvider = new ethers.BrowserProvider(window.ethereum);
+          setProvider(newProvider);
+          
+          // Clear previous data
+          setBnbBalance(null);
+          setTokenBalances([]);
+          setReferralData(null);
+          setIsContractInitialized(false);
+        } else if (accounts.length === 0 && walletAddress) {
+          console.log('Wallet disconnected detected during manual refresh');
+          disconnectWallet();
+        }
+      } catch (error) {
+        console.error('Error during manual account refresh:', error);
+      }
+    }
+  };
 
   // Auto-refresh balances when wallet connects or network changes
   useEffect(() => {
@@ -153,6 +204,15 @@ export function WalletProvider({ children }: WalletProviderProps) {
       refreshBalances();
     }
   }, [walletAddress, currentNetwork, isConnected, isApiKeyConfigured]);
+
+  // Periodically check for account changes (backup for unreliable events)
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.ethereum) {
+      const interval = setInterval(refreshCurrentAccount, 2000); // Check every 2 seconds
+      
+      return () => clearInterval(interval);
+    }
+  }, [walletAddress]);
 
   // Initialize contract when wallet connects and network changes
   useEffect(() => {
