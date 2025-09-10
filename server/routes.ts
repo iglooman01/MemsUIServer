@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { eq } from "drizzle-orm";
-import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema, insertAirdropListSchema, airdropList } from "@shared/schema";
+import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema, insertAirdropListSchema, users, airdropList } from "@shared/schema";
 import { sendOtpEmail } from "./services/emailService";
 import { z } from "zod";
 
@@ -40,6 +40,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
           referralCode,
           isEmailVerified: false,
         });
+        
+        // Also persist to database for testing/debugging
+        try {
+          await db.insert(users).values({
+            id: user.id,
+            email: user.email,
+            referralCode: user.referralCode,
+            isEmailVerified: false,
+            createdAt: user.createdAt,
+          });
+          console.log(`User ${email} persisted to database`);
+        } catch (error) {
+          console.error("Error persisting user to database:", error);
+        }
       }
 
       const otpCode = generateOTP();
@@ -124,6 +138,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
         await storage.updateUser(user.id, {
           referredBy: req.body.referrer
         });
+        
+        // Also update in database
+        try {
+          await db.update(users)
+            .set({ referredBy: req.body.referrer })
+            .where(eq(users.id, user.id));
+          console.log(`Referrer ${req.body.referrer} updated for user ${user.email}`);
+        } catch (error) {
+          console.error("Error updating referrer in database:", error);
+        }
+      }
+      
+      // Update email verification status in database too
+      if (updatedUser) {
+        try {
+          await db.update(users)
+            .set({ 
+              isEmailVerified: true,
+              emailVerifiedAt: updatedUser.emailVerifiedAt
+            })
+            .where(eq(users.id, user.id));
+          console.log(`Email verification updated in database for ${user.email}`);
+        } catch (error) {
+          console.error("Error updating email verification in database:", error);
+        }
       }
 
       res.json({ message: "Email verified successfully", user: updatedUser });

@@ -29,6 +29,10 @@ export default function Dashboard() {
   const [isLoadingVerification, setIsLoadingVerification] = useState(false);
   const [otpError, setOtpError] = useState("");
   const [verificationError, setVerificationError] = useState("");
+  
+  // Get referrer from URL query parameter
+  const [referrerWallet, setReferrerWallet] = useState<string | null>(null);
+  
   const [countdown, setCountdown] = useState({ days: 84, hours: 3, minutes: 0, seconds: 5 });
   const [airdropTotal, setAirdropTotal] = useState(47832);
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -134,6 +138,16 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     return () => clearInterval(timer);
   }, []);
 
+  // Get referrer from URL query parameter on page load
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const ref = urlParams.get('ref');
+    if (ref) {
+      setReferrerWallet(ref);
+      console.log('Referrer wallet from URL:', ref);
+    }
+  }, []);
+
   // Optimized: Single interval for airdrop total updates
   useEffect(() => {
     const interval = setInterval(() => {
@@ -179,7 +193,13 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     setVerificationError("");
     
     try {
-      await apiRequest("POST", "/api/auth/verify-otp", { email, otp });
+      const requestBody: { email: string; otp: string; referrer?: string } = { email, otp };
+      // Add referrer wallet address if available
+      if (referrerWallet) {
+        requestBody.referrer = referrerWallet;
+      }
+      
+      await apiRequest("POST", "/api/auth/verify-otp", requestBody);
       setEmailVerified(true);
       setOtpSent(false);
       alert("Email verified successfully!");
