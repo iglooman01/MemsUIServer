@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 import { ethers, BrowserProvider } from "ethers";
 import { ArrowRight } from "lucide-react";
 import { bscScanService, BSCNetwork, BSC_NETWORKS, TokenBalance, Transaction } from "@/lib/bscscan";
+import { contractService, ReferralData } from "@/lib/contract";
 
 interface WalletContextType {
   walletAddress: string | null;
@@ -23,6 +24,11 @@ interface WalletContextType {
   refreshBalances: () => Promise<void>;
   getTransactions: (limit?: number) => Promise<Transaction[]>;
   isApiKeyConfigured: boolean;
+  // Contract integration
+  referralData: ReferralData | null;
+  isLoadingContract: boolean;
+  refreshContractData: () => Promise<void>;
+  isContractInitialized: boolean;
 }
 
 const WalletContext = createContext<WalletContextType | undefined>(undefined);
@@ -52,6 +58,11 @@ export function WalletProvider({ children }: WalletProviderProps) {
   const [bnbBalance, setBnbBalance] = useState<string | null>(null);
   const [tokenBalances, setTokenBalances] = useState<TokenBalance[]>([]);
   const [isLoadingBalances, setIsLoadingBalances] = useState(false);
+
+  // Contract state
+  const [referralData, setReferralData] = useState<ReferralData | null>(null);
+  const [isLoadingContract, setIsLoadingContract] = useState(false);
+  const [isContractInitialized, setIsContractInitialized] = useState(false);
 
   const isConnected = !!walletAddress;
   const isApiKeyConfigured = bscScanService.isApiKeyConfigured();
@@ -110,6 +121,48 @@ export function WalletProvider({ children }: WalletProviderProps) {
       refreshBalances();
     }
   }, [walletAddress, currentNetwork, isConnected, isApiKeyConfigured]);
+
+  // Initialize contract when wallet connects and network changes
+  useEffect(() => {
+    if (isConnected && provider) {
+      initializeContract();
+    }
+  }, [isConnected, provider, currentNetwork]);
+
+  // Initialize the smart contract
+  const initializeContract = async () => {
+    if (!provider) return;
+    
+    try {
+      await contractService.initialize(provider, currentNetwork);
+      setIsContractInitialized(true);
+      
+      // Refresh contract data after initialization
+      if (walletAddress) {
+        await refreshContractData();
+      }
+    } catch (error) {
+      console.error('Error initializing contract:', error);
+      setIsContractInitialized(false);
+    }
+  };
+
+  // Refresh contract data
+  const refreshContractData = async () => {
+    if (!walletAddress || !isContractInitialized) return;
+    
+    setIsLoadingContract(true);
+    
+    try {
+      const data = await contractService.getReferralData(walletAddress);
+      setReferralData(data);
+    } catch (error) {
+      console.error('Error fetching contract data:', error);
+      setReferralData(null);
+    } finally {
+      setIsLoadingContract(false);
+    }
+  };
 
   // Network switching function
   const switchNetwork = async (network: BSCNetwork) => {
@@ -272,6 +325,11 @@ export function WalletProvider({ children }: WalletProviderProps) {
     refreshBalances,
     getTransactions,
     isApiKeyConfigured,
+    // Contract integration
+    referralData,
+    isLoadingContract,
+    refreshContractData,
+    isContractInitialized,
   };
 
   return (
