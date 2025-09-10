@@ -10,9 +10,15 @@ import {
   type StakingPool,
   type InsertStakingPool,
   type UserStake,
-  type InsertUserStake
+  type InsertUserStake,
+  type AirdropList,
+  type InsertAirdropList,
+  airdropList
 } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // User operations
@@ -46,6 +52,11 @@ export interface IStorage {
 
   // Referral operations
   getReferralCount(referralCode: string): Promise<number>;
+
+  // Airdrop list operations
+  createAirdropListEntry(entry: InsertAirdropList): Promise<AirdropList>;
+  getAirdropListByWallet(userWallet: string): Promise<AirdropList | undefined>;
+  getAirdropListByEmail(emailAdd: string): Promise<AirdropList | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -55,6 +66,8 @@ export class MemStorage implements IStorage {
   private airdrops: Map<string, Airdrop>;
   private stakingPools: Map<string, StakingPool>;
   private userStakes: Map<string, UserStake>;
+  private airdropList: Map<string, AirdropList>;
+  private db: any;
 
   constructor() {
     this.users = new Map();
@@ -63,6 +76,11 @@ export class MemStorage implements IStorage {
     this.airdrops = new Map();
     this.stakingPools = new Map();
     this.userStakes = new Map();
+    this.airdropList = new Map();
+
+    // Initialize database connection for airdrop_list operations
+    const sql = neon(process.env.DATABASE_URL!);
+    this.db = drizzle(sql);
 
     // Initialize with default tasks
     this.initializeDefaultData();
@@ -308,6 +326,69 @@ export class MemStorage implements IStorage {
   async getReferralCount(referralCode: string): Promise<number> {
     return Array.from(this.users.values())
       .filter(user => user.referredBy === referralCode).length;
+  }
+
+  // Airdrop list operations - Use database instead of memory
+  async createAirdropListEntry(insertEntry: InsertAirdropList): Promise<AirdropList> {
+    try {
+      // Check if entry already exists
+      const existing = await this.db
+        .select()
+        .from(airdropList)
+        .where(eq(airdropList.userWallet, insertEntry.userWallet))
+        .limit(1);
+
+      if (existing.length > 0) {
+        // Return existing entry if wallet already exists
+        return existing[0];
+      }
+
+      // Insert new entry
+      const [newEntry] = await this.db
+        .insert(airdropList)
+        .values({
+          emailAdd: insertEntry.emailAdd,
+          userWallet: insertEntry.userWallet,
+          referrer: insertEntry.referrer || null,
+          exported: insertEntry.exported || false,
+        })
+        .returning();
+
+      return newEntry;
+    } catch (error) {
+      console.error("Error creating airdrop list entry:", error);
+      throw error;
+    }
+  }
+
+  async getAirdropListByWallet(userWallet: string): Promise<AirdropList | undefined> {
+    try {
+      const result = await this.db
+        .select()
+        .from(airdropList)
+        .where(eq(airdropList.userWallet, userWallet))
+        .limit(1);
+
+      return result.length > 0 ? result[0] : undefined;
+    } catch (error) {
+      console.error("Error getting airdrop list by wallet:", error);
+      return undefined;
+    }
+  }
+
+  async getAirdropListByEmail(emailAdd: string): Promise<AirdropList | undefined> {
+    try {
+      const result = await this.db
+        .select()
+        .from(airdropList)
+        .where(eq(airdropList.emailAdd, emailAdd))
+        .limit(1);
+
+      return result.length > 0 ? result[0] : undefined;
+    } catch (error) {
+      console.error("Error getting airdrop list by email:", error);
+      return undefined;
+    }
   }
 }
 

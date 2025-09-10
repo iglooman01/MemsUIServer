@@ -1,9 +1,16 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema } from "@shared/schema";
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
+import { eq } from "drizzle-orm";
+import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema, insertAirdropListSchema, airdropList } from "@shared/schema";
 import { sendOtpEmail } from "./services/emailService";
 import { z } from "zod";
+
+// Initialize database connection
+const sql = neon(process.env.DATABASE_URL!);
+const db = drizzle(sql);
 
 function generateOTP(): string {
   return Math.floor(100000 + Math.random() * 900000).toString();
@@ -112,6 +119,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      // Store referrer in user record for later use when wallet is connected
+      if (req.body.referrer && updatedUser && !updatedUser.referredBy) {
+        await storage.updateUser(user.id, {
+          referredBy: req.body.referrer
+        });
+      }
+
       res.json({ message: "Email verified successfully", user: updatedUser });
     } catch (error) {
       res.status(500).json({ error: "Failed to verify OTP" });
@@ -128,6 +142,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(user);
     } catch (error) {
       res.status(500).json({ error: "Failed to get user" });
+    }
+  });
+
+  // Update user wallet address
+  app.post("/api/users/:userId/wallet", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const { walletAddress } = req.body;
+      
+      if (!walletAddress) {
+        return res.status(400).json({ error: "Wallet address is required" });
+      }
+
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      if (!user.isEmailVerified) {
+        return res.status(400).json({ error: "Email must be verified first" });
+      }
+
+      // Update user wallet address
+      const updatedUser = await storage.updateUser(userId, { walletAddress });
+      
+      if (updatedUser) {
+        // Create airdrop list entry when wallet is connected
+        try {
+          await storage.createAirdropListEntry({
+            emailAdd: updatedUser.email,
+            userWallet: walletAddress,
+            referrer: updatedUser.referredBy || null,
+            exported: false,
+          });
+          console.log(`Added airdrop_list entry for ${updatedUser.email} with wallet ${walletAddress}`);
+        } catch (error) {
+          console.error("Error adding to airdrop_list:", error);
+          // Don't fail the entire wallet update process
+        }
+      }
+
+      res.json({ message: "Wallet address updated successfully", user: updatedUser });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update wallet address" });
     }
   });
 
