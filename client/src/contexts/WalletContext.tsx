@@ -34,6 +34,8 @@ interface WalletContextType {
   claimComm: () => Promise<ethers.TransactionResponse>;
   isClaimingAirdrop: boolean;
   isClaimingComm: boolean;
+  // Manual refresh
+  forceRefreshAccount: () => Promise<void>;
 }
 
 const WalletContext = createContext<WalletContextType | undefined>(undefined);
@@ -174,10 +176,9 @@ export function WalletProvider({ children }: WalletProviderProps) {
     if (typeof window !== 'undefined' && window.ethereum) {
       try {
         const accounts = await window.ethereum.request({ method: 'eth_accounts' });
-        console.log('Manual account refresh - current accounts:', accounts);
         
         if (accounts.length > 0 && accounts[0] !== walletAddress) {
-          console.log('Account changed detected during manual refresh:', accounts[0]);
+          console.log('🔄 Account changed detected during manual refresh from', walletAddress, 'to', accounts[0]);
           setWalletAddress(accounts[0]);
           
           const newProvider = new ethers.BrowserProvider(window.ethereum);
@@ -189,7 +190,7 @@ export function WalletProvider({ children }: WalletProviderProps) {
           setReferralData(null);
           setIsContractInitialized(false);
         } else if (accounts.length === 0 && walletAddress) {
-          console.log('Wallet disconnected detected during manual refresh');
+          console.log('❌ Wallet disconnected detected during manual refresh');
           disconnectWallet();
         }
       } catch (error) {
@@ -204,6 +205,40 @@ export function WalletProvider({ children }: WalletProviderProps) {
       refreshBalances();
     }
   }, [walletAddress, currentNetwork, isConnected, isApiKeyConfigured]);
+
+  // Force manual account refresh (for UI button)
+  const forceRefreshAccount = async () => {
+    console.log('🔍 Force refreshing accounts - Current wallet:', walletAddress);
+    if (typeof window !== 'undefined' && window.ethereum) {
+      try {
+        const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+        console.log('🔍 All accounts from wallet:', accounts);
+        
+        if (accounts.length > 0) {
+          if (accounts[0] !== walletAddress) {
+            console.log('🔄 FORCE: Account changed from', walletAddress, 'to', accounts[0]);
+            setWalletAddress(accounts[0]);
+            
+            const newProvider = new ethers.BrowserProvider(window.ethereum);
+            setProvider(newProvider);
+            
+            // Clear previous data
+            setBnbBalance(null);
+            setTokenBalances([]);
+            setReferralData(null);
+            setIsContractInitialized(false);
+          } else {
+            console.log('✅ Account is already up to date:', accounts[0]);
+          }
+        } else {
+          console.log('❌ No accounts found');
+          disconnectWallet();
+        }
+      } catch (error) {
+        console.error('Error during force account refresh:', error);
+      }
+    }
+  };
 
   // Periodically check for account changes (backup for unreliable events)
   useEffect(() => {
@@ -481,6 +516,8 @@ export function WalletProvider({ children }: WalletProviderProps) {
     claimComm,
     isClaimingAirdrop,
     isClaimingComm,
+    // Manual refresh
+    forceRefreshAccount,
   };
 
   return (

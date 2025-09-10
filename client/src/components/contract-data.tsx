@@ -8,6 +8,7 @@ export function ContractData() {
   const { 
     isConnected, 
     currentNetwork,
+    walletAddress,
     referralData, 
     isLoadingContract, 
     refreshContractData,
@@ -16,7 +17,8 @@ export function ContractData() {
     claimAirdrop,
     claimComm,
     isClaimingAirdrop,
-    isClaimingComm
+    isClaimingComm,
+    forceRefreshAccount
   } = useWallet();
 
   const [claimMessage, setClaimMessage] = useState<string>("");
@@ -101,6 +103,14 @@ export function ContractData() {
             <div className="text-xs text-gray-400 bg-white/10 px-2 py-1 rounded">
               BSC Testnet
             </div>
+            <button
+              onClick={forceRefreshAccount}
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors text-blue-400 hover:text-blue-300"
+              title="Force refresh wallet account"
+              data-testid="button-force-refresh-account"
+            >
+              <RefreshCw className="w-4 h-4" />
+            </button>
             <button
               onClick={refreshContractData}
               disabled={isLoadingContract || !isContractInitialized}
@@ -216,7 +226,13 @@ export function ContractData() {
         )}
 
         {/* Contract Info */}
-        <div className="mt-4 pt-4 border-t border-white/10">
+        <div className="mt-4 pt-4 border-t border-white/10 space-y-2">
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-gray-400">Your Wallet:</span>
+            <span className="text-white font-mono text-xs" data-testid="text-current-wallet">
+              {walletAddress ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}` : 'Not connected'}
+            </span>
+          </div>
           <div className="flex items-center justify-between text-sm">
             <span className="text-gray-400">Contract Address:</span>
             <button
