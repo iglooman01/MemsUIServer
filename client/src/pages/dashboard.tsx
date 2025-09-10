@@ -31,7 +31,7 @@ export default function Dashboard() {
   
   // Generate referral link based on wallet address
   const referralCode = walletAddress ? walletAddress.slice(-6).toUpperCase() : "ABC123";
-  const referralLink = `https://memestake.com?ref=${referralCode}`;
+  const referralLink = `https://memestake.com/dashboard?ref=${walletAddress || referralCode}`;
 
   const downloadPrivacyPolicy = () => {
     const content = `MEMESTAKE PRIVACY POLICY
