@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { useWallet } from "@/contexts/WalletContext";
 import { BSCNetwork } from "@/lib/bscscan";
 import { REFERRAL_CONTRACT_ADDRESS } from "@/lib/contract";
-import { Users, Coins, RefreshCw, ExternalLink, AlertTriangle, Network } from "lucide-react";
+import { Users, Coins, RefreshCw, ExternalLink, AlertTriangle, Network, Gift, Trophy } from "lucide-react";
 
 export function ContractData() {
   const { 
@@ -11,8 +12,45 @@ export function ContractData() {
     isLoadingContract, 
     refreshContractData,
     isContractInitialized,
-    switchNetwork
+    switchNetwork,
+    claimAirdrop,
+    claimComm,
+    isClaimingAirdrop,
+    isClaimingComm
   } = useWallet();
+
+  const [claimMessage, setClaimMessage] = useState<string>("");
+  const [claimError, setClaimError] = useState<string>("");
+
+  // Handle airdrop claim
+  const handleClaimAirdrop = async () => {
+    setClaimError("");
+    setClaimMessage("");
+    
+    try {
+      setClaimMessage("Initiating airdrop claim...");
+      const tx = await claimAirdrop();
+      setClaimMessage(`Airdrop claimed successfully! Transaction: ${tx.hash.slice(0, 10)}...`);
+    } catch (error: any) {
+      console.error("Claim airdrop error:", error);
+      setClaimError(error.message || "Failed to claim airdrop");
+    }
+  };
+
+  // Handle commission claim
+  const handleClaimComm = async () => {
+    setClaimError("");
+    setClaimMessage("");
+    
+    try {
+      setClaimMessage("Initiating commission claim...");
+      const tx = await claimComm();
+      setClaimMessage(`Commission claimed successfully! Transaction: ${tx.hash.slice(0, 10)}...`);
+    } catch (error: any) {
+      console.error("Claim commission error:", error);
+      setClaimError(error.message || "Failed to claim commission");
+    }
+  };
 
   if (!isConnected) {
     return (
@@ -117,6 +155,63 @@ export function ContractData() {
               </div>
               <div className="text-xs text-gray-500">Tokens earned from referrals</div>
             </div>
+          </div>
+        )}
+
+        {/* Claim Buttons */}
+        {isContractInitialized && !isLoadingContract && (
+          <div className="mt-6 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Claim Airdrop Button */}
+              <button
+                onClick={handleClaimAirdrop}
+                disabled={isClaimingAirdrop || isClaimingComm}
+                className="w-full p-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
+                data-testid="button-claim-airdrop"
+              >
+                {isClaimingAirdrop ? (
+                  <RefreshCw className="w-5 h-5 animate-spin" />
+                ) : (
+                  <Gift className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                )}
+                <span className="font-medium">
+                  {isClaimingAirdrop ? "Claiming..." : "Claim Airdrop"}
+                </span>
+              </button>
+
+              {/* Claim Commission Button */}
+              <button
+                onClick={handleClaimComm}
+                disabled={isClaimingAirdrop || isClaimingComm}
+                className="w-full p-4 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
+                data-testid="button-claim-commission"
+              >
+                {isClaimingComm ? (
+                  <RefreshCw className="w-5 h-5 animate-spin" />
+                ) : (
+                  <Trophy className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                )}
+                <span className="font-medium">
+                  {isClaimingComm ? "Claiming..." : "Claim Commission"}
+                </span>
+              </button>
+            </div>
+
+            {/* Success/Error Messages */}
+            {(claimMessage || claimError) && (
+              <div className="mt-4">
+                {claimMessage && (
+                  <div className="p-3 bg-green-500/20 border border-green-500/40 rounded-lg text-green-400 text-sm" data-testid="text-claim-success">
+                    {claimMessage}
+                  </div>
+                )}
+                {claimError && (
+                  <div className="p-3 bg-red-500/20 border border-red-500/40 rounded-lg text-red-400 text-sm" data-testid="text-claim-error">
+                    {claimError}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
