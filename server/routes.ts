@@ -231,7 +231,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         referralCode: user.referralCode,
         referralCount,
         referralEarnings,
-        referralLink: `${process.env.FRONTEND_URL || 'http://localhost:5000'}/?ref=${user.referralCode}`,
+        referralLink: `${process.env.FRONTEND_URL || 'http://localhost:5000'}/dashboard?ref=${user.walletAddress || user.referralCode}`,
       });
     } catch (error) {
       res.status(500).json({ error: "Failed to get referral stats" });
