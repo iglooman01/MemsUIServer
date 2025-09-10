@@ -1,0 +1,26 @@
+SENDGRID_API_KEY environment variable not set. Email sending will be disabled.
+5:58:57 AM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+6:06:36 AM [vite] hmr update /src/contexts/WalletContext.tsx, /src/index.css?v=V_26_gmwBOU2bHcAMU77e
+6:06:38 AM [vite] hmr invalidate /src/contexts/WalletContext.tsx Could not Fast Refresh ("useWallet" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+6:06:38 AM [vite] hmr update /src/App.tsx?v=V_26_gmwBOU2bHcAMU77e, /src/index.css?v=V_26_gmwBOU2bHcAMU77e, /src/components/navbar.tsx, /src/pages/landing.tsx, /src/pages/dashboard.tsx, /src/components/network-switcher.tsx, /src/components/wallet-balance.tsx, /src/components/contract-data.tsx
+6:06:59 AM [vite] hmr update /src/contexts/WalletContext.tsx, /src/index.css?v=V_26_gmwBOU2bHcAMU77e
+6:07:01 AM [vite] hmr invalidate /src/contexts/WalletContext.tsx Could not Fast Refresh ("useWallet" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+6:07:01 AM [vite] hmr update /src/App.tsx?v=V_26_gmwBOU2bHcAMU77e, /src/index.css?v=V_26_gmwBOU2bHcAMU77e, /src/components/navbar.tsx, /src/pages/landing.tsx, /src/pages/dashboard.tsx, /src/components/network-switcher.tsx, /src/components/wallet-balance.tsx, /src/components/contract-data.tsx
+6:12:40 AM [vite] hmr update /src/contexts/WalletContext.tsx, /src/index.css?v=V_26_gmwBOU2bHcAMU77e
+6:12:42 AM [vite] hmr invalidate /src/contexts/WalletContext.tsx Could not Fast Refresh ("useWallet" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+6:12:42 AM [vite] hmr update /src/App.tsx?v=V_26_gmwBOU2bHcAMU77e, /src/index.css?v=V_26_gmwBOU2bHcAMU77e, /src/components/navbar.tsx, /src/pages/landing.tsx, /src/pages/dashboard.tsx, /src/components/network-switcher.tsx, /src/components/wallet-balance.tsx, /src/components/contract-data.tsx
+6:12:53 AM [vite] hmr update /src/contexts/WalletContext.tsx, /src/index.css?v=V_26_gmwBOU2bHcAMU77e
+6:12:55 AM [vite] hmr invalidate /src/contexts/WalletContext.tsx Could not Fast Refresh ("useWallet" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+6:12:55 AM [vite] hmr update /src/App.tsx?v=V_26_gmwBOU2bHcAMU77e, /src/index.css?v=V_26_gmwBOU2bHcAMU77e, /src/components/navbar.tsx, /src/pages/landing.tsx, /src/pages/dashboard.tsx, /src/components/network-switcher.tsx, /src/components/wallet-balance.tsx, /src/components/contract-data.tsx
+6:13:07 AM [vite] hmr update /src/contexts/WalletContext.tsx, /src/index.css?v=V_26_gmwBOU2bHcAMU77e
+6:13:08 AM [vite] hmr invalidate /src/contexts/WalletContext.tsx Could not Fast Refresh ("useWallet" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+6:13:08 AM [vite] hmr update /src/App.tsx?v=V_26_gmwBOU2bHcAMU77e, /src/index.css?v=V_26_gmwBOU2bHcAMU77e, /src/components/navbar.tsx, /src/pages/landing.tsx, /src/pages/dashboard.tsx, /src/components/network-switcher.tsx, /src/components/wallet-balance.tsx, /src/components/contract-data.tsx
+6:13:08 AM [vite] hmr update /src/contexts/WalletContext.tsx, /src/index.css?v=V_26_gmwBOU2bHcAMU77e
+6:13:10 AM [vite] hmr invalidate /src/contexts/WalletContext.tsx Could not Fast Refresh ("useWallet" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+6:13:10 AM [vite] hmr update /src/App.tsx?v=V_26_gmwBOU2bHcAMU77e, /src/index.css?v=V_26_gmwBOU2bHcAMU77e, /src/components/navbar.tsx, /src/pages/landing.tsx, /src/pages/dashboard.tsx, /src/components/network-switcher.tsx, /src/components/wallet-balance.tsx, /src/components/contract-data.tsx
+6:13:16 AM [vite] hmr update /src/components/contract-data.tsx, /src/index.css?v=V_26_gmwBOU2bHcAMU77e
+6:13:22 AM [vite] hmr update /src/components/contract-data.tsx, /src/index.css?v=V_26_gmwBOU2bHcAMU77e (x2)
+6:13:28 AM [vite] hmr update /src/components/contract-data.tsx, /src/index.css?v=V_26_gmwBOU2bHcAMU77e (x3)
