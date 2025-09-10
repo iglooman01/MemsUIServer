@@ -19,6 +19,20 @@ export const REFERRAL_CONTRACT_ABI = [
     "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
     "stateMutability": "view",
     "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "claimAirdrop",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "claimComm",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   }
 ];
 
@@ -113,6 +127,46 @@ class ContractService {
   // Get contract address
   getContractAddress(): string {
     return REFERRAL_CONTRACT_ADDRESS;
+  }
+
+  // Claim airdrop tokens
+  async claimAirdrop(): Promise<ethers.TransactionResponse> {
+    if (!this.contract || !this.provider) {
+      throw new Error("Contract not initialized");
+    }
+
+    try {
+      const signer = await this.provider.getSigner();
+      const contractWithSigner = this.contract.connect(signer);
+      
+      const tx = await contractWithSigner.getFunction("claimAirdrop")();
+      console.log("Claim airdrop transaction submitted:", tx.hash);
+      
+      return tx;
+    } catch (error) {
+      console.error("Error claiming airdrop:", error);
+      throw error;
+    }
+  }
+
+  // Claim commission/referral rewards
+  async claimComm(): Promise<ethers.TransactionResponse> {
+    if (!this.contract || !this.provider) {
+      throw new Error("Contract not initialized");
+    }
+
+    try {
+      const signer = await this.provider.getSigner();
+      const contractWithSigner = this.contract.connect(signer);
+      
+      const tx = await contractWithSigner.getFunction("claimComm")();
+      console.log("Claim commission transaction submitted:", tx.hash);
+      
+      return tx;
+    } catch (error) {
+      console.error("Error claiming commission:", error);
+      throw error;
+    }
   }
 
   // Format large numbers with proper decimals
