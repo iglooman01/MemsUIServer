@@ -29,6 +29,11 @@ interface WalletContextType {
   isLoadingContract: boolean;
   refreshContractData: () => Promise<void>;
   isContractInitialized: boolean;
+  // Claim functions
+  claimAirdrop: () => Promise<ethers.TransactionResponse>;
+  claimComm: () => Promise<ethers.TransactionResponse>;
+  isClaimingAirdrop: boolean;
+  isClaimingComm: boolean;
 }
 
 const WalletContext = createContext<WalletContextType | undefined>(undefined);
@@ -63,6 +68,8 @@ export function WalletProvider({ children }: WalletProviderProps) {
   const [referralData, setReferralData] = useState<ReferralData | null>(null);
   const [isLoadingContract, setIsLoadingContract] = useState(false);
   const [isContractInitialized, setIsContractInitialized] = useState(false);
+  const [isClaimingAirdrop, setIsClaimingAirdrop] = useState(false);
+  const [isClaimingComm, setIsClaimingComm] = useState(false);
 
   const isConnected = !!walletAddress;
   const isApiKeyConfigured = bscScanService.isApiKeyConfigured();
@@ -161,6 +168,60 @@ export function WalletProvider({ children }: WalletProviderProps) {
       setReferralData(null);
     } finally {
       setIsLoadingContract(false);
+    }
+  };
+
+  // Claim airdrop function
+  const claimAirdrop = async () => {
+    if (!isContractInitialized) {
+      throw new Error("Contract not initialized");
+    }
+
+    setIsClaimingAirdrop(true);
+    try {
+      const tx = await contractService.claimAirdrop();
+      console.log("Airdrop claim transaction:", tx.hash);
+      
+      // Wait for confirmation
+      await tx.wait();
+      console.log("Airdrop claimed successfully!");
+      
+      // Refresh contract data after successful claim
+      await refreshContractData();
+      
+      return tx;
+    } catch (error) {
+      console.error("Error claiming airdrop:", error);
+      throw error;
+    } finally {
+      setIsClaimingAirdrop(false);
+    }
+  };
+
+  // Claim commission function
+  const claimComm = async () => {
+    if (!isContractInitialized) {
+      throw new Error("Contract not initialized");
+    }
+
+    setIsClaimingComm(true);
+    try {
+      const tx = await contractService.claimComm();
+      console.log("Commission claim transaction:", tx.hash);
+      
+      // Wait for confirmation
+      await tx.wait();
+      console.log("Commission claimed successfully!");
+      
+      // Refresh contract data after successful claim
+      await refreshContractData();
+      
+      return tx;
+    } catch (error) {
+      console.error("Error claiming commission:", error);
+      throw error;
+    } finally {
+      setIsClaimingComm(false);
     }
   };
 
@@ -330,6 +391,11 @@ export function WalletProvider({ children }: WalletProviderProps) {
     isLoadingContract,
     refreshContractData,
     isContractInitialized,
+    // Claim functions
+    claimAirdrop,
+    claimComm,
+    isClaimingAirdrop,
+    isClaimingComm,
   };
 
   return (
