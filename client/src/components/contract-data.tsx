@@ -168,62 +168,6 @@ export function ContractData() {
           </div>
         )}
 
-        {/* Claim Buttons */}
-        {isContractInitialized && !isLoadingContract && (
-          <div className="mt-6 space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Claim Airdrop Button */}
-              <button
-                onClick={handleClaimAirdrop}
-                disabled={isClaimingAirdrop || isClaimingComm}
-                className="w-full p-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
-                data-testid="button-claim-airdrop"
-              >
-                {isClaimingAirdrop ? (
-                  <RefreshCw className="w-5 h-5 animate-spin" />
-                ) : (
-                  <Gift className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                )}
-                <span className="font-medium">
-                  {isClaimingAirdrop ? "Claiming..." : "Claim Airdrop"}
-                </span>
-              </button>
-
-              {/* Claim Commission Button */}
-              <button
-                onClick={handleClaimComm}
-                disabled={isClaimingAirdrop || isClaimingComm}
-                className="w-full p-4 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
-                data-testid="button-claim-commission"
-              >
-                {isClaimingComm ? (
-                  <RefreshCw className="w-5 h-5 animate-spin" />
-                ) : (
-                  <Trophy className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                )}
-                <span className="font-medium">
-                  {isClaimingComm ? "Claiming..." : "Claim Commission"}
-                </span>
-              </button>
-            </div>
-
-            {/* Success/Error Messages */}
-            {(claimMessage || claimError) && (
-              <div className="mt-4">
-                {claimMessage && (
-                  <div className="p-3 bg-green-500/20 border border-green-500/40 rounded-lg text-green-400 text-sm" data-testid="text-claim-success">
-                    {claimMessage}
-                  </div>
-                )}
-                {claimError && (
-                  <div className="p-3 bg-red-500/20 border border-red-500/40 rounded-lg text-red-400 text-sm" data-testid="text-claim-error">
-                    {claimError}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
 
         {/* Contract Info */}
         <div className="mt-4 pt-4 border-t border-white/10 space-y-2">

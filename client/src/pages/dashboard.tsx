@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { ChevronDown, Wallet } from "lucide-react";
+import { ChevronDown, Wallet, RefreshCw, Gift, Trophy } from "lucide-react";
 import { SiTelegram, SiX, SiYoutube, SiDiscord, SiWhatsapp, SiFacebook, SiInstagram } from "react-icons/si";
 import { apiRequest } from "@/lib/queryClient";
 import { useWallet } from "@/contexts/WalletContext";
@@ -8,7 +8,19 @@ import { ContractData } from "@/components/contract-data";
 import communityBg from '@/assets/community-bg.png';
 
 export default function Dashboard() {
-  const { walletAddress, isConnected, connectWallet, isConnecting, referralData, isLoadingContract } = useWallet();
+  const { 
+    walletAddress, 
+    isConnected, 
+    connectWallet, 
+    isConnecting, 
+    referralData, 
+    isLoadingContract,
+    claimAirdrop,
+    claimComm,
+    isClaimingAirdrop,
+    isClaimingComm,
+    isContractInitialized 
+  } = useWallet();
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [emailVerified, setEmailVerified] = useState(false);
@@ -25,6 +37,8 @@ export default function Dashboard() {
   const [holdersAnimating, setHoldersAnimating] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [referralCopied, setReferralCopied] = useState(false);
+  const [claimMessage, setClaimMessage] = useState<string>("");
+  const [claimError, setClaimError] = useState<string>("");
 
   // Real contract address for MEMES token on BNB Chain
   const MEMES_CONTRACT_ADDRESS = "0x742d35cc6633c0532925a3b8d8e4c0c8f5c12edd";
@@ -199,11 +213,34 @@ Last Updated: ${new Date().toLocaleDateString()}`;
   }, []);
 
   const handleClaimAirdrop = useCallback(async () => {
-    if (!isEligible || !walletAddress) return;
+    setClaimMessage("");
+    setClaimError("");
     
-    setAirdropClaimed(true);
-    alert(`🎉 Congratulations! Your airdrop tokens will be sent to: ${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`);
-  }, [isEligible, walletAddress]);
+    try {
+      const tx = await claimAirdrop();
+      setClaimMessage(`Airdrop claim transaction submitted: ${tx.hash}`);
+      console.log("Airdrop claimed successfully:", tx);
+    } catch (error: any) {
+      const errorMessage = error?.reason || error?.message || "Failed to claim airdrop";
+      setClaimError(`Error claiming airdrop: ${errorMessage}`);
+      console.error("Airdrop claim error:", error);
+    }
+  }, [claimAirdrop]);
+
+  const handleClaimComm = useCallback(async () => {
+    setClaimMessage("");
+    setClaimError("");
+    
+    try {
+      const tx = await claimComm();
+      setClaimMessage(`Commission claim transaction submitted: ${tx.hash}`);
+      console.log("Commission claimed successfully:", tx);
+    } catch (error: any) {
+      const errorMessage = error?.reason || error?.message || "Failed to claim commission";
+      setClaimError(`Error claiming commission: ${errorMessage}`);
+      console.error("Commission claim error:", error);
+    }
+  }, [claimComm]);
 
   return (
     <div className="min-h-screen bg-black text-white font-sans overflow-x-hidden">
@@ -492,7 +529,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     )}
                   </div>
               ) : (
-                <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center space-y-2">
+                <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center space-y-4">
                   <p className="text-orange-400 font-medium">
                     Complete your social media tasks{!isConnected && " and connect your wallet"} to claim your airdrop tokens
                   </p>
@@ -500,6 +537,61 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     <p className="text-gray-400 text-sm">
                       🔗 Wallet connection required for token distribution
                     </p>
+                  )}
+                  
+                  {/* Smart Contract Claim Buttons */}
+                  {isConnected && isContractInitialized && !isLoadingContract && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                      {/* Claim Airdrop Button */}
+                      <button
+                        onClick={handleClaimAirdrop}
+                        disabled={isClaimingAirdrop || isClaimingComm}
+                        className="w-full p-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
+                        data-testid="button-claim-airdrop-contract"
+                      >
+                        {isClaimingAirdrop ? (
+                          <RefreshCw className="w-5 h-5 animate-spin" />
+                        ) : (
+                          <Gift className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                        )}
+                        <span className="font-medium">
+                          {isClaimingAirdrop ? "Claiming..." : "Claim Airdrop"}
+                        </span>
+                      </button>
+
+                      {/* Claim Commission Button */}
+                      <button
+                        onClick={handleClaimComm}
+                        disabled={isClaimingAirdrop || isClaimingComm}
+                        className="w-full p-4 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
+                        data-testid="button-claim-commission-contract"
+                      >
+                        {isClaimingComm ? (
+                          <RefreshCw className="w-5 h-5 animate-spin" />
+                        ) : (
+                          <Trophy className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                        )}
+                        <span className="font-medium">
+                          {isClaimingComm ? "Claiming..." : "Claim Commission"}
+                        </span>
+                      </button>
+                    </div>
+                  )}
+                  
+                  {/* Success/Error Messages */}
+                  {(claimMessage || claimError) && (
+                    <div className="mt-4">
+                      {claimMessage && (
+                        <div className="p-3 bg-green-500/20 border border-green-500/40 rounded-lg text-green-400 text-sm" data-testid="text-claim-success">
+                          {claimMessage}
+                        </div>
+                      )}
+                      {claimError && (
+                        <div className="p-3 bg-red-500/20 border border-red-500/40 rounded-lg text-red-400 text-sm" data-testid="text-claim-error">
+                          {claimError}
+                        </div>
+                      )}
+                    </div>
                   )}
                 </div>
               )}
