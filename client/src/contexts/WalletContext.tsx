@@ -86,13 +86,14 @@ export function WalletProvider({ children }: WalletProviderProps) {
     const checkConnection = async () => {
       if (typeof window !== 'undefined' && window.ethereum) {
         try {
-          const provider = new ethers.BrowserProvider(window.ethereum);
-          const accounts = await provider.listAccounts();
+          // Request accounts to check if already connected
+          const accounts = await window.ethereum.request({ method: 'eth_accounts' });
           
           if (accounts.length > 0) {
-            const address = await accounts[0].getAddress();
-            setWalletAddress(address);
+            const provider = new ethers.BrowserProvider(window.ethereum);
+            setWalletAddress(accounts[0]);
             setProvider(provider);
+            console.log('Auto-connected to wallet:', accounts[0]);
           }
         } catch (error) {
           console.error('Error checking wallet connection:', error);
@@ -103,21 +104,45 @@ export function WalletProvider({ children }: WalletProviderProps) {
     checkConnection();
   }, []);
 
-  // Listen for account changes
+  // Listen for account and network changes
   useEffect(() => {
     if (typeof window !== 'undefined' && window.ethereum) {
       const handleAccountsChanged = (accounts: string[]) => {
         if (accounts.length === 0) {
+          console.log('Wallet disconnected');
           disconnectWallet();
         } else {
+          console.log('Account switched to:', accounts[0]);
           setWalletAddress(accounts[0]);
+          
+          // Update provider with new account
+          const newProvider = new ethers.BrowserProvider(window.ethereum);
+          setProvider(newProvider);
+        }
+      };
+
+      const handleChainChanged = (chainId: string) => {
+        console.log('Network changed to chainId:', chainId);
+        // Parse chain ID and update network state
+        const chainIdNum = parseInt(chainId, 16);
+        if (chainIdNum === 97) {
+          setCurrentNetwork(BSCNetwork.TESTNET);
+        } else if (chainIdNum === 56) {
+          setCurrentNetwork(BSCNetwork.MAINNET);
+        }
+        // Refresh provider after network change
+        if (window.ethereum) {
+          const newProvider = new ethers.BrowserProvider(window.ethereum);
+          setProvider(newProvider);
         }
       };
 
       window.ethereum.on('accountsChanged', handleAccountsChanged);
+      window.ethereum.on('chainChanged', handleChainChanged);
 
       return () => {
         window.ethereum.removeListener('accountsChanged', handleAccountsChanged);
+        window.ethereum.removeListener('chainChanged', handleChainChanged);
       };
     }
   }, []);
