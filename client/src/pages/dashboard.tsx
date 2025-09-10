@@ -4,7 +4,6 @@ import { SiTelegram, SiX, SiYoutube, SiDiscord, SiWhatsapp, SiFacebook, SiInstag
 import { apiRequest } from "@/lib/queryClient";
 import { useWallet } from "@/contexts/WalletContext";
 import { WalletBalance } from "@/components/wallet-balance";
-import { ContractData } from "@/components/contract-data";
 import communityBg from '@/assets/community-bg.png';
 
 export default function Dashboard() {
@@ -273,9 +272,8 @@ Last Updated: ${new Date().toLocaleDateString()}`;
 
         {/* Wallet Balance Section - Show if connected */}
         {isConnected && (
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div className="max-w-4xl mx-auto">
             <WalletBalance />
-            <ContractData />
           </div>
         )}
         
