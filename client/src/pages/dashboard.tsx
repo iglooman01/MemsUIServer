@@ -542,7 +542,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   {isConnected && isContractInitialized && !isLoadingContract && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                       {/* Claim Airdrop Button - Only show if userClaimable > 0 */}
-                      {referralData && BigInt(referralData.userClaimable) > 0n && (
+                      {referralData && BigInt(referralData.userClaimable) > BigInt(0) && (
                         <button
                           onClick={handleClaimAirdrop}
                           disabled={isClaimingAirdrop || isClaimingComm}
@@ -561,7 +561,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       )}
 
                       {/* Claim Commission Button - Only show if referralPer > 0 */}
-                      {referralData && BigInt(referralData.referralPer) > 0n && (
+                      {referralData && BigInt(referralData.referralPer) > BigInt(0) && (
                         <button
                           onClick={handleClaimComm}
                           disabled={isClaimingAirdrop || isClaimingComm}
