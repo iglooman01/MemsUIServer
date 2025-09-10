@@ -537,7 +537,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                         </p>
                       </div>
                     )}
-                    {!airdropClaimed && (
+                    {!airdropClaimed && referralData && BigInt(referralData.userClaimable) > BigInt(0) && (
                       <button 
                         onClick={handleClaimAirdrop}
                         className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-black font-bold rounded-xl transition-all duration-300"
