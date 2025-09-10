@@ -8,7 +8,7 @@ import { ContractData } from "@/components/contract-data";
 import communityBg from '@/assets/community-bg.png';
 
 export default function Dashboard() {
-  const { walletAddress, isConnected, connectWallet, isConnecting } = useWallet();
+  const { walletAddress, isConnected, connectWallet, isConnecting, referralData, isLoadingContract } = useWallet();
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [emailVerified, setEmailVerified] = useState(false);
@@ -516,11 +516,15 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div className="text-center">
                       <div className="text-white text-sm mb-1">Your Referrals:</div>
-                      <div className="text-2xl font-bold text-yellow-400">23</div>
+                      <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-count">
+                        {isLoadingContract ? '...' : (referralData?.userReferrals || '0')}
+                      </div>
                     </div>
                     <div className="text-center">
                       <div className="text-white text-sm mb-1">Your Referral Tokens:</div>
-                      <div className="text-2xl font-bold text-yellow-400">1,150</div>
+                      <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-tokens">
+                        {isLoadingContract ? '...' : (referralData?.userReferralTokens ? Number(referralData.userReferralTokens).toLocaleString() : '0')}
+                      </div>
                     </div>
                   </div>
                   
