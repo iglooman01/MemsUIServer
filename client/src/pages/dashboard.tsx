@@ -541,39 +541,43 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   {/* Smart Contract Claim Buttons */}
                   {isConnected && isContractInitialized && !isLoadingContract && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                      {/* Claim Airdrop Button */}
-                      <button
-                        onClick={handleClaimAirdrop}
-                        disabled={isClaimingAirdrop || isClaimingComm}
-                        className="w-full p-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
-                        data-testid="button-claim-airdrop-contract"
-                      >
-                        {isClaimingAirdrop ? (
-                          <RefreshCw className="w-5 h-5 animate-spin" />
-                        ) : (
-                          <Gift className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                        )}
-                        <span className="font-medium">
-                          {isClaimingAirdrop ? "Claiming..." : "Claim Airdrop"}
-                        </span>
-                      </button>
+                      {/* Claim Airdrop Button - Only show if userClaimable > 0 */}
+                      {referralData && BigInt(referralData.userClaimable) > 0n && (
+                        <button
+                          onClick={handleClaimAirdrop}
+                          disabled={isClaimingAirdrop || isClaimingComm}
+                          className="w-full p-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
+                          data-testid="button-claim-airdrop-contract"
+                        >
+                          {isClaimingAirdrop ? (
+                            <RefreshCw className="w-5 h-5 animate-spin" />
+                          ) : (
+                            <Gift className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                          )}
+                          <span className="font-medium">
+                            {isClaimingAirdrop ? "Claiming..." : "Claim Airdrop"}
+                          </span>
+                        </button>
+                      )}
 
-                      {/* Claim Commission Button */}
-                      <button
-                        onClick={handleClaimComm}
-                        disabled={isClaimingAirdrop || isClaimingComm}
-                        className="w-full p-4 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
-                        data-testid="button-claim-commission-contract"
-                      >
-                        {isClaimingComm ? (
-                          <RefreshCw className="w-5 h-5 animate-spin" />
-                        ) : (
-                          <Trophy className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                        )}
-                        <span className="font-medium">
-                          {isClaimingComm ? "Claiming..." : "Claim Commission"}
-                        </span>
-                      </button>
+                      {/* Claim Commission Button - Only show if referralPer > 0 */}
+                      {referralData && BigInt(referralData.referralPer) > 0n && (
+                        <button
+                          onClick={handleClaimComm}
+                          disabled={isClaimingAirdrop || isClaimingComm}
+                          className="w-full p-4 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
+                          data-testid="button-claim-commission-contract"
+                        >
+                          {isClaimingComm ? (
+                            <RefreshCw className="w-5 h-5 animate-spin" />
+                          ) : (
+                            <Trophy className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                          )}
+                          <span className="font-medium">
+                            {isClaimingComm ? "Claiming..." : "Claim Commission"}
+                          </span>
+                        </button>
+                      )}
                     </div>
                   )}
                   

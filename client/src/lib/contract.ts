@@ -89,19 +89,33 @@ class ContractService {
     }
 
     try {
-      // Call all functions in parallel for better performance
-      const [userReferrals, userReferralCol, userClaimable, referralPer] = await Promise.all([
+      // Call core functions that we know exist
+      const [userReferrals, userReferralCol] = await Promise.all([
         this.contract.userReferrals(walletAddress),
-        this.contract.userReferralCol(walletAddress),
-        this.contract.userClaimable(walletAddress),
-        this.contract.referralPer(walletAddress)
+        this.contract.userReferralCol(walletAddress)
       ]);
+
+      // Try to call additional functions with fallback to 0 if they fail
+      let userClaimable = "0";
+      let referralPer = "0";
+
+      try {
+        userClaimable = (await this.contract.userClaimable(walletAddress)).toString();
+      } catch (error) {
+        console.log("userClaimable function not available or failed, defaulting to 0");
+      }
+
+      try {
+        referralPer = (await this.contract.referralPer(walletAddress)).toString();
+      } catch (error) {
+        console.log("referralPer function not available or failed, defaulting to 0");
+      }
 
       return {
         userReferrals: userReferrals.toString(),
         userReferralTokens: userReferralCol.toString(),
-        userClaimable: userClaimable.toString(),
-        referralPer: referralPer.toString()
+        userClaimable,
+        referralPer
       };
     } catch (error) {
       console.error("Error fetching referral data:", error);
@@ -149,8 +163,8 @@ class ContractService {
       const result = await this.contract.userClaimable(walletAddress);
       return result.toString();
     } catch (error) {
-      console.error("Error fetching user claimable:", error);
-      throw error;
+      console.log("userClaimable function not available or failed, defaulting to 0");
+      return "0";
     }
   }
 
@@ -164,8 +178,8 @@ class ContractService {
       const result = await this.contract.referralPer(walletAddress);
       return result.toString();
     } catch (error) {
-      console.error("Error fetching referral per:", error);
-      throw error;
+      console.log("referralPer function not available or failed, defaulting to 0");
+      return "0";
     }
   }
 
