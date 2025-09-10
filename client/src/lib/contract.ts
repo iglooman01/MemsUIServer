@@ -21,6 +21,20 @@ export const REFERRAL_CONTRACT_ABI = [
     "type": "function"
   },
   {
+    "inputs": [{"internalType": "address", "name": "", "type": "address"}],
+    "name": "userClaimable",
+    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{"internalType": "address", "name": "", "type": "address"}],
+    "name": "referralPer",
+    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
     "inputs": [],
     "name": "claimAirdrop",
     "outputs": [],
@@ -39,6 +53,8 @@ export const REFERRAL_CONTRACT_ABI = [
 export interface ReferralData {
   userReferrals: string;
   userReferralTokens: string;
+  userClaimable: string;
+  referralPer: string;
 }
 
 class ContractService {
@@ -73,15 +89,19 @@ class ContractService {
     }
 
     try {
-      // Call both functions in parallel for better performance
-      const [userReferrals, userReferralCol] = await Promise.all([
+      // Call all functions in parallel for better performance
+      const [userReferrals, userReferralCol, userClaimable, referralPer] = await Promise.all([
         this.contract.userReferrals(walletAddress),
-        this.contract.userReferralCol(walletAddress)
+        this.contract.userReferralCol(walletAddress),
+        this.contract.userClaimable(walletAddress),
+        this.contract.referralPer(walletAddress)
       ]);
 
       return {
         userReferrals: userReferrals.toString(),
-        userReferralTokens: userReferralCol.toString()
+        userReferralTokens: userReferralCol.toString(),
+        userClaimable: userClaimable.toString(),
+        referralPer: referralPer.toString()
       };
     } catch (error) {
       console.error("Error fetching referral data:", error);
@@ -115,6 +135,36 @@ class ContractService {
       return result.toString();
     } catch (error) {
       console.error("Error fetching user referral tokens:", error);
+      throw error;
+    }
+  }
+
+  // Get user claimable amount
+  async getUserClaimable(walletAddress: string): Promise<string> {
+    if (!this.contract) {
+      throw new Error("Contract not initialized");
+    }
+
+    try {
+      const result = await this.contract.userClaimable(walletAddress);
+      return result.toString();
+    } catch (error) {
+      console.error("Error fetching user claimable:", error);
+      throw error;
+    }
+  }
+
+  // Get user referral percentage
+  async getReferralPer(walletAddress: string): Promise<string> {
+    if (!this.contract) {
+      throw new Error("Contract not initialized");
+    }
+
+    try {
+      const result = await this.contract.referralPer(walletAddress);
+      return result.toString();
+    } catch (error) {
+      console.error("Error fetching referral per:", error);
       throw error;
     }
   }
