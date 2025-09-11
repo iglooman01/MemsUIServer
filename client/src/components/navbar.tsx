@@ -4,7 +4,6 @@ import { Menu, X, Bell } from "lucide-react";
 import { SiTelegram } from "react-icons/si";
 import logoImage from "@/assets/logo.png";
 import { useWallet } from "@/contexts/WalletContext";
-import { NetworkSwitcher } from "@/components/network-switcher";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -96,7 +95,6 @@ export default function Navbar() {
             
             {isConnected && walletAddress && (
               <div className="flex items-center gap-3">
-                <NetworkSwitcher />
                 <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-1 rounded-lg" data-testid="text-wallet-address">
                   {formatAddress(walletAddress)}
                 </div>
@@ -192,7 +190,6 @@ export default function Navbar() {
               </a>
               {isConnected && walletAddress && (
                 <div className="space-y-3 pt-4 border-t border-white/10">
-                  <NetworkSwitcher />
                   <div className="text-sm text-gray-400 font-mono bg-white/5 px-3 py-2 rounded-lg" data-testid="text-mobile-wallet-address">
                     {formatAddress(walletAddress)}
                   </div>
