@@ -540,7 +540,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                         </p>
                       </div>
                     )}
-                    {!airdropClaimed && isConnected && referralData && BigInt(referralData.userClaimable) > BigInt(0) && (
+                    {!airdropClaimed && isConnected && referralData && (
                       <button 
                         onClick={handleClaimAirdrop}
                         className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-black font-bold rounded-xl transition-all duration-300"
@@ -576,8 +576,8 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   {/* Smart Contract Claim Buttons */}
                   {isConnected && isContractInitialized && !isLoadingContract && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                      {/* Claim Airdrop Button - Only show if userClaimable > 0 */}
-                      {referralData && BigInt(referralData.userClaimable) > BigInt(0) && (
+                      {/* Claim Airdrop Button */}
+                      {referralData && (
                         <button
                           onClick={handleClaimAirdrop}
                           disabled={isClaimingAirdrop || isClaimingComm}
