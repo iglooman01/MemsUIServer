@@ -561,48 +561,6 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       </button>
                     )}
 
-                    {/* Contract status info */}
-                    {!isLoadingContract && !isLoadingDbReferrals && (
-                      <div className="mt-4 p-3 bg-gray-800/50 rounded-lg border border-gray-700">
-                        <div className="text-sm text-gray-300 space-y-2">
-                          {isConnected && (
-                            <div className="flex justify-between">
-                              <span>Smart Contract:</span>
-                              <span className={isContractInitialized ? 'text-green-400' : 'text-red-400'}>
-                                {isContractInitialized ? 'Connected ✅' : 'Disconnected ❌'}
-                              </span>
-                            </div>
-                          )}
-                          {/* Always show referral count from database */}
-                          <div className="flex justify-between">
-                            <span>Your Referrals:</span>
-                            <span className="text-yellow-400 font-mono" data-testid="text-referral-count">
-                              {isLoadingDbReferrals ? '...' : (dbReferralCount ?? 0)}
-                            </span>
-                          </div>
-                          {/* Only show contract data when connected and available */}
-                          {isConnected && referralData && (
-                            <>
-                              <div className="flex justify-between">
-                                <span>Claimable Tokens:</span>
-                                <span className="text-yellow-400 font-mono">{referralData.userClaimable}</span>
-                              </div>
-                              {BigInt(referralData.userClaimable) === BigInt(0) && (
-                                <div className="text-xs text-orange-400 mt-2">
-                                  💡 Complete tasks and get referrals to earn claimable tokens
-                                </div>
-                              )}
-                            </>
-                          )}
-                          {/* Help text when no wallet connected */}
-                          {!isConnected && (
-                            <div className="text-xs text-blue-400 mt-2">
-                              Connect your wallet to access claiming features
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
                   </div>
               ) : (
                 <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center space-y-4">
