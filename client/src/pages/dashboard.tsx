@@ -635,16 +635,27 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       <div className="text-white text-sm mb-1">Your Referrals:</div>
                       <div className="flex items-center justify-center gap-2">
                         <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-count-legacy">
-                          {isLoadingDbReferrals ? '...' : (dbReferralCount ?? 0)}
+                          {(isLoadingContract || isLoadingDbReferrals) ? '...' : (
+                            // Prioritize contract data when wallet is connected, fallback to database
+                            isConnected && referralData?.userReferrals ? 
+                              Number(referralData.userReferrals) : 
+                              (dbReferralCount ?? 0)
+                          )}
                         </div>
                         <button 
-                          onClick={refreshDbReferralData}
-                          disabled={isLoadingDbReferrals}
+                          onClick={() => {
+                            if (isConnected) {
+                              refreshContractData();
+                            } else {
+                              refreshDbReferralData();
+                            }
+                          }}
+                          disabled={isLoadingContract || isLoadingDbReferrals}
                           className="p-1 hover:bg-white/10 rounded-lg transition-all duration-200 disabled:opacity-50"
                           data-testid="button-refresh-referrals"
-                          title="Refresh referral count"
+                          title={isConnected ? "Refresh from smart contract" : "Refresh from database"}
                         >
-                          <RefreshCw className={`w-4 h-4 text-gray-400 hover:text-white ${isLoadingDbReferrals ? 'animate-spin' : ''}`} />
+                          <RefreshCw className={`w-4 h-4 text-gray-400 hover:text-white ${(isLoadingContract || isLoadingDbReferrals) ? 'animate-spin' : ''}`} />
                         </button>
                       </div>
                     </div>
