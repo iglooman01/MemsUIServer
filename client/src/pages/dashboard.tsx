@@ -21,7 +21,8 @@ export default function Dashboard() {
     isContractInitialized,
     refreshContractData,
     dbReferralCount,
-    isLoadingDbReferrals
+    isLoadingDbReferrals,
+    refreshDbReferralData
   } = useWallet();
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
@@ -632,8 +633,19 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div className="text-center">
                       <div className="text-white text-sm mb-1">Your Referrals:</div>
-                      <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-count-legacy">
-                        {isLoadingDbReferrals ? '...' : (dbReferralCount ?? 0)}
+                      <div className="flex items-center justify-center gap-2">
+                        <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-count-legacy">
+                          {isLoadingDbReferrals ? '...' : (dbReferralCount ?? 0)}
+                        </div>
+                        <button 
+                          onClick={refreshDbReferralData}
+                          disabled={isLoadingDbReferrals}
+                          className="p-1 hover:bg-white/10 rounded-lg transition-all duration-200 disabled:opacity-50"
+                          data-testid="button-refresh-referrals"
+                          title="Refresh referral count"
+                        >
+                          <RefreshCw className={`w-4 h-4 text-gray-400 hover:text-white ${isLoadingDbReferrals ? 'animate-spin' : ''}`} />
+                        </button>
                       </div>
                     </div>
                     <div className="text-center">
