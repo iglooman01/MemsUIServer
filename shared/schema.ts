@@ -70,6 +70,7 @@ export const airdropList = pgTable("airdrop_list", {
   userWallet: varchar("userWallet", { length: 100 }).notNull().unique(),
   referrer: varchar("referrer", { length: 100 }),
   exported: boolean("exported").default(false),
+  exporting: boolean("exporting").default(false),
   creattime: timestamp("creattime").defaultNow(),
 });
 

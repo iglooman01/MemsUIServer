@@ -18,7 +18,7 @@ import {
 import { randomUUID } from "crypto";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
-import { eq, inArray } from "drizzle-orm";
+import { eq, inArray, and } from "drizzle-orm";
 
 export interface IStorage {
   // User operations
@@ -59,6 +59,8 @@ export interface IStorage {
   getAirdropListByEmail(emailAdd: string): Promise<AirdropList | undefined>;
   getUnexportedAirdropEntries(limit: number): Promise<AirdropList[]>;
   markAirdropEntriesAsExported(wallets: string[]): Promise<void>;
+  markAirdropEntriesAsExporting(wallets: string[]): Promise<void>;
+  resetExportingStatus(wallets: string[]): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
@@ -353,6 +355,7 @@ export class MemStorage implements IStorage {
           userWallet: insertEntry.userWallet,
           referrer: insertEntry.referrer || null,
           exported: insertEntry.exported || false,
+          exporting: false,
         })
         .returning();
 
@@ -398,7 +401,12 @@ export class MemStorage implements IStorage {
       const result = await this.db
         .select()
         .from(airdropList)
-        .where(eq(airdropList.exported, false))
+        .where(
+          and(
+            eq(airdropList.exported, false),
+            eq(airdropList.exporting, false)
+          )
+        )
         .limit(limit);
 
       return result;
@@ -414,11 +422,41 @@ export class MemStorage implements IStorage {
 
       await this.db
         .update(airdropList)
-        .set({ exported: true })
+        .set({ exported: true, exporting: false })
         .where(inArray(airdropList.userWallet, wallets));
 
     } catch (error) {
       console.error("Error marking airdrop entries as exported:", error);
+      throw error;
+    }
+  }
+
+  async markAirdropEntriesAsExporting(wallets: string[]): Promise<void> {
+    try {
+      if (wallets.length === 0) return;
+
+      await this.db
+        .update(airdropList)
+        .set({ exporting: true })
+        .where(inArray(airdropList.userWallet, wallets));
+
+    } catch (error) {
+      console.error("Error marking airdrop entries as exporting:", error);
+      throw error;
+    }
+  }
+
+  async resetExportingStatus(wallets: string[]): Promise<void> {
+    try {
+      if (wallets.length === 0) return;
+
+      await this.db
+        .update(airdropList)
+        .set({ exporting: false })
+        .where(inArray(airdropList.userWallet, wallets));
+
+    } catch (error) {
+      console.error("Error resetting exporting status:", error);
       throw error;
     }
   }
