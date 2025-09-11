@@ -7,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema, insertAirdropListSchema, users, airdropList } from "@shared/schema";
 import { sendOtpEmail } from "./services/emailService";
 import { z } from "zod";
+import { count } from "drizzle-orm";
 
 // Initialize database connection
 const sql = neon(process.env.DATABASE_URL!);
@@ -352,6 +353,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(stakes);
     } catch (error) {
       res.status(500).json({ error: "Failed to get user stakes" });
+    }
+  });
+
+  // Get referral count by wallet address from airdrop_list table
+  app.get("/api/referrals/count/:walletAddress", async (req, res) => {
+    try {
+      const { walletAddress } = req.params;
+      
+      if (!walletAddress) {
+        return res.status(400).json({ error: "Wallet address is required" });
+      }
+
+      // Count how many entries in airdrop_list have this wallet as referrer
+      const result = await db
+        .select({ count: count() })
+        .from(airdropList)
+        .where(eq(airdropList.referrer, walletAddress));
+
+      const referralCount = result[0]?.count || 0;
+
+      res.json({ 
+        walletAddress,
+        referralCount: Number(referralCount)
+      });
+    } catch (error) {
+      console.error("Error getting referral count:", error);
+      res.status(500).json({ error: "Failed to get referral count" });
     }
   });
 

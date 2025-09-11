@@ -29,6 +29,10 @@ interface WalletContextType {
   isLoadingContract: boolean;
   refreshContractData: () => Promise<void>;
   isContractInitialized: boolean;
+  // Database referral data
+  dbReferralCount: number | null;
+  isLoadingDbReferrals: boolean;
+  refreshDbReferralData: () => Promise<void>;
   // Claim functions
   claimAirdrop: () => Promise<ethers.TransactionResponse>;
   claimComm: () => Promise<ethers.TransactionResponse>;
@@ -72,6 +76,10 @@ export function WalletProvider({ children }: WalletProviderProps) {
   const [isContractInitialized, setIsContractInitialized] = useState(false);
   const [isClaimingAirdrop, setIsClaimingAirdrop] = useState(false);
   const [isClaimingComm, setIsClaimingComm] = useState(false);
+  
+  // Database referral state
+  const [dbReferralCount, setDbReferralCount] = useState<number | null>(null);
+  const [isLoadingDbReferrals, setIsLoadingDbReferrals] = useState(false);
 
   const isConnected = !!walletAddress;
   const isApiKeyConfigured = bscScanService.isApiKeyConfigured();
@@ -509,6 +517,43 @@ export function WalletProvider({ children }: WalletProviderProps) {
     setProvider(null);
   };
 
+  // Refresh database referral data
+  const refreshDbReferralData = async () => {
+    // Use connected wallet address or default test address for demo
+    const addressToCheck = walletAddress || '0xe9a9a15be983a41adb1859e11cf20257c2dbe532';
+    
+    if (!addressToCheck) {
+      setDbReferralCount(null);
+      return;
+    }
+    
+    setIsLoadingDbReferrals(true);
+    
+    try {
+      console.log(`🔍 Fetching referral count for address: ${addressToCheck}`);
+      const response = await fetch(`/api/referrals/count/${addressToCheck}`);
+      if (response.ok) {
+        const data = await response.json();
+        setDbReferralCount(data.referralCount);
+        console.log(`📊 Database referral count for ${addressToCheck}:`, data.referralCount);
+      } else {
+        console.error('Failed to fetch database referral count:', response.status);
+        setDbReferralCount(0);
+      }
+    } catch (error) {
+      console.error('Error fetching database referral count:', error);
+      setDbReferralCount(0);
+    } finally {
+      setIsLoadingDbReferrals(false);
+    }
+  };
+
+  // Effect to refresh database referral data when wallet changes or on load
+  useEffect(() => {
+    // Always fetch referral data (use connected wallet or default test address)
+    refreshDbReferralData();
+  }, [walletAddress]);
+
   const value: WalletContextType = {
     walletAddress,
     isConnected,
@@ -534,6 +579,10 @@ export function WalletProvider({ children }: WalletProviderProps) {
     isLoadingContract,
     refreshContractData,
     isContractInitialized,
+    // Database referral data
+    dbReferralCount,
+    isLoadingDbReferrals,
+    refreshDbReferralData,
     // Claim functions
     claimAirdrop,
     claimComm,

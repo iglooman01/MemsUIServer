@@ -19,7 +19,9 @@ export default function Dashboard() {
     isClaimingAirdrop,
     isClaimingComm,
     isContractInitialized,
-    refreshContractData
+    refreshContractData,
+    dbReferralCount,
+    isLoadingDbReferrals
   } = useWallet();
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
@@ -560,21 +562,27 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     )}
 
                     {/* Contract status info */}
-                    {isConnected && !isLoadingContract && (
+                    {!isLoadingContract && !isLoadingDbReferrals && (
                       <div className="mt-4 p-3 bg-gray-800/50 rounded-lg border border-gray-700">
                         <div className="text-sm text-gray-300 space-y-2">
+                          {isConnected && (
+                            <div className="flex justify-between">
+                              <span>Smart Contract:</span>
+                              <span className={isContractInitialized ? 'text-green-400' : 'text-red-400'}>
+                                {isContractInitialized ? 'Connected ✅' : 'Disconnected ❌'}
+                              </span>
+                            </div>
+                          )}
+                          {/* Always show referral count from database */}
                           <div className="flex justify-between">
-                            <span>Smart Contract:</span>
-                            <span className={isContractInitialized ? 'text-green-400' : 'text-red-400'}>
-                              {isContractInitialized ? 'Connected ✅' : 'Disconnected ❌'}
+                            <span>Your Referrals:</span>
+                            <span className="text-yellow-400 font-mono" data-testid="text-referral-count">
+                              {isLoadingDbReferrals ? '...' : (dbReferralCount ?? 0)}
                             </span>
                           </div>
-                          {referralData && (
+                          {/* Only show contract data when connected and available */}
+                          {isConnected && referralData && (
                             <>
-                              <div className="flex justify-between">
-                                <span>Your Referrals:</span>
-                                <span className="text-yellow-400 font-mono">{referralData.userReferrals}</span>
-                              </div>
                               <div className="flex justify-between">
                                 <span>Claimable Tokens:</span>
                                 <span className="text-yellow-400 font-mono">{referralData.userClaimable}</span>
@@ -585,6 +593,12 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                                 </div>
                               )}
                             </>
+                          )}
+                          {/* Help text when no wallet connected */}
+                          {!isConnected && (
+                            <div className="text-xs text-blue-400 mt-2">
+                              Connect your wallet to access claiming features
+                            </div>
                           )}
                         </div>
                       </div>
@@ -674,8 +688,8 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div className="text-center">
                       <div className="text-white text-sm mb-1">Your Referrals:</div>
-                      <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-count">
-                        {isLoadingContract ? '...' : (referralData?.userReferrals || '0')}
+                      <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-count-legacy">
+                        {isLoadingDbReferrals ? '...' : (dbReferralCount ?? 0)}
                       </div>
                     </div>
                     <div className="text-center">
