@@ -18,7 +18,8 @@ export default function Dashboard() {
     claimComm,
     isClaimingAirdrop,
     isClaimingComm,
-    isContractInitialized 
+    isContractInitialized,
+    refreshContractData
   } = useWallet();
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
@@ -537,7 +538,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                         </p>
                       </div>
                     )}
-                    {!airdropClaimed && referralData && BigInt(referralData.userClaimable) > BigInt(0) && (
+                    {!airdropClaimed && isConnected && referralData && BigInt(referralData.userClaimable) > BigInt(0) && (
                       <button 
                         onClick={handleClaimAirdrop}
                         className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-black font-bold rounded-xl transition-all duration-300"
@@ -545,6 +546,48 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       >
                         🚀 Claim Your Airdrop Tokens
                       </button>
+                    )}
+                    
+                    {/* Manual refresh button for contract data */}
+                    {isConnected && isContractInitialized && !isLoadingContract && !referralData && (
+                      <button 
+                        onClick={refreshContractData}
+                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm transition-all duration-200"
+                        data-testid="button-refresh-contract"
+                      >
+                        🔄 Refresh Contract Data
+                      </button>
+                    )}
+
+                    {/* Contract status info */}
+                    {isConnected && !isLoadingContract && (
+                      <div className="mt-4 p-3 bg-gray-800/50 rounded-lg border border-gray-700">
+                        <div className="text-sm text-gray-300 space-y-2">
+                          <div className="flex justify-between">
+                            <span>Smart Contract:</span>
+                            <span className={isContractInitialized ? 'text-green-400' : 'text-red-400'}>
+                              {isContractInitialized ? 'Connected ✅' : 'Disconnected ❌'}
+                            </span>
+                          </div>
+                          {referralData && (
+                            <>
+                              <div className="flex justify-between">
+                                <span>Your Referrals:</span>
+                                <span className="text-yellow-400 font-mono">{referralData.userReferrals}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Claimable Tokens:</span>
+                                <span className="text-yellow-400 font-mono">{referralData.userClaimable}</span>
+                              </div>
+                              {BigInt(referralData.userClaimable) === BigInt(0) && (
+                                <div className="text-xs text-orange-400 mt-2">
+                                  💡 Complete tasks and get referrals to earn claimable tokens
+                                </div>
+                              )}
+                            </>
+                          )}
+                        </div>
+                      </div>
                     )}
                   </div>
               ) : (

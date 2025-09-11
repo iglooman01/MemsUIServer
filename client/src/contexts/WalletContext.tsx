@@ -258,33 +258,56 @@ export function WalletProvider({ children }: WalletProviderProps) {
 
   // Initialize the smart contract
   const initializeContract = async () => {
-    if (!provider) return;
+    if (!provider) {
+      console.log('No provider available for contract initialization');
+      return;
+    }
+    
+    console.log('🔧 Initializing contract with network:', currentNetwork, 'wallet:', walletAddress);
     
     try {
       await contractService.initialize(provider, currentNetwork);
       setIsContractInitialized(true);
+      console.log('✅ Contract initialized successfully');
       
-      // Refresh contract data after initialization
+      // Refresh contract data directly (bypass state check since we just initialized)
       if (walletAddress) {
-        await refreshContractData();
+        console.log('🔄 Refreshing contract data for wallet:', walletAddress);
+        setIsLoadingContract(true);
+        
+        try {
+          const data = await contractService.getReferralData(walletAddress);
+          console.log('📊 Contract data received:', data);
+          setReferralData(data);
+        } catch (error) {
+          console.error('❌ Error fetching contract data:', error);
+          setReferralData(null);
+        } finally {
+          setIsLoadingContract(false);
+        }
       }
     } catch (error) {
-      console.error('Error initializing contract:', error);
+      console.error('❌ Error initializing contract:', error);
       setIsContractInitialized(false);
     }
   };
 
   // Refresh contract data
   const refreshContractData = async () => {
-    if (!walletAddress || !isContractInitialized) return;
+    if (!walletAddress || !isContractInitialized) {
+      console.log('Cannot refresh contract data - wallet:', walletAddress, 'initialized:', isContractInitialized);
+      return;
+    }
     
+    console.log('🔄 Refreshing contract data for wallet:', walletAddress);
     setIsLoadingContract(true);
     
     try {
       const data = await contractService.getReferralData(walletAddress);
+      console.log('📊 Contract data received:', data);
       setReferralData(data);
     } catch (error) {
-      console.error('Error fetching contract data:', error);
+      console.error('❌ Error fetching contract data:', error);
       setReferralData(null);
     } finally {
       setIsLoadingContract(false);

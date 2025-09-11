@@ -89,37 +89,54 @@ class ContractService {
     }
 
     try {
-      // Call core functions that we know exist
-      const [userReferrals, userReferralCol] = await Promise.all([
-        this.contract.userReferrals(walletAddress),
-        this.contract.userReferralCol(walletAddress)
-      ]);
-
-      // Try to call additional functions with fallback to 0 if they fail
+      // Try to call core functions with individual error handling
+      let userReferrals = "0";
+      let userReferralCol = "0";
       let userClaimable = "0";
       let referralPer = "0";
 
       try {
+        userReferrals = (await this.contract.userReferrals(walletAddress)).toString();
+      } catch (error: any) {
+        console.log("userReferrals function failed, defaulting to 0:", error?.message || error);
+      }
+
+      try {
+        userReferralCol = (await this.contract.userReferralCol(walletAddress)).toString();
+      } catch (error: any) {
+        console.log("userReferralCol function failed, defaulting to 0:", error?.message || error);
+      }
+
+      try {
         userClaimable = (await this.contract.userClaimable(walletAddress)).toString();
-      } catch (error) {
-        console.log("userClaimable function not available or failed, defaulting to 0");
+      } catch (error: any) {
+        console.log("userClaimable function failed, defaulting to 0:", error?.message || error);
       }
 
       try {
         referralPer = (await this.contract.referralPer(walletAddress)).toString();
-      } catch (error) {
-        console.log("referralPer function not available or failed, defaulting to 0");
+      } catch (error: any) {
+        console.log("referralPer function failed, defaulting to 0:", error?.message || error);
       }
 
-      return {
-        userReferrals: userReferrals.toString(),
-        userReferralTokens: userReferralCol.toString(),
+      const result = {
+        userReferrals,
+        userReferralTokens: userReferralCol,
         userClaimable,
         referralPer
       };
+      
+      console.log("Contract data assembled with fallbacks:", result);
+      return result;
     } catch (error) {
       console.error("Error fetching referral data:", error);
-      throw error;
+      // Return default values instead of throwing
+      return {
+        userReferrals: "0",
+        userReferralTokens: "0",
+        userClaimable: "0",
+        referralPer: "0"
+      };
     }
   }
 
