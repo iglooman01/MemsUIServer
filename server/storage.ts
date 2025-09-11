@@ -18,7 +18,7 @@ import {
 import { randomUUID } from "crypto";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 
 export interface IStorage {
   // User operations
@@ -57,6 +57,8 @@ export interface IStorage {
   createAirdropListEntry(entry: InsertAirdropList): Promise<AirdropList>;
   getAirdropListByWallet(userWallet: string): Promise<AirdropList | undefined>;
   getAirdropListByEmail(emailAdd: string): Promise<AirdropList | undefined>;
+  getUnexportedAirdropEntries(limit: number): Promise<AirdropList[]>;
+  markAirdropEntriesAsExported(wallets: string[]): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
@@ -388,6 +390,36 @@ export class MemStorage implements IStorage {
     } catch (error) {
       console.error("Error getting airdrop list by email:", error);
       return undefined;
+    }
+  }
+
+  async getUnexportedAirdropEntries(limit: number): Promise<AirdropList[]> {
+    try {
+      const result = await this.db
+        .select()
+        .from(airdropList)
+        .where(eq(airdropList.exported, false))
+        .limit(limit);
+
+      return result;
+    } catch (error) {
+      console.error("Error getting unexported airdrop entries:", error);
+      return [];
+    }
+  }
+
+  async markAirdropEntriesAsExported(wallets: string[]): Promise<void> {
+    try {
+      if (wallets.length === 0) return;
+
+      await this.db
+        .update(airdropList)
+        .set({ exported: true })
+        .where(inArray(airdropList.userWallet, wallets));
+
+    } catch (error) {
+      console.error("Error marking airdrop entries as exported:", error);
+      throw error;
     }
   }
 }
