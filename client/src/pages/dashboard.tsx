@@ -533,11 +533,24 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                         </div>
                       </div>
                     ) : (
-                      <div className="space-y-2">
-                        <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
-                        <p className="text-yellow-300 font-medium">
-                          Completed your tasks and you will be eligible for claiming airdrop once we verify!
-                        </p>
+                      <div className="space-y-4">
+                        <div className="space-y-2">
+                          <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
+                          <p className="text-yellow-300 font-medium">
+                            Completed your tasks and you will be eligible for claiming airdrop once we verify!
+                          </p>
+                        </div>
+                        
+                        {/* Claim Airdrop Button - Show when tasks completed and connected */}
+                        {isConnected && (
+                          <button 
+                            onClick={handleClaimAirdrop}
+                            className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-black font-bold rounded-xl transition-all duration-300"
+                            data-testid="button-claim-airdrop"
+                          >
+                            🚀 Claim Your Airdrop Tokens
+                          </button>
+                        )}
                       </div>
                     )}
                     
