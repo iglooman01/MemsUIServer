@@ -540,15 +540,6 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                         </p>
                       </div>
                     )}
-                    {!airdropClaimed && isConnected && referralData && (
-                      <button 
-                        onClick={handleClaimAirdrop}
-                        className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-black font-bold rounded-xl transition-all duration-300"
-                        data-testid="button-claim-airdrop"
-                      >
-                        🚀 Claim Your Airdrop Tokens
-                      </button>
-                    )}
                     
                     {/* Manual refresh button for contract data */}
                     {isConnected && isContractInitialized && !isLoadingContract && !referralData && (
@@ -576,24 +567,6 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                   {/* Smart Contract Claim Buttons */}
                   {isConnected && isContractInitialized && !isLoadingContract && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                      {/* Claim Airdrop Button */}
-                      {referralData && (
-                        <button
-                          onClick={handleClaimAirdrop}
-                          disabled={isClaimingAirdrop || isClaimingComm}
-                          className="w-full p-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-gray-600 disabled:to-gray-700 disabled:opacity-50 text-white rounded-lg transition-all duration-200 flex items-center justify-center gap-3 group"
-                          data-testid="button-claim-airdrop-contract"
-                        >
-                          {isClaimingAirdrop ? (
-                            <RefreshCw className="w-5 h-5 animate-spin" />
-                          ) : (
-                            <Gift className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                          )}
-                          <span className="font-medium">
-                            {isClaimingAirdrop ? "Claiming..." : "Claim Airdrop"}
-                          </span>
-                        </button>
-                      )}
 
                       {/* Claim Commission Button - Only show if referralPer > 0 */}
                       {referralData && BigInt(referralData.referralPer) > BigInt(0) && (
