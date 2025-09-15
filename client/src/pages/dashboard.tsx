@@ -250,9 +250,21 @@ Last Updated: ${new Date().toLocaleDateString()}`;
         requestBody.walletAddress = walletAddress;
       }
       
-      // Add referrer wallet address if available
+      // Add referrer wallet address if available, or get defaultReferrer from contract
       if (referrerWallet) {
         requestBody.referrer = referrerWallet;
+      } else if (isContractInitialized && !referrerWallet) {
+        // Get defaultReferrer from smart contract when no URL ref parameter is provided
+        try {
+          const { contractService } = await import("@/lib/contract");
+          const defaultReferrer = await contractService.getDefaultReferrer();
+          if (defaultReferrer && defaultReferrer !== "" && defaultReferrer !== "0x0000000000000000000000000000000000000000") {
+            requestBody.referrer = defaultReferrer;
+            console.log("Using defaultReferrer from contract:", defaultReferrer);
+          }
+        } catch (error) {
+          console.log("Failed to get defaultReferrer from contract:", error);
+        }
       }
       
       await apiRequest("POST", "/api/auth/verify-otp", requestBody);
@@ -268,7 +280,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     } finally {
       setIsLoadingVerification(false);
     }
-  }, [email, otp, walletAddress, referrerWallet]);
+  }, [email, otp, walletAddress, referrerWallet, isContractInitialized]);
 
   const handleTaskClick = useCallback((task: any) => {
     if (!emailVerified || task.completed) return;
