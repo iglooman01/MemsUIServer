@@ -13,6 +13,7 @@ export const users = pgTable("users", {
   referralCode: text("referral_code").notNull().unique(),
   referredBy: text("referred_by"),
   walletAddress: text("wallet_address"),
+  exported: boolean("exported").default(false),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

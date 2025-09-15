@@ -13,7 +13,8 @@ import {
   type InsertUserStake,
   type AirdropList,
   type InsertAirdropList,
-  airdropList
+  airdropList,
+  users
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { neon } from "@neondatabase/serverless";
@@ -61,6 +62,10 @@ export interface IStorage {
   markAirdropEntriesAsExported(wallets: string[]): Promise<void>;
   markAirdropEntriesAsExporting(wallets: string[]): Promise<void>;
   resetExportingStatus(wallets: string[]): Promise<void>;
+
+  // User-based export operations (using users table)
+  getUnexportedUsers(limit: number): Promise<User[]>;
+  markUsersAsExported(userIds: string[]): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
