@@ -1,13 +1,12 @@
-import { MailService } from '@sendgrid/mail';
+import { MailerooClient, EmailAddress } from 'maileroo-sdk';
 
-if (!process.env.SENDGRID_API_KEY) {
-  console.warn("SENDGRID_API_KEY environment variable not set. Email sending will be disabled.");
+if (!process.env.MAILEROO_API_KEY) {
+  console.warn("MAILEROO_API_KEY environment variable not set. Email sending will be disabled.");
 }
 
-const mailService = new MailService();
-if (process.env.SENDGRID_API_KEY) {
-  mailService.setApiKey(process.env.SENDGRID_API_KEY);
-}
+const mailService = process.env.MAILEROO_API_KEY 
+  ? new MailerooClient(process.env.MAILEROO_API_KEY)
+  : null;
 
 interface EmailParams {
   to: string;
@@ -19,17 +18,17 @@ interface EmailParams {
 
 export async function sendOtpEmail(email: string, otpCode: string): Promise<boolean> {
   // If no API key is set, log the OTP for development
-  if (!process.env.SENDGRID_API_KEY) {
+  if (!mailService) {
     console.log(`OTP for ${email}: ${otpCode}`);
     return true;
   }
 
   try {
-    await mailService.send({
-      to: email,
-      from: (process.env.FROM_EMAIL as string) || 'noreply@memestake.com',
+    await mailService.sendBasicEmail({
+      from: new EmailAddress((process.env.FROM_EMAIL as string) || 'noreply@memestake.com'),
+      to: [new EmailAddress(email)],
       subject: 'Your MemeStake OTP Code',
-      text: `Your OTP code is: ${otpCode}. This code expires in 10 minutes.`,
+      plain: `Your OTP code is: ${otpCode}. This code expires in 10 minutes.`,
       html: `
         <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
           <div style="text-align: center; margin-bottom: 30px;">
@@ -57,13 +56,13 @@ export async function sendOtpEmail(email: string, otpCode: string): Promise<bool
     });
     return true;
   } catch (error) {
-    console.error('SendGrid email error:', error);
+    console.error('Maileroo email error:', error);
     return false;
   }
 }
 
 export async function sendEmail(params: EmailParams): Promise<boolean> {
-  if (!process.env.SENDGRID_API_KEY) {
+  if (!mailService) {
     console.log(`Email would be sent to: ${params.to}`);
     console.log(`Subject: ${params.subject}`);
     console.log(`Content: ${params.text || params.html}`);
@@ -71,16 +70,16 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
   }
 
   try {
-    await mailService.send({
-      to: params.to,
-      from: params.from || 'noreply@memestake.com',
+    await mailService.sendBasicEmail({
+      from: new EmailAddress(params.from || 'noreply@memestake.com'),
+      to: [new EmailAddress(params.to)],
       subject: params.subject,
-      text: params.text,
+      plain: params.text,
       html: params.html,
-    } as any);
+    });
     return true;
   } catch (error) {
-    console.error('SendGrid email error:', error);
+    console.error('Maileroo email error:', error);
     return false;
   }
 }
