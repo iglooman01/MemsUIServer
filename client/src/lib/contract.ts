@@ -47,6 +47,13 @@ export const REFERRAL_CONTRACT_ABI = [
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "defaultReferrer",
+    "outputs": [{"internalType": "address", "name": "", "type": "address"}],
+    "stateMutability": "view",
+    "type": "function"
   }
 ];
 
@@ -182,6 +189,21 @@ class ContractService {
     } catch (error) {
       console.log("userClaimable function not available or failed, defaulting to 0");
       return "0";
+    }
+  }
+
+  // Get default referrer from smart contract
+  async getDefaultReferrer(): Promise<string> {
+    if (!this.contract) {
+      throw new Error("Contract not initialized");
+    }
+
+    try {
+      const result = await this.contract.defaultReferrer();
+      return result.toString();
+    } catch (error) {
+      console.log("defaultReferrer function not available or failed, returning empty string");
+      return "";
     }
   }
 
