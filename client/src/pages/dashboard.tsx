@@ -46,6 +46,12 @@ export default function Dashboard() {
   const [referralCopied, setReferralCopied] = useState(false);
   const [claimMessage, setClaimMessage] = useState<string>("");
   const [claimError, setClaimError] = useState<string>("");
+  const [userStatus, setUserStatus] = useState<{
+    exists: boolean;
+    isExported: boolean;
+    isEmailVerified: boolean;
+  } | null>(null);
+  const [isLoadingUserStatus, setIsLoadingUserStatus] = useState(false);
 
   // Real contract address for MEMES token on BNB Chain
   const MEMES_CONTRACT_ADDRESS = "0x742d35cc6633c0532925a3b8d8e4c0c8f5c12edd";
@@ -53,6 +59,33 @@ export default function Dashboard() {
   // Generate referral link based on wallet address
   const referralCode = walletAddress ? walletAddress.slice(-6).toUpperCase() : "ABC123";
   const referralLink = `https://memestake.com/dashboard?ref=${walletAddress || referralCode}`;
+
+  // Function to fetch user status from database
+  const fetchUserStatus = useCallback(async (address: string) => {
+    if (!address) return;
+    
+    setIsLoadingUserStatus(true);
+    try {
+      const response = await apiRequest("GET", `/api/users/status/${address}`) as any;
+      setUserStatus(response);
+    } catch (error) {
+      console.error("Error fetching user status:", error);
+      setUserStatus({ exists: false, isExported: false, isEmailVerified: false });
+    } finally {
+      setIsLoadingUserStatus(false);
+    }
+  }, []);
+
+  // Calculate claimable amount from wei to MEMES tokens
+  const getClaimableAmount = useMemo(() => {
+    if (!referralData?.userClaimable || referralData.userClaimable === "0") {
+      return 0;
+    }
+    
+    // Convert from wei (18 decimals) to readable token amount
+    const amount = parseFloat(referralData.userClaimable) / 1e18;
+    return Math.floor(amount); // Round down to avoid displaying decimals
+  }, [referralData?.userClaimable]);
 
   const downloadPrivacyPolicy = () => {
     const content = `MEMESTAKE PRIVACY POLICY
@@ -151,6 +184,15 @@ Last Updated: ${new Date().toLocaleDateString()}`;
       console.log('Referrer wallet from URL:', ref);
     }
   }, []);
+
+  // Fetch user status when wallet is connected
+  useEffect(() => {
+    if (walletAddress) {
+      fetchUserStatus(walletAddress);
+    } else {
+      setUserStatus(null);
+    }
+  }, [walletAddress, fetchUserStatus]);
 
   // Optimized: Single interval for airdrop total updates
   useEffect(() => {
@@ -534,30 +576,36 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                 
                 {isEligible ? (
                   <div className="p-6 rounded-xl bg-gradient-to-r from-yellow-400/10 to-amber-400/10 border border-yellow-400/30 text-center space-y-4">
-                    {airdropClaimed ? (
+                    {/* Show content based on user database status and claimable amount */}
+                    {userStatus?.exists && userStatus?.isExported && getClaimableAmount === 0 ? (
                       <div className="space-y-3">
                         <h4 className="text-yellow-400 text-xl font-bold">🎁 Airdrop Claimed!</h4>
                         <div className="p-4 bg-emerald-500/20 rounded-xl border border-emerald-400/50 space-y-2">
                           <p className="text-yellow-300 text-lg font-bold">
-                            Your Airdrop Token: 500 MEMES
+                            You have claimed your airdrop tokens
                           </p>
                           {walletAddress && (
                             <p className="text-gray-300 text-sm">
-                              Tokens will be sent to: <span className="font-mono text-yellow-400">{walletAddress.slice(0, 6)}...{walletAddress.slice(-4)}</span>
+                              Wallet: <span className="font-mono text-yellow-400">{walletAddress.slice(0, 6)}...{walletAddress.slice(-4)}</span>
                             </p>
                           )}
                         </div>
                       </div>
-                    ) : (
+                    ) : userStatus?.exists && userStatus?.isExported && getClaimableAmount > 0 ? (
                       <div className="space-y-4">
                         <div className="space-y-2">
                           <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
                           <p className="text-yellow-300 font-medium">
-                            Completed your tasks and you will be eligible for claiming airdrop once we verify!
+                            You have completed all tasks and are verified! You can now claim your airdrop.
                           </p>
+                          <div className="p-4 bg-blue-500/20 rounded-xl border border-blue-400/50">
+                            <p className="text-yellow-300 text-lg font-bold">
+                              Your Airdrop Token: {getClaimableAmount} MEMES
+                            </p>
+                          </div>
                         </div>
                         
-                        {/* Claim Airdrop Button - Show when tasks completed and connected */}
+                        {/* Claim Airdrop Button - Show when user is exported and has claimable amount */}
                         {isConnected && (
                           <button 
                             onClick={handleClaimAirdrop}
@@ -568,6 +616,26 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                             {isClaimingAirdrop ? "Processing..." : "🚀 Claim Your Airdrop Tokens"}
                           </button>
                         )}
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        <div className="space-y-2">
+                          <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
+                          <p className="text-yellow-300 font-medium">
+                            Completed your tasks and you will be eligible for claiming airdrop once we verify!
+                          </p>
+                        </div>
+                        
+                        {/* Show loading or claimable amount info */}
+                        {isLoadingUserStatus ? (
+                          <p className="text-gray-400">Checking your status...</p>
+                        ) : getClaimableAmount > 0 ? (
+                          <div className="p-4 bg-blue-500/20 rounded-xl border border-blue-400/50">
+                            <p className="text-yellow-300 text-lg font-bold">
+                              Your Airdrop Token: {getClaimableAmount} MEMES
+                            </p>
+                          </div>
+                        ) : null}
                       </div>
                     )}
                     
