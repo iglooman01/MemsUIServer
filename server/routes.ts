@@ -81,7 +81,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Verify OTP endpoint
   app.post("/api/auth/verify-otp", async (req, res) => {
     try {
-      const { email, otp } = req.body;
+      const { email, otp, walletAddress, referrer } = req.body;
       if (!email || !otp) {
         return res.status(400).json({ error: "Email and OTP are required" });
       }
@@ -134,35 +134,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Store referrer in user record for later use when wallet is connected
-      if (req.body.referrer && updatedUser && !updatedUser.referredBy) {
-        await storage.updateUser(user.id, {
-          referredBy: req.body.referrer
-        });
-        
-        // Also update in database
-        try {
-          await db.update(users)
-            .set({ referredBy: req.body.referrer })
-            .where(eq(users.id, user.id));
-          console.log(`Referrer ${req.body.referrer} updated for user ${user.email}`);
-        } catch (error) {
-          console.error("Error updating referrer in database:", error);
-        }
+      // Update user with wallet address and referrer if provided
+      const updates: any = {};
+      if (walletAddress) {
+        updates.walletAddress = walletAddress;
+      }
+      if (referrer && updatedUser && !updatedUser.referredBy) {
+        updates.referredBy = referrer;
       }
       
-      // Update email verification status in database too
+      if (Object.keys(updates).length > 0) {
+        await storage.updateUser(user.id, updates);
+      }
+      
+      // Update in database
       if (updatedUser) {
         try {
+          const dbUpdates: any = { 
+            isEmailVerified: true,
+            emailVerifiedAt: updatedUser.emailVerifiedAt
+          };
+          if (walletAddress) {
+            dbUpdates.walletAddress = walletAddress;
+          }
+          if (referrer && !updatedUser.referredBy) {
+            dbUpdates.referredBy = referrer;
+          }
+          
           await db.update(users)
-            .set({ 
-              isEmailVerified: true,
-              emailVerifiedAt: updatedUser.emailVerifiedAt
-            })
+            .set(dbUpdates)
             .where(eq(users.id, user.id));
           console.log(`Email verification updated in database for ${user.email}`);
+          
+          if (referrer) {
+            console.log(`Referrer ${referrer} updated for user ${user.email}`);
+          }
         } catch (error) {
-          console.error("Error updating email verification in database:", error);
+          console.error("Error updating user data in database:", error);
+        }
+      }
+
+      // Create airdrop_list entry if wallet address is provided
+      if (walletAddress && updatedUser) {
+        try {
+          await storage.createAirdropListEntry({
+            emailAdd: updatedUser.email,
+            userWallet: walletAddress,
+            referrer: referrer || null,
+            exported: false,
+          });
+          console.log(`Added airdrop_list entry for ${updatedUser.email} with wallet ${walletAddress} and referrer ${referrer || 'none'}`);
+        } catch (error) {
+          console.error("Error adding to airdrop_list during verification:", error);
+          // Don't fail the entire verification process
         }
       }
 
