@@ -65,15 +65,6 @@ export const userStakes = pgTable("user_stakes", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const airdropList = pgTable("airdrop_list", {
-  id: serial("id").primaryKey(),
-  emailAdd: varchar("emailAdd", { length: 100 }).notNull(),
-  userWallet: varchar("userWallet", { length: 100 }).notNull().unique(),
-  referrer: varchar("referrer", { length: 100 }),
-  exported: boolean("exported").default(false),
-  exporting: boolean("exporting").default(false),
-  creattime: timestamp("creattime").defaultNow(),
-});
 
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -105,18 +96,12 @@ export const insertUserStakeSchema = createInsertSchema(userStakes).omit({
   createdAt: true,
 });
 
-export const insertAirdropListSchema = createInsertSchema(airdropList).omit({
-  id: true,
-  creattime: true,
-});
-
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type InsertTask = z.infer<typeof insertTaskSchema>;
 export type InsertUserTask = z.infer<typeof insertUserTaskSchema>;
 export type InsertAirdrop = z.infer<typeof insertAirdropSchema>;
 export type InsertStakingPool = z.infer<typeof insertStakingPoolSchema>;
 export type InsertUserStake = z.infer<typeof insertUserStakeSchema>;
-export type InsertAirdropList = z.infer<typeof insertAirdropListSchema>;
 
 export type User = typeof users.$inferSelect;
 export type Task = typeof tasks.$inferSelect;
@@ -124,4 +109,3 @@ export type UserTask = typeof userTasks.$inferSelect;
 export type Airdrop = typeof airdrops.$inferSelect;
 export type StakingPool = typeof stakingPools.$inferSelect;
 export type UserStake = typeof userStakes.$inferSelect;
-export type AirdropList = typeof airdropList.$inferSelect;

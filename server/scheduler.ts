@@ -46,23 +46,23 @@ async function executeAllowAirdrop() {
     const wallet = new ethers.Wallet(process.env.PRIVATE_KEY, provider);
     const contract = new ethers.Contract(process.env.CONTRACT_ADDRESS, ABI, wallet);
 
-    // Fetch unexported entries from database (excludes exporting entries)
-    const unexportedEntries = await storage.getUnexportedAirdropEntries(BATCH_SIZE);
+    // Fetch unexported users from database
+    const unexportedUsers = await storage.getUnexportedUsers(BATCH_SIZE);
     
-    if (unexportedEntries.length === 0) {
-      log('[SCHEDULER] No unexported airdrop entries found');
+    if (unexportedUsers.length === 0) {
+      log('[SCHEDULER] No unexported users found');
       return;
     }
 
-    log(`[SCHEDULER] Loaded ${unexportedEntries.length} entries from DB`);
+    log(`[SCHEDULER] Loaded ${unexportedUsers.length} users from DB`);
 
     // Validate and filter addresses
     const validEntries = [];
     const invalidEntries = [];
 
-    for (const entry of unexportedEntries) {
-      const userWallet = entry.userWallet.trim();
-      const referrer = (entry.referrer || '').trim();
+    for (const user of unexportedUsers) {
+      const userWallet = (user.walletAddress || '').trim();
+      const referrer = (user.referredBy || '').trim();
 
       // Validate user wallet address
       if (!ethers.isAddress(userWallet)) {
@@ -77,6 +77,7 @@ async function executeAllowAirdrop() {
       }
 
       validEntries.push({
+        userId: user.id,
         userWallet,
         referrer: referrer || ZERO_ADDRESS // Use zero address for empty referrers
       });
@@ -96,17 +97,14 @@ async function executeAllowAirdrop() {
     }
 
     entriesToProcess = validEntries;
-    const users = validEntries.map(entry => entry.userWallet);
+    const walletAddresses = validEntries.map(entry => entry.userWallet);
     const referrers = validEntries.map(entry => entry.referrer);
+    const userIds = validEntries.map(entry => entry.userId);
 
     log(`[SCHEDULER] Processing ${validEntries.length} valid entries`);
 
-    // Mark entries as exporting to prevent concurrent processing
-    await storage.markAirdropEntriesAsExporting(users);
-    log(`[SCHEDULER] Marked ${users.length} entries as exporting`);
-
     // Call smart contract
-    const tx = await contract.allowAirdrop(users, referrers);
+    const tx = await contract.allowAirdrop(walletAddresses, referrers);
     log(`[SCHEDULER] Transaction sent: ${tx.hash}`);
 
     // Wait for confirmation with timeout
@@ -119,23 +117,14 @@ async function executeAllowAirdrop() {
     
     log(`[SCHEDULER] ✅ Confirmed in block: ${receipt.blockNumber}`);
 
-    // Mark entries as exported in database
-    await storage.markAirdropEntriesAsExported(users);
-    log(`[SCHEDULER] ✅ Marked ${users.length} entries as exported`);
+    // Mark users as exported in database
+    await storage.markUsersAsExported(userIds);
+    log(`[SCHEDULER] ✅ Marked ${userIds.length} users as exported`);
 
   } catch (error) {
     log(`[SCHEDULER] Error in executeAllowAirdrop: ${error}`);
     
-    // Reset exporting status for failed entries
-    if (entriesToProcess.length > 0) {
-      const users = entriesToProcess.map(entry => entry.userWallet);
-      try {
-        await storage.resetExportingStatus(users);
-        log(`[SCHEDULER] Reset exporting status for ${users.length} entries`);
-      } catch (resetError) {
-        log(`[SCHEDULER] Failed to reset exporting status: ${resetError}`);
-      }
-    }
+    // No need to reset exporting status since we don't use it for users table
     
     // Don't rethrow to prevent scheduler from stopping
   }

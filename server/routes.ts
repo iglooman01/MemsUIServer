@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { eq } from "drizzle-orm";
-import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema, insertAirdropListSchema, users, airdropList } from "@shared/schema";
+import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema, users } from "@shared/schema";
 import { sendOtpEmail } from "./services/emailService";
 import { z } from "zod";
 import { count } from "drizzle-orm";
@@ -174,21 +174,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
 
-      // Create airdrop_list entry if wallet address is provided
-      if (walletAddress && updatedUser) {
-        try {
-          await storage.createAirdropListEntry({
-            emailAdd: updatedUser.email,
-            userWallet: walletAddress,
-            referrer: referrer || null,
-            exported: false,
-          });
-          console.log(`Added airdrop_list entry for ${updatedUser.email} with wallet ${walletAddress} and referrer ${referrer || 'none'}`);
-        } catch (error) {
-          console.error("Error adding to airdrop_list during verification:", error);
-          // Don't fail the entire verification process
-        }
-      }
+      // No need for separate airdrop_list entries - users table now contains all needed info
 
       res.json({ message: "Email verified successfully", user: updatedUser });
     } catch (error) {
@@ -231,21 +217,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Update user wallet address
       const updatedUser = await storage.updateUser(userId, { walletAddress });
       
-      if (updatedUser) {
-        // Create airdrop list entry when wallet is connected
-        try {
-          await storage.createAirdropListEntry({
-            emailAdd: updatedUser.email,
-            userWallet: walletAddress,
-            referrer: updatedUser.referredBy || null,
-            exported: false,
-          });
-          console.log(`Added airdrop_list entry for ${updatedUser.email} with wallet ${walletAddress}`);
-        } catch (error) {
-          console.error("Error adding to airdrop_list:", error);
-          // Don't fail the entire wallet update process
-        }
-      }
+      // No need for separate airdrop_list entries - users table now contains all needed info
 
       res.json({ message: "Wallet address updated successfully", user: updatedUser });
     } catch (error) {
@@ -380,7 +352,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get referral count by wallet address from airdrop_list table
+  // Get referral count by wallet address from users table
   app.get("/api/referrals/count/:walletAddress", async (req, res) => {
     try {
       const { walletAddress } = req.params;
@@ -389,11 +361,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Wallet address is required" });
       }
 
-      // Count how many entries in airdrop_list have this wallet as referrer
+      // Count how many users have this wallet as referrer
       const result = await db
         .select({ count: count() })
-        .from(airdropList)
-        .where(eq(airdropList.referrer, walletAddress));
+        .from(users)
+        .where(eq(users.referredBy, walletAddress));
 
       const referralCount = result[0]?.count || 0;
 
