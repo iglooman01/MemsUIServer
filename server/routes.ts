@@ -195,35 +195,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Update user wallet address
-  app.post("/api/users/:userId/wallet", async (req, res) => {
-    try {
-      const { userId } = req.params;
-      const { walletAddress } = req.body;
-      
-      if (!walletAddress) {
-        return res.status(400).json({ error: "Wallet address is required" });
-      }
-
-      const user = await storage.getUser(userId);
-      if (!user) {
-        return res.status(404).json({ error: "User not found" });
-      }
-
-      if (!user.isEmailVerified) {
-        return res.status(400).json({ error: "Email must be verified first" });
-      }
-
-      // Update user wallet address
-      const updatedUser = await storage.updateUser(userId, { walletAddress });
-      
-      // No need for separate airdrop_list entries - users table now contains all needed info
-
-      res.json({ message: "Wallet address updated successfully", user: updatedUser });
-    } catch (error) {
-      res.status(500).json({ error: "Failed to update wallet address" });
-    }
-  });
 
   // Get user tasks
   app.get("/api/users/:userId/tasks", async (req, res) => {

@@ -3,6 +3,7 @@ import { ethers, BrowserProvider } from "ethers";
 import { ArrowRight } from "lucide-react";
 import { bscScanService, BSCNetwork, BSC_NETWORKS, TokenBalance, Transaction } from "@/lib/bscscan";
 import { contractService, ReferralData } from "@/lib/contract";
+import { apiRequest } from "@/lib/queryClient";
 
 interface WalletContextType {
   walletAddress: string | null;
@@ -516,6 +517,7 @@ export function WalletProvider({ children }: WalletProviderProps) {
     setWalletAddress(null);
     setProvider(null);
   };
+
 
   // Refresh database referral data
   const refreshDbReferralData = async () => {

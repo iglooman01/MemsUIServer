@@ -179,6 +179,10 @@ Last Updated: ${new Date().toLocaleDateString()}`;
       const response = await apiRequest("POST", "/api/auth/send-otp", { email }) as any;
       setOtpSent(true);
       setUserId(response.userId);
+      
+      // Store email in localStorage for wallet context to use
+      localStorage.setItem('verifiedEmail', email);
+      
       alert("OTP sent to your email! Check your inbox.");
     } catch (error) {
       setOtpError("Failed to send OTP. Please try again.");
@@ -197,7 +201,13 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     setVerificationError("");
     
     try {
-      const requestBody: { email: string; otp: string; referrer?: string } = { email, otp };
+      const requestBody: { email: string; otp: string; walletAddress?: string; referrer?: string } = { email, otp };
+      
+      // Add wallet address if connected - secure approach during OTP verification
+      if (walletAddress) {
+        requestBody.walletAddress = walletAddress;
+      }
+      
       // Add referrer wallet address if available
       if (referrerWallet) {
         requestBody.referrer = referrerWallet;
@@ -206,13 +216,17 @@ Last Updated: ${new Date().toLocaleDateString()}`;
       await apiRequest("POST", "/api/auth/verify-otp", requestBody);
       setEmailVerified(true);
       setOtpSent(false);
+      
+      // Store verified email in localStorage for wallet context to use
+      localStorage.setItem('verifiedEmail', email);
+      
       alert("Email verified successfully!");
     } catch (error) {
       setVerificationError("Invalid OTP. Please try again.");
     } finally {
       setIsLoadingVerification(false);
     }
-  }, [email, otp]);
+  }, [email, otp, walletAddress, referrerWallet]);
 
   const handleTaskClick = useCallback((task: any) => {
     if (!emailVerified || task.completed) return;
