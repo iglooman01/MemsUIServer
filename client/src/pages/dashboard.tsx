@@ -71,6 +71,11 @@ export default function Dashboard() {
     try {
       const response = await apiRequest("GET", `/api/users/status/${address}`) as any;
       setUserStatus(response);
+      
+      // Sync local emailVerified state with server truth
+      if (response.isEmailVerified) {
+        setEmailVerified(true);
+      }
     } catch (error) {
       console.error("Error fetching user status:", error);
       setUserStatus({ exists: false, isExported: false, isEmailVerified: false });
@@ -161,6 +166,11 @@ Last Updated: ${new Date().toLocaleDateString()}`;
   // Memoized calculations for better performance
   const allTasksCompleted = useMemo(() => tasks.every(task => task.completed), [tasks]);
   const isEligible = useMemo(() => emailVerified && allTasksCompleted && isConnected, [emailVerified, allTasksCompleted, isConnected]);
+  
+  // Can show claim button based on server data (not local state)
+  const canShowClaim = useMemo(() => {
+    return !!(userStatus?.exists && userStatus.isEmailVerified && userStatus.isExported && !userStatus.hasClaimedAirdrop && isConnected);
+  }, [userStatus, isConnected]);
 
   // Countdown timer
   useEffect(() => {
@@ -334,7 +344,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
         if (response.ok) {
           console.log("Database updated: Airdrop marked as claimed");
           // Refresh user status to reflect the change
-          fetchUserStatus();
+          fetchUserStatus(walletAddress);
         } else {
           console.error("Failed to update database claim status");
         }
@@ -615,71 +625,67 @@ Last Updated: ${new Date().toLocaleDateString()}`;
             <div>
               <h3 className="text-xl font-semibold mb-4 text-yellow-400">3. Your Airdrop Status</h3>
                 
-                {isEligible ? (
+                {/* Show claim section if user can claim based on server data */}
+                {canShowClaim ? (
                   <div className="p-6 rounded-xl bg-gradient-to-r from-yellow-400/10 to-amber-400/10 border border-yellow-400/30 text-center space-y-4">
-                    {/* Show content based on user database status and claim status */}
-                    {userStatus?.exists && userStatus?.isExported ? (
-                      <div className="space-y-4">
-                        {userStatus?.hasClaimedAirdrop ? (
-                          /* User has already claimed airdrop */
-                          <div className="space-y-2">
-                            <h4 className="text-green-400 text-xl font-bold">✅ Airdrop Claimed!</h4>
-                            <p className="text-green-300 font-medium">
-                              You have successfully claimed your MEMES airdrop tokens.
-                            </p>
-                          </div>
-                        ) : (
-                          /* User is exported but hasn't claimed yet - show claim button */
-                          <>
-                            <div className="space-y-2">
-                              <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
-                              <p className="text-yellow-300 font-medium">
-                                You have completed all tasks and are verified! You can now claim your airdrop.
-                              </p>
-                              {getClaimableAmount > 0 && (
-                                <div className="p-4 bg-blue-500/20 rounded-xl border border-blue-400/50">
-                                  <p className="text-yellow-300 text-lg font-bold">
-                                    Your Airdrop Token: {getClaimableAmount} MEMES
-                                  </p>
-                                </div>
-                              )}
-                            </div>
-                            
-                            {/* Claim Airdrop Button - Show when user is exported and hasn't claimed */}
-                            {isConnected && (
-                              <button 
-                                onClick={handleClaimAirdrop}
-                                disabled={isClaimingAirdrop}
-                                className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 disabled:opacity-50 disabled:cursor-not-allowed text-black font-bold rounded-xl transition-all duration-300"
-                                data-testid="button-claim-airdrop"
-                              >
-                                {isClaimingAirdrop ? "Processing..." : "🚀 Claim Your Airdrop Tokens"}
-                              </button>
-                            )}
-                          </>
-                        )}
+                    {userStatus?.hasClaimedAirdrop ? (
+                      /* User has already claimed airdrop */
+                      <div className="space-y-2">
+                        <h4 className="text-green-400 text-xl font-bold">✅ Airdrop Claimed!</h4>
+                        <p className="text-green-300 font-medium">
+                          You have successfully claimed your MEMES airdrop tokens.
+                        </p>
                       </div>
                     ) : (
-                      <div className="space-y-4">
+                      /* User is exported but hasn't claimed yet - show claim button */
+                      <>
                         <div className="space-y-2">
                           <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
                           <p className="text-yellow-300 font-medium">
-                            Completed your tasks and you will be eligible for claiming airdrop once we verify!
+                            You have completed all tasks and are verified! You can now claim your airdrop.
                           </p>
+                          {getClaimableAmount > 0 && (
+                            <div className="p-4 bg-blue-500/20 rounded-xl border border-blue-400/50">
+                              <p className="text-yellow-300 text-lg font-bold">
+                                Your Airdrop Token: {getClaimableAmount} MEMES
+                              </p>
+                            </div>
+                          )}
                         </div>
                         
-                        {/* Show loading or claimable amount info */}
-                        {isLoadingUserStatus ? (
-                          <p className="text-gray-400">Checking your status...</p>
-                        ) : getClaimableAmount > 0 ? (
-                          <div className="p-4 bg-blue-500/20 rounded-xl border border-blue-400/50">
-                            <p className="text-yellow-300 text-lg font-bold">
-                              Your Airdrop Token: {getClaimableAmount} MEMES
-                            </p>
-                          </div>
-                        ) : null}
-                      </div>
+                        {/* Claim Airdrop Button - Show when user is exported and hasn't claimed */}
+                        <button 
+                          onClick={handleClaimAirdrop}
+                          disabled={isClaimingAirdrop}
+                          className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 disabled:opacity-50 disabled:cursor-not-allowed text-black font-bold rounded-xl transition-all duration-300"
+                          data-testid="button-claim-airdrop"
+                        >
+                          {isClaimingAirdrop ? "Processing..." : "🚀 Claim Your Airdrop Tokens"}
+                        </button>
+                      </>
                     )}
+                  </div>
+                ) : isEligible ? (
+                  <div className="p-6 rounded-xl bg-gradient-to-r from-yellow-400/10 to-amber-400/10 border border-yellow-400/30 text-center space-y-4">
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
+                        <p className="text-yellow-300 font-medium">
+                          Completed your tasks and you will be eligible for claiming airdrop once we verify!
+                        </p>
+                      </div>
+                      
+                      {/* Show loading or claimable amount info */}
+                      {isLoadingUserStatus ? (
+                        <p className="text-gray-400">Checking your status...</p>
+                      ) : getClaimableAmount > 0 ? (
+                        <div className="p-4 bg-blue-500/20 rounded-xl border border-blue-400/50">
+                          <p className="text-yellow-300 text-lg font-bold">
+                            Your Airdrop Token: {getClaimableAmount} MEMES
+                          </p>
+                        </div>
+                      ) : null}
+                    </div>
                     
                     {/* Manual refresh button for contract data */}
                     {isConnected && isContractInitialized && !isLoadingContract && !referralData && (
