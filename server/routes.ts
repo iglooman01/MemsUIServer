@@ -350,6 +350,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get user status by wallet address endpoint
+  app.get("/api/users/status/:walletAddress", async (req, res) => {
+    try {
+      const { walletAddress } = req.params;
+      if (!walletAddress) {
+        return res.status(400).json({ error: "Wallet address is required" });
+      }
+
+      // Query database for user status
+      const result = await db
+        .select({
+          isExported: users.exported,
+          isEmailVerified: users.isEmailVerified,
+          email: users.email
+        })
+        .from(users)
+        .where(eq(users.walletAddress, walletAddress.toLowerCase()))
+        .limit(1);
+
+      if (result.length === 0) {
+        return res.json({ 
+          exists: false, 
+          isExported: false, 
+          isEmailVerified: false 
+        });
+      }
+
+      const user = result[0];
+      res.json({ 
+        exists: true,
+        isExported: user.isExported,
+        isEmailVerified: user.isEmailVerified,
+        email: user.email
+      });
+    } catch (error) {
+      console.error("Error getting user status:", error);
+      res.status(500).json({ error: "Failed to get user status" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
