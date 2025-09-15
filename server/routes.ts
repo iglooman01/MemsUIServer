@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { eq } from "drizzle-orm";
-import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema, users } from "@shared/schema";
+import { insertUserSchema, insertUserTaskSchema, insertAirdropSchema, users, airdrops } from "@shared/schema";
 import { sendOtpEmail } from "./services/emailService";
 import { z } from "zod";
 import { count } from "drizzle-orm";
@@ -358,9 +358,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Wallet address is required" });
       }
 
-      // Query database for user status
+      // Query database for user status and airdrop claim status
       const result = await db
         .select({
+          userId: users.id,
           isExported: users.exported,
           isEmailVerified: users.isEmailVerified,
           email: users.email
@@ -373,16 +374,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.json({ 
           exists: false, 
           isExported: false, 
-          isEmailVerified: false 
+          isEmailVerified: false,
+          hasClaimedAirdrop: false
         });
       }
 
       const user = result[0];
+
+      // Check if user has claimed their airdrop
+      const airdropResult = await db
+        .select({
+          isClaimed: airdrops.isClaimed
+        })
+        .from(airdrops)
+        .where(eq(airdrops.userId, user.userId))
+        .limit(1);
+
+      const hasClaimedAirdrop = airdropResult.length > 0 && airdropResult[0].isClaimed;
+
       res.json({ 
         exists: true,
+        userId: user.userId,
         isExported: user.isExported,
         isEmailVerified: user.isEmailVerified,
-        email: user.email
+        email: user.email,
+        hasClaimedAirdrop
       });
     } catch (error) {
       console.error("Error getting user status:", error);
