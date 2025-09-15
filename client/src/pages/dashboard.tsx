@@ -243,6 +243,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     try {
       const tx = await claimAirdrop();
       setClaimMessage(`Airdrop claim transaction submitted: ${tx.hash}`);
+      setAirdropClaimed(true);
       console.log("Airdrop claimed successfully:", tx);
     } catch (error: any) {
       const errorMessage = error?.reason || error?.message || "Failed to claim airdrop";
@@ -546,10 +547,11 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                         {isConnected && (
                           <button 
                             onClick={handleClaimAirdrop}
-                            className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-black font-bold rounded-xl transition-all duration-300"
+                            disabled={isClaimingAirdrop}
+                            className="px-8 py-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 disabled:opacity-50 disabled:cursor-not-allowed text-black font-bold rounded-xl transition-all duration-300"
                             data-testid="button-claim-airdrop"
                           >
-                            🚀 Claim Your Airdrop Tokens
+                            {isClaimingAirdrop ? "Processing..." : "🚀 Claim Your Airdrop Tokens"}
                           </button>
                         )}
                       </div>
