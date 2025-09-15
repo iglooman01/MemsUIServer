@@ -588,36 +588,24 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                 
                 {isEligible ? (
                   <div className="p-6 rounded-xl bg-gradient-to-r from-yellow-400/10 to-amber-400/10 border border-yellow-400/30 text-center space-y-4">
-                    {/* Show content based on user database status and claimable amount */}
-                    {userStatus?.exists && userStatus?.isExported && getClaimableAmount === 0 ? (
-                      <div className="space-y-3">
-                        <h4 className="text-yellow-400 text-xl font-bold">🎁 Airdrop Claimed!</h4>
-                        <div className="p-4 bg-emerald-500/20 rounded-xl border border-emerald-400/50 space-y-2">
-                          <p className="text-yellow-300 text-lg font-bold">
-                            You have claimed your airdrop tokens
-                          </p>
-                          {walletAddress && (
-                            <p className="text-gray-300 text-sm">
-                              Wallet: <span className="font-mono text-yellow-400">{walletAddress.slice(0, 6)}...{walletAddress.slice(-4)}</span>
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    ) : userStatus?.exists && userStatus?.isExported && getClaimableAmount > 0 ? (
+                    {/* Show content based on user database status */}
+                    {userStatus?.exists && userStatus?.isExported ? (
                       <div className="space-y-4">
                         <div className="space-y-2">
                           <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
                           <p className="text-yellow-300 font-medium">
                             You have completed all tasks and are verified! You can now claim your airdrop.
                           </p>
-                          <div className="p-4 bg-blue-500/20 rounded-xl border border-blue-400/50">
-                            <p className="text-yellow-300 text-lg font-bold">
-                              Your Airdrop Token: {getClaimableAmount} MEMES
-                            </p>
-                          </div>
+                          {getClaimableAmount > 0 && (
+                            <div className="p-4 bg-blue-500/20 rounded-xl border border-blue-400/50">
+                              <p className="text-yellow-300 text-lg font-bold">
+                                Your Airdrop Token: {getClaimableAmount} MEMES
+                              </p>
+                            </div>
+                          )}
                         </div>
                         
-                        {/* Claim Airdrop Button - Show when user is exported and has claimable amount */}
+                        {/* Claim Airdrop Button - Show when user is exported (regardless of contract claimable amount) */}
                         {isConnected && (
                           <button 
                             onClick={handleClaimAirdrop}
