@@ -123,9 +123,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
 
-      // Create airdrop entry
-      const existingAirdrop = await storage.getUserAirdrop(user.id);
-      if (!existingAirdrop) {
+      // Create airdrop entry - check database directly to ensure consistency
+      const existingAirdropResult = await db
+        .select()
+        .from(airdrops)
+        .where(eq(airdrops.userId, user.id))
+        .limit(1);
+      
+      if (existingAirdropResult.length === 0) {
+        // Create airdrop directly in database
+        await db.insert(airdrops).values({
+          userId: user.id,
+          amount: "1000", // 1000 MEMES tokens
+          tokenSymbol: "MEMES",
+          isClaimed: false,
+        });
+        
+        // Also create in storage for consistency
         await storage.createAirdrop({
           userId: user.id,
           amount: "1000", // 1000 MEMES tokens
