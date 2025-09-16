@@ -23,6 +23,29 @@ function generateReferralCode(): string {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
+  // Get contract configuration endpoint
+  app.get("/api/config/contract", async (req, res) => {
+    try {
+      const contractConfig = {
+        address: process.env.CONTRACT_ADDRESS,
+        rpcUrl: process.env.RPC_URL,
+        network: process.env.NETWORK || 'testnet'
+      };
+      
+      // Validate contract address exists
+      if (!contractConfig.address) {
+        return res.status(500).json({ 
+          error: "Contract address not configured" 
+        });
+      }
+      
+      res.json(contractConfig);
+    } catch (error) {
+      console.error("Error getting contract config:", error);
+      res.status(500).json({ error: "Failed to get contract configuration" });
+    }
+  });
+  
   // Send OTP endpoint
   app.post("/api/auth/send-otp", async (req, res) => {
     try {

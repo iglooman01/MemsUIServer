@@ -1,8 +1,9 @@
 import { ethers, Contract, BrowserProvider } from "ethers";
 import { BSCNetwork, BSC_NETWORKS } from "./bscscan";
 
-// Contract address on BSC Testnet
-export const REFERRAL_CONTRACT_ADDRESS = "0x90950A338595dD5438F71839f01a882632a54587";
+// Contract configuration will be loaded dynamically from API
+let REFERRAL_CONTRACT_ADDRESS: string | null = null;
+let CONTRACT_NETWORK: string | null = null;
 
 // Minimal ABI for the required functions
 export const REFERRAL_CONTRACT_ABI = [
@@ -67,22 +68,51 @@ export interface ReferralData {
 class ContractService {
   private contract: Contract | null = null;
   private provider: BrowserProvider | null = null;
+  private contractAddress: string | null = null;
 
   // Initialize the contract with provider
   async initialize(provider: BrowserProvider, network: BSCNetwork): Promise<void> {
     this.provider = provider;
-    
-    // Ensure we're on the correct network (BSC Testnet)
-    if (network !== BSCNetwork.TESTNET) {
-      throw new Error("Contract is deployed on BSC Testnet. Please switch to testnet.");
-    }
 
     try {
+      // Fetch contract configuration from API if not already loaded
+      if (!REFERRAL_CONTRACT_ADDRESS) {
+        const response = await fetch('/api/config/contract');
+        if (!response.ok) {
+          throw new Error('Failed to fetch contract configuration');
+        }
+        const config = await response.json();
+        REFERRAL_CONTRACT_ADDRESS = config.address;
+        CONTRACT_NETWORK = config.network;
+        
+        if (!REFERRAL_CONTRACT_ADDRESS) {
+          throw new Error('Contract address not available from server');
+        }
+      }
+      
+      // Verify contract exists at address
+      const contractCode = await provider.getCode(REFERRAL_CONTRACT_ADDRESS);
+      if (contractCode === '0x') {
+        console.error(`❌ No contract code found at address: ${REFERRAL_CONTRACT_ADDRESS}`);
+        throw new Error(`No contract deployed at address: ${REFERRAL_CONTRACT_ADDRESS}`);
+      }
+      
+      // Verify we're on the correct network
+      const currentNetwork = await provider.getNetwork();
+      const expectedChainId = CONTRACT_NETWORK === 'mainnet' ? 56 : 97; // BSC mainnet : testnet
+      
+      if (Number(currentNetwork.chainId) !== expectedChainId) {
+        throw new Error(`Wrong network. Expected chain ID ${expectedChainId}, got ${currentNetwork.chainId}`);
+      }
+      
+      this.contractAddress = REFERRAL_CONTRACT_ADDRESS;
       this.contract = new ethers.Contract(
         REFERRAL_CONTRACT_ADDRESS,
         REFERRAL_CONTRACT_ABI,
         provider
       );
+      
+      console.log(`✅ Contract initialized for ${CONTRACT_NETWORK} network at ${REFERRAL_CONTRACT_ADDRESS}`);
     } catch (error) {
       console.error("Error initializing contract:", error);
       throw error;
@@ -229,7 +259,7 @@ class ContractService {
 
   // Get contract address
   getContractAddress(): string {
-    return REFERRAL_CONTRACT_ADDRESS;
+    return this.contractAddress || 'Not initialized';
   }
 
   // Claim airdrop tokens

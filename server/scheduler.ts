@@ -44,6 +44,14 @@ async function executeAllowAirdrop() {
     // --- Setup provider & wallet ---
     const provider = new ethers.JsonRpcProvider(process.env.RPC_URL);
     const wallet = new ethers.Wallet(process.env.PRIVATE_KEY, provider);
+    
+    // Verify contract exists at address
+    const contractCode = await provider.getCode(process.env.CONTRACT_ADDRESS!);
+    if (contractCode === '0x') {
+      log(`[SCHEDULER] ❌ No contract code found at address: ${process.env.CONTRACT_ADDRESS}`);
+      return;
+    }
+    
     const contract = new ethers.Contract(process.env.CONTRACT_ADDRESS, ABI, wallet);
 
     // Fetch unexported users from database
@@ -116,8 +124,14 @@ async function executeAllowAirdrop() {
     ]);
     
     log(`[SCHEDULER] ✅ Confirmed in block: ${receipt.blockNumber}`);
+    
+    // Verify transaction success before marking as exported
+    if (receipt.status !== 1) {
+      log(`[SCHEDULER] ❌ Transaction failed with status: ${receipt.status}`);
+      return;
+    }
 
-    // Mark users as exported in database
+    // Mark users as exported in database only after successful transaction
     await storage.markUsersAsExported(userIds);
     log(`[SCHEDULER] ✅ Marked ${userIds.length} users as exported`);
 
