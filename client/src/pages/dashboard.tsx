@@ -728,10 +728,10 @@ Last Updated: ${new Date().toLocaleDateString()}`;
         {/* 4. Referral Section */}
         <section className="modern-card elevation-2 bg-gradient-to-br from-yellow-500/10 to-amber-500/10 border border-yellow-500/30">
           <div>
-            <h3 className="text-xl font-semibold mb-4 text-yellow-400">4. Referral</h3>
+            <h3 className="text-xl font-semibold mb-4 text-yellow-400">4. Token & Referal Details</h3>
                 <div className="space-y-4">
-                  {/* Referral Stats */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  {/* Token & Referral Stats */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                     <div className="text-center">
                       <div className="text-white text-sm mb-1">Your Referrals:</div>
                       <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-count-legacy">
@@ -747,6 +747,12 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       <div className="text-white text-sm mb-1">Your Referral Tokens:</div>
                       <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-tokens">
                         {isLoadingContract ? '...' : (referralData?.userReferralTokens ? Number(referralData.userReferralTokens).toLocaleString() : '0')}
+                      </div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-white text-sm mb-1">Airdrop Tokens:</div>
+                      <div className="text-2xl font-bold text-yellow-400" data-testid="text-airdrop-tokens">
+                        {isLoadingContract ? '...' : (referralData?.userClaimable ? getClaimableAmount.toLocaleString() : '0')}
                       </div>
                     </div>
                   </div>
