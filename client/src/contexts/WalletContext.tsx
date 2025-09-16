@@ -290,7 +290,18 @@ export function WalletProvider({ children }: WalletProviderProps) {
           setReferralData(data);
         } catch (error) {
           console.error('❌ Error fetching contract data:', error);
-          setReferralData(null);
+          // Set fallback data when contract fails but we have database data
+          if (dbReferralCount !== null) {
+            console.log('🔄 Using database fallback data for referrals');
+            setReferralData({
+              userReferrals: dbReferralCount.toString(),
+              userReferralTokens: (dbReferralCount * 300).toString(), // 300 tokens per referral
+              userClaimable: '0',
+              referralPer: '0'
+            });
+          } else {
+            setReferralData(null);
+          }
         } finally {
           setIsLoadingContract(false);
         }
@@ -298,13 +309,24 @@ export function WalletProvider({ children }: WalletProviderProps) {
     } catch (error) {
       console.error('❌ Error initializing contract:', error);
       setIsContractInitialized(false);
+      
+      // Even if contract fails, provide fallback data from database
+      if (walletAddress && dbReferralCount !== null) {
+        console.log('🔄 Contract failed, using database fallback for referrals');
+        setReferralData({
+          userReferrals: dbReferralCount.toString(),
+          userReferralTokens: (dbReferralCount * 300).toString(), // 300 tokens per referral
+          userClaimable: '0',
+          referralPer: '0'
+        });
+      }
     }
   };
 
   // Refresh contract data
   const refreshContractData = async () => {
-    if (!walletAddress || !isContractInitialized) {
-      console.log('Cannot refresh contract data - wallet:', walletAddress, 'initialized:', isContractInitialized);
+    if (!walletAddress) {
+      console.log('Cannot refresh contract data - no wallet address');
       return;
     }
     
@@ -312,12 +334,35 @@ export function WalletProvider({ children }: WalletProviderProps) {
     setIsLoadingContract(true);
     
     try {
-      const data = await contractService.getReferralData(walletAddress);
-      console.log('📊 Contract data received:', data);
-      setReferralData(data);
+      if (isContractInitialized) {
+        // Try to get data from smart contract first
+        const data = await contractService.getReferralData(walletAddress);
+        console.log('📊 Contract data received:', data);
+        setReferralData(data);
+      } else {
+        throw new Error('Contract not initialized, using fallback');
+      }
     } catch (error) {
-      console.error('❌ Error fetching contract data:', error);
-      setReferralData(null);
+      console.error('❌ Error fetching contract data, using database fallback:', error);
+      
+      // Always fall back to database data when contract fails
+      if (dbReferralCount !== null) {
+        console.log('🔄 Using database fallback data');
+        setReferralData({
+          userReferrals: dbReferralCount.toString(),
+          userReferralTokens: (dbReferralCount * 300).toString(), // 300 tokens per referral
+          userClaimable: '0',
+          referralPer: '0'
+        });
+      } else {
+        // If no database data either, show zeros
+        setReferralData({
+          userReferrals: '0',
+          userReferralTokens: '0',
+          userClaimable: '0',
+          referralPer: '0'
+        });
+      }
     } finally {
       setIsLoadingContract(false);
     }
