@@ -286,34 +286,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { userId } = req.params;
       
-      const user = await storage.getUser(userId);
-      if (!user || !user.isEmailVerified) {
+      // Check user exists and is verified in database
+      const userResult = await db
+        .select()
+        .from(users)
+        .where(eq(users.id, userId))
+        .limit(1);
+
+      if (userResult.length === 0) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      const user = userResult[0];
+      if (!user.isEmailVerified) {
         return res.status(400).json({ error: "Email not verified" });
       }
 
-      const userTasks = await storage.getUserTasks(userId);
-      const allTasksCompleted = userTasks.every(ut => ut.isCompleted);
-      
-      if (!allTasksCompleted) {
-        return res.status(400).json({ error: "Not all tasks completed" });
-      }
+      // Check if airdrop exists in database
+      const airdropResult = await db
+        .select()
+        .from(airdrops)
+        .where(eq(airdrops.userId, userId))
+        .limit(1);
 
-      const airdrop = await storage.getUserAirdrop(userId);
-      if (!airdrop) {
+      if (airdropResult.length === 0) {
         return res.status(404).json({ error: "Airdrop not found" });
       }
 
+      const airdrop = airdropResult[0];
       if (airdrop.isClaimed) {
         return res.status(400).json({ error: "Airdrop already claimed" });
       }
 
-      const updatedAirdrop = await storage.updateAirdrop(airdrop.id, {
-        isClaimed: true,
-        claimedAt: new Date(),
-      });
+      // Update airdrop in database directly
+      const updatedAirdrop = await db
+        .update(airdrops)
+        .set({
+          isClaimed: true,
+          claimedAt: new Date(),
+        })
+        .where(eq(airdrops.id, airdrop.id))
+        .returning();
 
-      res.json({ message: "Airdrop claimed successfully", airdrop: updatedAirdrop });
+      console.log("✅ Database updated: Airdrop marked as claimed for user:", userId);
+
+      res.json({ 
+        message: "Airdrop claimed successfully", 
+        airdrop: updatedAirdrop[0] 
+      });
     } catch (error) {
+      console.error("❌ Error claiming airdrop:", error);
       res.status(500).json({ error: "Failed to claim airdrop" });
     }
   });
