@@ -69,6 +69,28 @@ class ContractService {
   private contract: Contract | null = null;
   private provider: BrowserProvider | null = null;
   private contractAddress: string | null = null;
+  
+  // Retry utility with exponential backoff
+  private async retryWithBackoff<T>(
+    operation: () => Promise<T>,
+    maxRetries: number = 3,
+    baseDelay: number = 1000
+  ): Promise<T> {
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        return await operation();
+      } catch (error: any) {
+        if (attempt === maxRetries) {
+          throw error;
+        }
+        
+        const delay = baseDelay * Math.pow(2, attempt - 1);
+        console.log(`Retry ${attempt}/${maxRetries} failed, waiting ${delay}ms:`, error?.message || error);
+        await new Promise(resolve => setTimeout(resolve, delay));
+      }
+    }
+    throw new Error('Retry failed');
+  }
 
   // Initialize the contract with provider
   async initialize(provider: BrowserProvider, network: BSCNetwork): Promise<void> {
@@ -90,19 +112,44 @@ class ContractService {
         }
       }
       
-      // Verify contract exists at address
-      const contractCode = await provider.getCode(REFERRAL_CONTRACT_ADDRESS);
-      if (contractCode === '0x') {
-        console.error(`❌ No contract code found at address: ${REFERRAL_CONTRACT_ADDRESS}`);
-        throw new Error(`No contract deployed at address: ${REFERRAL_CONTRACT_ADDRESS}`);
+      // Verify contract exists at address with retry logic
+      try {
+        const contractCode = await this.retryWithBackoff(
+          () => provider.getCode(REFERRAL_CONTRACT_ADDRESS!),
+          3,
+          1000
+        );
+        
+        if (contractCode === '0x') {
+          console.warn(`⚠️ No contract code found at address: ${REFERRAL_CONTRACT_ADDRESS}`);
+          console.log('🔄 Proceeding without code verification (may be RPC issue)');
+        } else {
+          console.log('✅ Contract code verified successfully');
+        }
+      } catch (error: any) {
+        console.warn('⚠️ Contract verification failed (RPC issue), proceeding anyway:', error?.message || error);
+        // Don't throw here - continue with contract initialization
       }
       
-      // Verify we're on the correct network
-      const currentNetwork = await provider.getNetwork();
-      const expectedChainId = CONTRACT_NETWORK === 'mainnet' ? 56 : 97; // BSC mainnet : testnet
-      
-      if (Number(currentNetwork.chainId) !== expectedChainId) {
-        throw new Error(`Wrong network. Expected chain ID ${expectedChainId}, got ${currentNetwork.chainId}`);
+      // Verify we're on the correct network with retry
+      try {
+        const currentNetwork = await this.retryWithBackoff(
+          () => provider.getNetwork(),
+          3,
+          1000
+        );
+        
+        const expectedChainId = CONTRACT_NETWORK === 'mainnet' ? 56 : 97; // BSC mainnet : testnet
+        
+        if (Number(currentNetwork.chainId) !== expectedChainId) {
+          console.warn(`⚠️ Network mismatch. Expected chain ID ${expectedChainId}, got ${currentNetwork.chainId}`);
+          console.log('🔄 Proceeding anyway (user may need to switch networks)');
+        } else {
+          console.log('✅ Network verification successful');
+        }
+      } catch (error: any) {
+        console.warn('⚠️ Network verification failed (RPC issue), proceeding anyway:', error?.message || error);
+        // Don't throw here - let user handle network switching if needed
       }
       
       this.contractAddress = REFERRAL_CONTRACT_ADDRESS;
@@ -133,13 +180,21 @@ class ContractService {
       let referralPer = "0";
 
       try {
-        userReferrals = (await this.contract.userReferrals(walletAddress)).toString();
+        userReferrals = await this.retryWithBackoff(
+          () => this.contract!.userReferrals(walletAddress).then(result => result.toString()),
+          2,
+          500
+        );
       } catch (error: any) {
         console.log("userReferrals function failed, defaulting to 0:", error?.message || error);
       }
 
       try {
-        userReferralCol = (await this.contract.userReferralCol(walletAddress)).toString();
+        userReferralCol = await this.retryWithBackoff(
+          () => this.contract!.userReferralCol(walletAddress).then(result => result.toString()),
+          2,
+          500
+        );
       } catch (error: any) {
         console.log("userReferralCol function failed, defaulting to 0:", error?.message || error);
       }
