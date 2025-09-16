@@ -434,11 +434,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Wallet address is required" });
       }
 
-      // Count how many users have this wallet as referrer
+      // Count how many users have this wallet as referrer (case-insensitive)
       const result = await db
         .select({ count: count() })
         .from(users)
-        .where(eq(users.referredBy, walletAddress));
+        .where(eq(users.referredBy, walletAddress.toLowerCase()));
 
       const referralCount = result[0]?.count || 0;
 
