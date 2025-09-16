@@ -318,6 +318,49 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get claimed airdrop amount by wallet address
+  app.get("/api/airdrops/claimed/:walletAddress", async (req, res) => {
+    try {
+      const { walletAddress } = req.params;
+      
+      if (!walletAddress) {
+        return res.status(400).json({ error: "Wallet address is required" });
+      }
+
+      // Find user by wallet address and get their claimed airdrop amount
+      const userResult = await db
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.walletAddress, walletAddress))
+        .limit(1);
+
+      if (userResult.length === 0) {
+        return res.json({ claimedAmount: "0" }); // No user found, no claimed tokens
+      }
+
+      const userId = userResult[0].id;
+
+      // Get claimed airdrop amount from database
+      const airdropResult = await db
+        .select({
+          amount: airdrops.amount,
+          isClaimed: airdrops.isClaimed
+        })
+        .from(airdrops)
+        .where(eq(airdrops.userId, userId))
+        .limit(1);
+
+      const claimedAmount = (airdropResult.length > 0 && airdropResult[0].isClaimed) 
+        ? airdropResult[0].amount 
+        : "0";
+
+      res.json({ claimedAmount });
+    } catch (error) {
+      console.error("Error fetching claimed airdrop amount:", error);
+      res.status(500).json({ error: "Failed to get claimed airdrop amount" });
+    }
+  });
+
   // Get referral stats
   app.get("/api/users/:userId/referrals", async (req, res) => {
     try {

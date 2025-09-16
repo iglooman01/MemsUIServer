@@ -55,6 +55,8 @@ export default function Dashboard() {
     hasClaimedAirdrop?: boolean;
   } | null>(null);
   const [isLoadingUserStatus, setIsLoadingUserStatus] = useState(false);
+  const [claimedAirdropAmount, setClaimedAirdropAmount] = useState<string>("0");
+  const [isLoadingClaimedAmount, setIsLoadingClaimedAmount] = useState(false);
 
   // Real contract address for MEMES token on BNB Chain
   const MEMES_CONTRACT_ADDRESS = "0x742d35cc6633c0532925a3b8d8e4c0c8f5c12edd";
@@ -82,6 +84,23 @@ export default function Dashboard() {
       setUserStatus({ exists: false, isExported: false, isEmailVerified: false });
     } finally {
       setIsLoadingUserStatus(false);
+    }
+  }, []);
+
+  // Function to fetch claimed airdrop amount
+  const fetchClaimedAirdropAmount = useCallback(async (address: string) => {
+    if (!address) return;
+    
+    setIsLoadingClaimedAmount(true);
+    try {
+      const response = await apiRequest("GET", `/api/airdrops/claimed/${address}`);
+      const data = await response.json();
+      setClaimedAirdropAmount(data.claimedAmount || "0");
+    } catch (error) {
+      console.error("Error fetching claimed airdrop amount:", error);
+      setClaimedAirdropAmount("0");
+    } finally {
+      setIsLoadingClaimedAmount(false);
     }
   }, []);
 
@@ -199,14 +218,16 @@ Last Updated: ${new Date().toLocaleDateString()}`;
     }
   }, []);
 
-  // Fetch user status when wallet is connected
+  // Fetch user status and claimed airdrop amount when wallet is connected
   useEffect(() => {
     if (walletAddress) {
       fetchUserStatus(walletAddress);
+      fetchClaimedAirdropAmount(walletAddress);
     } else {
       setUserStatus(null);
+      setClaimedAirdropAmount("0");
     }
-  }, [walletAddress, fetchUserStatus]);
+  }, [walletAddress, fetchUserStatus, fetchClaimedAirdropAmount]);
 
   // Optimized: Single interval for airdrop total updates
   useEffect(() => {
@@ -752,7 +773,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     <div className="text-center">
                       <div className="text-white text-sm mb-1">Airdrop Tokens:</div>
                       <div className="text-2xl font-bold text-yellow-400" data-testid="text-airdrop-tokens">
-                        {isLoadingContract ? '...' : (referralData?.userClaimable ? getClaimableAmount.toLocaleString() : '0')}
+                        {isLoadingClaimedAmount ? '...' : Number(claimedAirdropAmount).toLocaleString()}
                       </div>
                     </div>
                   </div>
