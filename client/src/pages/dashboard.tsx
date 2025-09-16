@@ -69,11 +69,12 @@ export default function Dashboard() {
     
     setIsLoadingUserStatus(true);
     try {
-      const response = await apiRequest("GET", `/api/users/status/${address}`) as any;
-      setUserStatus(response);
+      const response = await apiRequest("GET", `/api/users/status/${address}`);
+      const data = await response.json();
+      setUserStatus(data);
       
       // Sync local emailVerified state with server truth
-      if (response.isEmailVerified) {
+      if (data.isEmailVerified) {
         setEmailVerified(true);
       }
     } catch (error) {
@@ -344,7 +345,9 @@ Last Updated: ${new Date().toLocaleDateString()}`;
         if (response.ok) {
           console.log("Database updated: Airdrop marked as claimed");
           // Refresh user status to reflect the change
-          fetchUserStatus(walletAddress);
+          if (walletAddress) {
+            fetchUserStatus(walletAddress);
+          }
         } else {
           console.error("Failed to update database claim status");
         }
