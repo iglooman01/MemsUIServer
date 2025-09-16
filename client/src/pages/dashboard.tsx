@@ -628,8 +628,8 @@ Last Updated: ${new Date().toLocaleDateString()}`;
             <div>
               <h3 className="text-xl font-semibold mb-4 text-yellow-400">3. Your Airdrop Status</h3>
                 
-                {/* Show claim section if user can claim based on server data */}
-                {canShowClaim ? (
+                {/* Show claim section based on task completion */}
+                {isEligible ? (
                   <div className="p-6 rounded-xl bg-gradient-to-r from-yellow-400/10 to-amber-400/10 border border-yellow-400/30 text-center space-y-4">
                     {userStatus?.hasClaimedAirdrop ? (
                       /* User has already claimed airdrop */
@@ -640,7 +640,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                         </p>
                       </div>
                     ) : (
-                      /* User is exported but hasn't claimed yet - show claim button */
+                      /* User completed tasks but hasn't claimed yet - show claim button */
                       <>
                         <div className="space-y-2">
                           <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
@@ -656,7 +656,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                           )}
                         </div>
                         
-                        {/* Claim Airdrop Button - Show when user is exported and hasn't claimed */}
+                        {/* Claim Airdrop Button - Show when tasks completed and hasn't claimed */}
                         <button 
                           onClick={handleClaimAirdrop}
                           disabled={isClaimingAirdrop}
@@ -668,41 +668,7 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       </>
                     )}
                   </div>
-                ) : isEligible ? (
-                  <div className="p-6 rounded-xl bg-gradient-to-r from-yellow-400/10 to-amber-400/10 border border-yellow-400/30 text-center space-y-4">
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <h4 className="text-yellow-400 text-xl font-bold">🎉 Congratulations!</h4>
-                        <p className="text-yellow-300 font-medium">
-                          Completed your tasks and you will be eligible for claiming airdrop once we verify!
-                        </p>
-                      </div>
-                      
-                      {/* Show loading or claimable amount info */}
-                      {isLoadingUserStatus ? (
-                        <p className="text-gray-400">Checking your status...</p>
-                      ) : getClaimableAmount > 0 ? (
-                        <div className="p-4 bg-blue-500/20 rounded-xl border border-blue-400/50">
-                          <p className="text-yellow-300 text-lg font-bold">
-                            Your Airdrop Token: {getClaimableAmount} MEMES
-                          </p>
-                        </div>
-                      ) : null}
-                    </div>
-                    
-                    {/* Manual refresh button for contract data */}
-                    {isConnected && isContractInitialized && !isLoadingContract && !referralData && (
-                      <button 
-                        onClick={refreshContractData}
-                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm transition-all duration-200"
-                        data-testid="button-refresh-contract"
-                      >
-                        🔄 Refresh Contract Data
-                      </button>
-                    )}
-
-                  </div>
-              ) : (
+                ) : (
                 <div className="p-6 rounded-xl bg-gradient-to-r from-orange-400/10 to-red-400/10 border border-orange-400/30 text-center space-y-4">
                   <p className="text-orange-400 font-medium">
                     Complete your social media tasks{!isConnected && " and connect your wallet"} to claim your airdrop tokens
