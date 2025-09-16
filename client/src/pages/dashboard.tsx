@@ -757,8 +757,8 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                       <div className="text-white text-sm mb-1">Your Referrals:</div>
                       <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-count-legacy">
                         {(isLoadingContract || isLoadingDbReferrals) ? '...' : (
-                          // Prioritize contract data when wallet is connected, fallback to database
-                          isConnected && referralData?.userReferrals ? 
+                          // Prioritize contract data when contract is initialized, fallback to database
+                          isConnected && isContractInitialized && referralData ? 
                             Number(referralData.userReferrals) : 
                             (dbReferralCount ?? 0)
                         )}
@@ -767,7 +767,11 @@ Last Updated: ${new Date().toLocaleDateString()}`;
                     <div className="text-center">
                       <div className="text-white text-sm mb-1">Your Referral Tokens:</div>
                       <div className="text-2xl font-bold text-yellow-400" data-testid="text-referral-tokens">
-                        {isLoadingContract ? '...' : (referralData?.userReferralTokens ? Number(referralData.userReferralTokens).toLocaleString() : '0')}
+                        {isLoadingContract ? '...' : (
+                          isConnected && isContractInitialized && referralData ? 
+                            Number(referralData.userReferralTokens).toLocaleString() : 
+                            '0'
+                        )}
                       </div>
                     </div>
                     <div className="text-center">
