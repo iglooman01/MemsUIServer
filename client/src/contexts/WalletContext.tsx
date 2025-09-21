@@ -559,8 +559,56 @@ export function WalletProvider({ children }: WalletProviderProps) {
   };
 
   const disconnectWallet = () => {
+    // 1. Disconnect from wallet provider (MetaMask/etc)
+    if (typeof window !== 'undefined' && window.ethereum) {
+      // Some wallets support disconnect method
+      if (window.ethereum.disconnect) {
+        try {
+          window.ethereum.disconnect();
+        } catch (error) {
+          console.log('Wallet disconnect method not available');
+        }
+      }
+    }
+    
+    // 2. Clear ALL React state variables
     setWalletAddress(null);
     setProvider(null);
+    setIsConnecting(false);
+    setShowWalletModal(false);
+    
+    // Clear BSCScan state
+    setBnbBalance(null);
+    setTokenBalances([]);
+    setIsLoadingBalances(false);
+    
+    // Clear contract state
+    setReferralData(null);
+    setIsLoadingContract(false);
+    setIsContractInitialized(false);
+    setIsClaimingAirdrop(false);
+    setIsClaimingComm(false);
+    
+    // Clear database referral state
+    setDbReferralCount(null);
+    setIsLoadingDbReferrals(false);
+    
+    // 3. Clear localStorage session data
+    localStorage.removeItem('verifiedEmail');
+    if (localStorage.getItem('walletconnect')) {
+      localStorage.removeItem('walletconnect');
+    }
+    // Clear any other wallet-related localStorage items
+    Object.keys(localStorage).forEach(key => {
+      if (key.includes('wallet') || key.includes('metamask') || key.includes('trust')) {
+        localStorage.removeItem(key);
+      }
+    });
+    
+    console.log('✅ Wallet session completely disconnected');
+    
+    // 4. Redirect to external URL
+    window.location.href = 'https://memestake.io/';
   };
 
 
